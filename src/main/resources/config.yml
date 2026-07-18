@@ -1,0 +1,36 @@
+# MineBingo 配置文件
+
+game:
+  min-players: 2
+  max-players: 16
+  # 倒计时（人数达到最小值后开始），秒
+  countdown-seconds: 90
+  # 所有玩家准备后缩短的倒计时，秒（不可取消）
+  all-ready-countdown-seconds: 15
+  # 观察阶段时长（传送到出生点后，缓降前），秒
+  observation-seconds: 30
+  # 观察高度偏移（出生点上方多少格）
+  observation-height-offset: 30
+  # 游戏结束后延迟多少秒删除世界
+  finish-delay-seconds: 10
+  # 是否允许队友伤害
+  allow-teammate-damage: false
+
+world:
+  # 世界名称前缀
+  prefix: "bingo_"
+  # 是否生成下界
+  enable-nether: false
+  # 是否生成末地
+  enable-end: false
+  # 出生点随机范围
+  spawn-range: 500
+
+board:
+  # 难度中位值 (0-100，对应 0-4 档难度的分布中心)
+  difficulty-midpoint: 30
+  difficulty-range: 15
+
+teams:
+  max-teams: 4
+  max-per-team: 4

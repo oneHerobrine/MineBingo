@@ -1,0 +1,93 @@
+# MineBingo Board Configuration
+# 每种物品的难度 0-4，tags 可选
+# 格式：
+# MATERIAL_NAME:
+#   difficulty: 0-4
+#   tags: [NETHER, THE_END, etc]  # 可选
+
+STONE:
+  difficulty: 0
+COBBLESTONE:
+  difficulty: 0
+DIRT:
+  difficulty: 0
+SAND:
+  difficulty: 0
+GRAVEL:
+  difficulty: 0
+OAK_LOG:
+  difficulty: 0
+SPRUCE_LOG:
+  difficulty: 0
+BIRCH_LOG:
+  difficulty: 0
+JUNGLE_LOG:
+  difficulty: 0
+ACACIA_LOG:
+  difficulty: 0
+DARK_OAK_LOG:
+  difficulty: 0
+COAL:
+  difficulty: 0
+WHEAT:
+  difficulty: 0
+CARROT:
+  difficulty: 0
+POTATO:
+  difficulty: 0
+APPLE:
+  difficulty: 0
+LEATHER:
+  difficulty: 1
+IRON_INGOT:
+  difficulty: 1
+COPPER_INGOT:
+  difficulty: 1
+FLINT:
+  difficulty: 1
+FEATHER:
+  difficulty: 1
+STRING:
+  difficulty: 1
+BONE:
+  difficulty: 1
+SPIDER_EYE:
+  difficulty: 1
+ROTTEN_FLESH:
+  difficulty: 1
+SLIME_BALL:
+  difficulty: 1
+GUNPOWDER:
+  difficulty: 1
+SUGAR_CANE:
+  difficulty: 1
+CACTUS:
+  difficulty: 1
+MELON_SLICE:
+  difficulty: 1
+PUMPKIN:
+  difficulty: 1
+GOLD_INGOT:
+  difficulty: 2
+LAPIS_LAZULI:
+  difficulty: 2
+REDSTONE:
+  difficulty: 2
+DIAMOND:
+  difficulty: 3
+EMERALD:
+  difficulty: 3
+BLAZE_ROD:
+  difficulty: 3
+  tags: [NETHER]
+NETHER_STAR:
+  difficulty: 4
+ELYTRA:
+  difficulty: 4
+  tags: [THE_END]
+SHULKER_SHELL:
+  difficulty: 4
+  tags: [THE_END]
+DRAGON_EGG:
+  difficulty: 4
+  tags: [THE_END]

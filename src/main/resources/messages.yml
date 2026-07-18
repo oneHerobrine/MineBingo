@@ -1,0 +1,36 @@
+# MineBingo 消息配置（支持 & 颜色代码）
+
+prefix: "&8[&bMineBingo&8] "
+
+join: "&a你已加入游戏！使用快捷栏物品选择队伍并准备。"
+leave: "&c你已离开游戏。"
+not-in-game: "&c你当前不在游戏中。"
+game-full: "&c游戏已满员。"
+game-in-progress: "&c游戏正在进行中，无法加入。"
+
+team-join: "&a你加入了 {team}&a 队！"
+team-leave: "&7你离开了队伍。"
+team-full: "&c该队伍已满。"
+
+ready: "&a你已准备就绪！"
+unready: "&7你取消了准备。"
+all-ready: "&e所有玩家已准备，倒计时缩短到 {seconds} 秒！"
+
+countdown-waiting: "&e等待玩家... &7({current}/{min})"
+countdown-starting: "&e游戏将在 &c{seconds} &e秒后开始！"
+countdown-cancelled: "&c玩家不足，倒计时已取消。"
+
+game-start: "&a&l游戏开始！请观察四周，准备落地！"
+game-start-instruction:
+  - "&e&l== MineBingo 规则 =="
+  - "&7在 5x5 格子中收集物品，率先连线的队伍获胜！"
+  - "&7连线方式：横、竖、斜线均可。"
+  - "&7手持地图查看收集进度。"
+
+observation-countdown: "&e{seconds} 秒后开始缓降..."
+
+collect: "{team} &e的 &b{player} &e收集了 &a{item}&e！"
+team-win: "&6&l{team} &6&l获得了胜利！"
+game-draw: "&e游戏平局！"
+
+bingo-line: "&a&lBINGO！{team} &a&l完成了一条连线！"
