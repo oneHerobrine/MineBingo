@@ -1,12 +1,11 @@
 package dev.onelili.minebingo.game;
 
-import lombok.Getter;
-import lombok.Setter;
+import dev.onelili.minebingo.map.MapRenderer;
 import org.bukkit.World;
+import org.bukkit.map.MapView;
 
 import java.util.*;
 
-@Getter
 public class Arena {
     private final UUID id;
     private final Map<TeamColor, BingoTeam> teams = new LinkedHashMap<>();
@@ -15,11 +14,14 @@ public class Arena {
     private final Set<UUID> readyPlayers = new HashSet<>();
     private final Set<UUID> drawVotes = new HashSet<>();
 
-    @Setter private GamePhase phase = GamePhase.WAITING;
-    @Setter private BingoBoard board;
-    @Setter private World overworld;
-    @Setter private BingoTeam winner;
-    @Setter private int countdown; // 当前倒计时秒数
+    private GamePhase phase = GamePhase.WAITING;
+    private BingoBoard board;
+    private World overworld;
+    private BingoTeam winner;
+    private int countdown;
+    private boolean allReadyMode;
+    private MapView mapView;
+    private MapRenderer mapRenderer;
 
     public Arena(UUID id) {
         this.id = id;
@@ -35,17 +37,18 @@ public class Arena {
     }
 
     public boolean removePlayer(UUID uuid) {
-        players.remove(uuid);
+        boolean removed = players.remove(uuid);
         readyPlayers.remove(uuid);
+        drawVotes.remove(uuid);
         BingoTeam team = playerTeams.remove(uuid);
         if (team != null) team.removePlayer(uuid);
-        return true;
+        return removed;
     }
 
     public void assignTeam(UUID uuid, BingoTeam team) {
-        BingoTeam old = playerTeams.put(uuid, team);
+        BingoTeam old = team == null ? playerTeams.remove(uuid) : playerTeams.put(uuid, team);
         if (old != null) old.removePlayer(uuid);
-        team.addPlayer(uuid);
+        if (team != null) team.addPlayer(uuid);
     }
 
     public boolean setReady(UUID uuid) { return readyPlayers.add(uuid); }
@@ -62,4 +65,26 @@ public class Arena {
     public Collection<BingoTeam> activeTeams() {
         return teams.values().stream().filter(t -> !t.isEmpty()).toList();
     }
+
+    public UUID getId() { return id; }
+    public Map<TeamColor, BingoTeam> getTeams() { return teams; }
+    public Map<UUID, BingoTeam> getPlayerTeams() { return playerTeams; }
+    public Set<UUID> getPlayers() { return players; }
+    public Set<UUID> getReadyPlayers() { return readyPlayers; }
+    public GamePhase getPhase() { return phase; }
+    public void setPhase(GamePhase phase) { this.phase = phase; }
+    public BingoBoard getBoard() { return board; }
+    public void setBoard(BingoBoard board) { this.board = board; }
+    public World getOverworld() { return overworld; }
+    public void setOverworld(World overworld) { this.overworld = overworld; }
+    public BingoTeam getWinner() { return winner; }
+    public void setWinner(BingoTeam winner) { this.winner = winner; }
+    public int getCountdown() { return countdown; }
+    public void setCountdown(int countdown) { this.countdown = countdown; }
+    public boolean isAllReadyMode() { return allReadyMode; }
+    public void setAllReadyMode(boolean allReadyMode) { this.allReadyMode = allReadyMode; }
+    public MapView getMapView() { return mapView; }
+    public void setMapView(MapView mapView) { this.mapView = mapView; }
+    public MapRenderer getMapRenderer() { return mapRenderer; }
+    public void setMapRenderer(MapRenderer mapRenderer) { this.mapRenderer = mapRenderer; }
 }

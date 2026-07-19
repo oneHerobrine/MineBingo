@@ -1,15 +1,13 @@
 name: MineBingo
 version: ${project.version}
 main: dev.onelili.minebingo.MineBingo
-api-version: '1.21'
-folia-supported: true
+api-version: '26.2'
 depend:
   - Worlds
-  - ProtocolLib
 commands:
   bingo:
     description: MineBingo main command
-    usage: /bingo <join|leave|status|start|stop|reload>
+    usage: /bingo <join|leave|draw|status|start|stop|reload>
     permission: minebingo.use
 permissions:
   minebingo.use:

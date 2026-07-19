@@ -3,6 +3,12 @@ package dev.onelili.minebingo.command;
 import dev.onelili.minebingo.MineBingo;
 import dev.onelili.minebingo.game.Arena;
 import dev.onelili.minebingo.game.ArenaManager;
+import dev.onelili.minebingo.game.BingoTeam;
+import dev.onelili.minebingo.game.GamePhase;
+import dev.onelili.minebingo.game.TeamColor;
+import dev.onelili.minebingo.util.Config;
+import org.bukkit.Bukkit;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -12,7 +18,10 @@ import org.bukkit.entity.Player;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
+import java.util.UUID;
 
 /**
  * 处理 /bingo 主命令及所有子命令。
@@ -21,6 +30,7 @@ import java.util.List;
  * <ul>
  *   <li>join   — 加入游戏（玩家专用）</li>
  *   <li>leave  — 离开游戏（玩家专用）</li>
+ *   <li>draw   — 发起或取消平局投票（玩家专用）</li>
  *   <li>start  — 管理员强制开始（权限 minebingo.admin）</li>
  *   <li>stop   — 管理员强制停止（权限 minebingo.admin）</li>
  *   <li>reload — 重载插件配置（权限 minebingo.admin）</li>
@@ -42,7 +52,7 @@ public class BingoCommand implements CommandExecutor, TabCompleter {
 
         ArenaManager arenaManager = MineBingo.getInstance().getArenaManager();
 
-        switch (args[0].toLowerCase()) {
+        switch (args[0].toLowerCase(Locale.ROOT)) {
             case "join" -> {
                 Player player = requirePlayer(sender);
                 if (player == null) return true;
@@ -52,6 +62,11 @@ public class BingoCommand implements CommandExecutor, TabCompleter {
                 Player player = requirePlayer(sender);
                 if (player == null) return true;
                 arenaManager.leaveArena(player);
+            }
+            case "draw" -> {
+                Player player = requirePlayer(sender);
+                if (player == null) return true;
+                arenaManager.toggleDrawVote(player);
             }
             case "start" -> {
                 if (!sender.hasPermission(PERM_ADMIN)) {
@@ -88,11 +103,11 @@ public class BingoCommand implements CommandExecutor, TabCompleter {
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (args.length == 1) {
-            List<String> subs = new ArrayList<>(Arrays.asList("join", "leave", "status"));
+            List<String> subs = new ArrayList<>(Arrays.asList("join", "leave", "draw", "status"));
             if (sender.hasPermission(PERM_ADMIN)) {
                 subs.addAll(Arrays.asList("start", "stop", "reload"));
             }
-            String input = args[0].toLowerCase();
+            String input = args[0].toLowerCase(Locale.ROOT);
             return subs.stream()
                     .filter(s -> s.startsWith(input))
                     .toList();
@@ -121,10 +136,44 @@ public class BingoCommand implements CommandExecutor, TabCompleter {
         if (arena == null) {
             sender.sendMessage("§7当前没有活跃的游戏。");
         } else {
-            sender.sendMessage("§e游戏状态: §f" + arena.getPhase().name());
-            sender.sendMessage("§e在线玩家: §f" + arena.getPlayers().size());
-            sender.sendMessage("§e倒计时:   §f" + arena.getCountdown() + " 秒");
+            sender.sendMessage("§8§m---------------- §b§lMineBingo §8§m----------------");
+            sender.sendMessage("§e阶段 §8» §f" + phaseName(arena.getPhase())
+                    + "   §e玩家 §8» §f" + arena.getPlayers().size());
+            if (arena.getCountdown() >= 0) {
+                sender.sendMessage("§e倒计时 §8» §c" + arena.getCountdown() + " §f秒");
+            }
+
+            int teamCount = Math.max(1, Math.min(Config.getMaxTeams(), TeamColor.values().length));
+            for (TeamColor color : Arrays.stream(TeamColor.values()).limit(teamCount).toList()) {
+                BingoTeam team = arena.getTeams().get(color);
+                List<String> names = team == null ? List.of() : team.getPlayers().stream()
+                        .map(BingoCommand::playerName)
+                        .sorted(Comparator.naturalOrder())
+                        .toList();
+                String members = names.isEmpty() ? "§8暂无成员" : "§f" + String.join("§7, §f", names);
+                sender.sendMessage(color.getLegacyColor() + "§l■ " + color.getDisplayName()
+                        + " §8[§f" + names.size() + "§8/§f" + Config.getMaxPerTeam()
+                        + "§8] §7- " + members);
+            }
+            sender.sendMessage("§8§m-------------------------------------------");
         }
+    }
+
+    private static String phaseName(GamePhase phase) {
+        return switch (phase) {
+            case WAITING -> "等待玩家";
+            case STARTING -> "准备开始";
+            case OBSERVING -> "观察出生点";
+            case RUNNING -> "游戏进行中";
+            case FINISHING -> "结算中";
+        };
+    }
+
+    private static String playerName(UUID uuid) {
+        Player online = Bukkit.getPlayer(uuid);
+        if (online != null) return online.getName();
+        OfflinePlayer offline = Bukkit.getOfflinePlayer(uuid);
+        return offline.getName() == null ? uuid.toString().substring(0, 8) : offline.getName();
     }
 
     /**
@@ -134,6 +183,7 @@ public class BingoCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage("§8§l== §bMineBingo §8§l==");
         sender.sendMessage("§e/bingo join   §7- 加入游戏");
         sender.sendMessage("§e/bingo leave  §7- 离开游戏");
+        sender.sendMessage("§e/bingo draw   §7- 发起或取消平局投票");
         sender.sendMessage("§e/bingo status §7- 查看状态");
         if (sender.hasPermission(PERM_ADMIN)) {
             sender.sendMessage("§e/bingo start  §7- 强制开始");

@@ -7,10 +7,9 @@ import dev.onelili.minebingo.game.GamePhase;
 import dev.onelili.minebingo.game.ArenaManager;
 import dev.onelili.minebingo.gui.TeamSelectorGui;
 import dev.onelili.minebingo.util.Config;
-import dev.onelili.minebingo.util.Messages;
+import io.papermc.paper.event.player.PlayerInventorySlotChangeEvent;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -20,11 +19,11 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.event.player.PlayerInventorySlotChangeEvent;
 import org.bukkit.event.player.PlayerKickEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
@@ -33,7 +32,6 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
@@ -51,15 +49,9 @@ public class GameListener implements Listener {
         return MineBingo.getInstance().getTeamSelectorGui();
     }
 
-    private NamespacedKey noCheckKey() {
-        return new NamespacedKey(MineBingo.getInstance(), "no_check");
-    }
-
     /** 判断物品是否有 no_check PDC 标记 */
     private boolean isNoCheck(ItemStack item) {
-        if (item == null || item.getType() == Material.AIR || !item.hasItemMeta()) return false;
-        return item.getItemMeta().getPersistentDataContainer()
-                .has(noCheckKey(), PersistentDataType.BYTE);
+        return getArenaManager().isNoCheck(item);
     }
 
     /** 给物品打上 no_check PDC 标记 */
@@ -67,7 +59,7 @@ public class GameListener implements Listener {
         if (item == null || item.getType() == Material.AIR) return;
         ItemMeta meta = item.getItemMeta();
         if (meta == null) return;
-        meta.getPersistentDataContainer().set(noCheckKey(), PersistentDataType.BYTE, (byte) 1);
+        getArenaManager().markNoCheck(meta);
         item.setItemMeta(meta);
     }
 
@@ -77,12 +69,19 @@ public class GameListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onPlayerQuit(PlayerQuitEvent event) {
-        getArenaManager().leaveArena(event.getPlayer());
+        getArenaManager().handleDisconnect(event.getPlayer());
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onPlayerKick(PlayerKickEvent event) {
-        getArenaManager().leaveArena(event.getPlayer());
+        getArenaManager().handleDisconnect(event.getPlayer());
+    }
+
+    @EventHandler(priority = EventPriority.NORMAL)
+    public void onPlayerDeath(PlayerDeathEvent event) {
+        Arena arena = getArenaManager().getArena(event.getEntity());
+        if (arena == null || arena.getPhase() != GamePhase.RUNNING) return;
+        event.getDrops().removeIf(this::isNoCheck);
     }
 
     // -------------------------------------------------------------------------
@@ -178,26 +177,23 @@ public class GameListener implements Listener {
             Location to = event.getTo();
             if (to == null) return;
 
-            boolean xyzChanged = from.getBlockX() != to.getBlockX()
-                    || from.getBlockY() != to.getBlockY()
-                    || from.getBlockZ() != to.getBlockZ();
+            boolean xyzChanged = Double.compare(from.getX(), to.getX()) != 0
+                    || Double.compare(from.getY(), to.getY()) != 0
+                    || Double.compare(from.getZ(), to.getZ()) != 0;
 
             if (xyzChanged) {
-                // 重置到出生点（保留视角方向）
-                BingoTeam team = arena.teamOf(player.getUniqueId());
-                if (team != null && team.getSpawn() != null) {
-                    Location spawn = team.getSpawn().clone();
-                    spawn.setYaw(to.getYaw());
-                    spawn.setPitch(to.getPitch());
-                    event.setTo(spawn);
-                }
+                Location allowed = from.clone();
+                allowed.setYaw(to.getYaw());
+                allowed.setPitch(to.getPitch());
+                event.setTo(allowed);
             }
             return;
         }
 
         if (phase == GamePhase.RUNNING) {
             // 落地时移除缓降效果
-            if (player.isOnGround()) {
+            Location to = event.getTo();
+            if (to != null && !to.clone().subtract(0, 0.05, 0).getBlock().isPassable()) {
                 player.removePotionEffect(PotionEffectType.SLOW_FALLING);
             }
         }
@@ -219,22 +215,19 @@ public class GameListener implements Listener {
         event.setRespawnLocation(team.getSpawn());
 
         // 复活后给予缓降效果（稍微延迟以确保传送生效）
-        MineBingo.getInstance().getServer().getScheduler().runTaskLater(
-                MineBingo.getInstance(),
-                () -> {
-                    if (player.isOnline()) {
-                        player.addPotionEffect(new PotionEffect(
-                                PotionEffectType.SLOW_FALLING,
-                                Integer.MAX_VALUE,
-                                0,
-                                false,
-                                false,
-                                false
-                        ));
-                    }
-                },
-                1L
-        );
+        getArenaManager().runForPlayerLater(player, () -> {
+            if (player.isOnline()) {
+                player.addPotionEffect(new PotionEffect(
+                        PotionEffectType.SLOW_FALLING,
+                        Integer.MAX_VALUE,
+                        0,
+                        false,
+                        false,
+                        false
+                ));
+                getArenaManager().restoreRunningLoadout(player);
+            }
+        }, 1L);
     }
 
     // -------------------------------------------------------------------------
@@ -310,11 +303,7 @@ public class GameListener implements Listener {
             if (heldType == Material.GRAY_DYE) {
                 // 已准备 → 尝试取消
                 event.setCancelled(true);
-                if (!arena.isAllReadyMode()) {
-                    getArenaManager().unsetReady(player);
-                } else {
-                    Messages.send(player, "cannot-unready");
-                }
+                getArenaManager().unsetReady(player);
                 return;
             }
         }
@@ -322,7 +311,7 @@ public class GameListener implements Listener {
         // 槽位 8：红色染料 → 离开
         if (heldSlot == 8 && heldType == Material.RED_DYE) {
             event.setCancelled(true);
-            getArenaManager().leave(player);
+            getArenaManager().leaveArena(player);
         }
     }
 
@@ -336,7 +325,7 @@ public class GameListener implements Listener {
         Arena arena = getArenaManager().getArena(player);
         if (arena == null || arena.getPhase() != GamePhase.RUNNING) return;
 
-        ItemStack newItem = event.getNewItem();
+        ItemStack newItem = event.getNewItemStack();
         if (newItem == null || newItem.getType() == Material.AIR) return;
 
         // 已标记 no_check 的物品跳过

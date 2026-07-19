@@ -9,13 +9,14 @@ import net.thenextlvl.worlds.WorldsAccess;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 
+import java.util.Locale;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 /**
  * 世界管理工具类，封装 Worlds API 的创建/删除操作。
  * <p>
- * 所有方法均返回 {@link CompletableFuture}，兼容 Paper 和 Folia。
+ * 所有方法均返回 {@link CompletableFuture}，避免阻塞 Paper 主线程。
  */
 public final class WorldUtil {
 
@@ -31,7 +32,10 @@ public final class WorldUtil {
      */
     public static CompletableFuture<World> createGameWorld(UUID arenaId) {
         String shortId = arenaId.toString().replace("-", "").substring(0, 8);
-        String worldName = Config.getWorldPrefix() + shortId;
+        String prefix = Config.getWorldPrefix().toLowerCase(Locale.ROOT)
+                .replaceAll("[^a-z0-9._-]", "_");
+        if (prefix.isBlank()) prefix = "bingo_";
+        String worldName = prefix + shortId;
         Key key = Key.key("minebingo", worldName);
 
         Level level = Level.builder(key)

@@ -1,93 +1,6301 @@
-# MineBingo Board Configuration
-# 每种物品的难度 0-4，tags 可选
-# 格式：
-# MATERIAL_NAME:
-#   difficulty: 0-4
-#   tags: [NETHER, THE_END, etc]  # 可选
+# MineBingo 26.2 complete material registry
+# ITEM: inventory item; BLOCK: placeable block item; BLOCK_STATE: technical block without an item form.
+# CREATIVE_ONLY and UNOBTAINABLE entries are documented but excluded from survival board generation.
 
-STONE:
+tags:
+  NETHER:
+    limit: 5
+  THE_END:
+    limit: 3
+  UNDERWATER:
+    limit: 4
+  RARE_DROP:
+    limit: 3
+  CREATIVE_ONLY:
+    limit: 0
+  UNOBTAINABLE:
+    limit: 0
+ACACIA_BOAT:
+  kind: ITEM
+  difficulty: 1
+ACACIA_BUTTON:
+  kind: BLOCK
   difficulty: 0
-COBBLESTONE:
+ACACIA_CHEST_BOAT:
+  kind: ITEM
+  difficulty: 1
+ACACIA_DOOR:
+  kind: BLOCK
   difficulty: 0
-DIRT:
+ACACIA_FENCE:
+  kind: BLOCK
   difficulty: 0
-SAND:
+ACACIA_FENCE_GATE:
+  kind: BLOCK
   difficulty: 0
-GRAVEL:
+ACACIA_HANGING_SIGN:
+  kind: BLOCK
   difficulty: 0
-OAK_LOG:
-  difficulty: 0
-SPRUCE_LOG:
-  difficulty: 0
-BIRCH_LOG:
-  difficulty: 0
-JUNGLE_LOG:
+ACACIA_LEAVES:
+  kind: BLOCK
   difficulty: 0
 ACACIA_LOG:
+  kind: BLOCK
   difficulty: 0
-DARK_OAK_LOG:
+ACACIA_PLANKS:
+  kind: BLOCK
   difficulty: 0
-COAL:
+ACACIA_PRESSURE_PLATE:
+  kind: BLOCK
   difficulty: 0
-WHEAT:
+ACACIA_SAPLING:
+  kind: BLOCK
   difficulty: 0
-CARROT:
+ACACIA_SHELF:
+  kind: BLOCK
+  difficulty: 1
+ACACIA_SIGN:
+  kind: BLOCK
   difficulty: 0
-POTATO:
+ACACIA_SLAB:
+  kind: BLOCK
   difficulty: 0
+ACACIA_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+ACACIA_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 0
+ACACIA_WALL_HANGING_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+ACACIA_WALL_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+ACACIA_WOOD:
+  kind: BLOCK
+  difficulty: 0
+ACTIVATOR_RAIL:
+  kind: BLOCK
+  difficulty: 1
+AIR:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+ALLAY_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+ALLIUM:
+  kind: BLOCK
+  difficulty: 1
+AMETHYST_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+AMETHYST_CLUSTER:
+  kind: BLOCK
+  difficulty: 1
+AMETHYST_SHARD:
+  kind: ITEM
+  difficulty: 1
+ANCIENT_DEBRIS:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - NETHER
+  - RARE_DROP
+ANDESITE:
+  kind: BLOCK
+  difficulty: 0
+ANDESITE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+ANDESITE_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+ANDESITE_WALL:
+  kind: BLOCK
+  difficulty: 1
+ANGLER_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+ANVIL:
+  kind: BLOCK
+  difficulty: 1
 APPLE:
+  kind: ITEM
   difficulty: 0
-LEATHER:
+ARCHER_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+ARMADILLO_SCUTE:
+  kind: ITEM
+  difficulty: 2
+ARMADILLO_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+ARMOR_STAND:
+  kind: ITEM
+  difficulty: 2
+ARMS_UP_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+ARROW:
+  kind: ITEM
+  difficulty: 2
+ATTACHED_MELON_STEM:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+ATTACHED_PUMPKIN_STEM:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+AXOLOTL_BUCKET:
+  kind: ITEM
   difficulty: 1
-IRON_INGOT:
+AXOLOTL_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+AZALEA:
+  kind: BLOCK
   difficulty: 1
-COPPER_INGOT:
+AZALEA_LEAVES:
+  kind: BLOCK
+  difficulty: 0
+AZURE_BLUET:
+  kind: BLOCK
   difficulty: 1
-FLINT:
+BAKED_POTATO:
+  kind: ITEM
+  difficulty: 2
+BAMBOO:
+  kind: BLOCK
+  difficulty: 0
+BAMBOO_BLOCK:
+  kind: BLOCK
+  difficulty: 0
+BAMBOO_BUTTON:
+  kind: BLOCK
+  difficulty: 0
+BAMBOO_CHEST_RAFT:
+  kind: ITEM
+  difficulty: 2
+BAMBOO_DOOR:
+  kind: BLOCK
+  difficulty: 0
+BAMBOO_FENCE:
+  kind: BLOCK
+  difficulty: 0
+BAMBOO_FENCE_GATE:
+  kind: BLOCK
+  difficulty: 0
+BAMBOO_HANGING_SIGN:
+  kind: BLOCK
+  difficulty: 0
+BAMBOO_MOSAIC:
+  kind: BLOCK
   difficulty: 1
-FEATHER:
+BAMBOO_MOSAIC_SLAB:
+  kind: BLOCK
+  difficulty: 0
+BAMBOO_MOSAIC_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+BAMBOO_PLANKS:
+  kind: BLOCK
+  difficulty: 0
+BAMBOO_PRESSURE_PLATE:
+  kind: BLOCK
+  difficulty: 0
+BAMBOO_RAFT:
+  kind: ITEM
+  difficulty: 2
+BAMBOO_SAPLING:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+BAMBOO_SHELF:
+  kind: BLOCK
   difficulty: 1
-STRING:
+BAMBOO_SIGN:
+  kind: BLOCK
+  difficulty: 0
+BAMBOO_SLAB:
+  kind: BLOCK
+  difficulty: 0
+BAMBOO_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+BAMBOO_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 0
+BAMBOO_WALL_HANGING_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+BAMBOO_WALL_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+BARREL:
+  kind: BLOCK
   difficulty: 1
+BARRIER:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+BASALT:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+BAT_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+BEACON:
+  kind: BLOCK
+  difficulty: 3
+BEDROCK:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+BEEF:
+  kind: ITEM
+  difficulty: 2
+BEEHIVE:
+  kind: BLOCK
+  difficulty: 1
+BEETROOT:
+  kind: ITEM
+  difficulty: 0
+BEETROOTS:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+BEETROOT_SEEDS:
+  kind: ITEM
+  difficulty: 0
+BEETROOT_SOUP:
+  kind: ITEM
+  difficulty: 2
+BEE_NEST:
+  kind: BLOCK
+  difficulty: 1
+BEE_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+BELL:
+  kind: BLOCK
+  difficulty: 1
+BIG_DRIPLEAF:
+  kind: BLOCK
+  difficulty: 1
+BIG_DRIPLEAF_STEM:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+BIRCH_BOAT:
+  kind: ITEM
+  difficulty: 1
+BIRCH_BUTTON:
+  kind: BLOCK
+  difficulty: 0
+BIRCH_CHEST_BOAT:
+  kind: ITEM
+  difficulty: 1
+BIRCH_DOOR:
+  kind: BLOCK
+  difficulty: 0
+BIRCH_FENCE:
+  kind: BLOCK
+  difficulty: 0
+BIRCH_FENCE_GATE:
+  kind: BLOCK
+  difficulty: 0
+BIRCH_HANGING_SIGN:
+  kind: BLOCK
+  difficulty: 0
+BIRCH_LEAVES:
+  kind: BLOCK
+  difficulty: 0
+BIRCH_LOG:
+  kind: BLOCK
+  difficulty: 0
+BIRCH_PLANKS:
+  kind: BLOCK
+  difficulty: 0
+BIRCH_PRESSURE_PLATE:
+  kind: BLOCK
+  difficulty: 0
+BIRCH_SAPLING:
+  kind: BLOCK
+  difficulty: 0
+BIRCH_SHELF:
+  kind: BLOCK
+  difficulty: 1
+BIRCH_SIGN:
+  kind: BLOCK
+  difficulty: 0
+BIRCH_SLAB:
+  kind: BLOCK
+  difficulty: 0
+BIRCH_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+BIRCH_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 0
+BIRCH_WALL_HANGING_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+BIRCH_WALL_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+BIRCH_WOOD:
+  kind: BLOCK
+  difficulty: 0
+BLACKSTONE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+BLACKSTONE_SLAB:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+BLACKSTONE_STAIRS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+BLACKSTONE_WALL:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+BLACK_BANNER:
+  kind: BLOCK
+  difficulty: 0
+BLACK_BED:
+  kind: BLOCK
+  difficulty: 0
+BLACK_BUNDLE:
+  kind: ITEM
+  difficulty: 2
+BLACK_CANDLE:
+  kind: BLOCK
+  difficulty: 0
+BLACK_CANDLE_CAKE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+BLACK_CARPET:
+  kind: BLOCK
+  difficulty: 0
+BLACK_CONCRETE:
+  kind: BLOCK
+  difficulty: 0
+BLACK_CONCRETE_POWDER:
+  kind: BLOCK
+  difficulty: 0
+BLACK_DYE:
+  kind: ITEM
+  difficulty: 0
+BLACK_GLAZED_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+BLACK_HARNESS:
+  kind: ITEM
+  difficulty: 2
+BLACK_SHULKER_BOX:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+BLACK_STAINED_GLASS:
+  kind: BLOCK
+  difficulty: 0
+BLACK_STAINED_GLASS_PANE:
+  kind: BLOCK
+  difficulty: 0
+BLACK_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+BLACK_WALL_BANNER:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+BLACK_WOOL:
+  kind: BLOCK
+  difficulty: 0
+BLADE_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+BLAST_FURNACE:
+  kind: BLOCK
+  difficulty: 1
+BLAZE_POWDER:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - NETHER
+BLAZE_ROD:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - NETHER
+BLAZE_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - NETHER
+BLUE_BANNER:
+  kind: BLOCK
+  difficulty: 0
+BLUE_BED:
+  kind: BLOCK
+  difficulty: 0
+BLUE_BUNDLE:
+  kind: ITEM
+  difficulty: 2
+BLUE_CANDLE:
+  kind: BLOCK
+  difficulty: 0
+BLUE_CANDLE_CAKE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+BLUE_CARPET:
+  kind: BLOCK
+  difficulty: 0
+BLUE_CONCRETE:
+  kind: BLOCK
+  difficulty: 0
+BLUE_CONCRETE_POWDER:
+  kind: BLOCK
+  difficulty: 0
+BLUE_DYE:
+  kind: ITEM
+  difficulty: 0
+BLUE_EGG:
+  kind: ITEM
+  difficulty: 1
+BLUE_GLAZED_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+BLUE_HARNESS:
+  kind: ITEM
+  difficulty: 2
+BLUE_ICE:
+  kind: BLOCK
+  difficulty: 1
+BLUE_ORCHID:
+  kind: BLOCK
+  difficulty: 1
+BLUE_SHULKER_BOX:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+BLUE_STAINED_GLASS:
+  kind: BLOCK
+  difficulty: 0
+BLUE_STAINED_GLASS_PANE:
+  kind: BLOCK
+  difficulty: 0
+BLUE_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+BLUE_WALL_BANNER:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+BLUE_WOOL:
+  kind: BLOCK
+  difficulty: 0
+BOGGED_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+BOLT_ARMOR_TRIM_SMITHING_TEMPLATE:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
 BONE:
+  kind: ITEM
   difficulty: 1
-SPIDER_EYE:
+BONE_BLOCK:
+  kind: BLOCK
   difficulty: 1
-ROTTEN_FLESH:
+BONE_MEAL:
+  kind: ITEM
   difficulty: 1
-SLIME_BALL:
+BOOK:
+  kind: ITEM
   difficulty: 1
-GUNPOWDER:
+BOOKSHELF:
+  kind: BLOCK
   difficulty: 1
-SUGAR_CANE:
+BORDURE_INDENTED_BANNER_PATTERN:
+  kind: ITEM
+  difficulty: 0
+BOW:
+  kind: ITEM
+  difficulty: 2
+BOWL:
+  kind: ITEM
+  difficulty: 2
+BRAIN_CORAL:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+BRAIN_CORAL_BLOCK:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+BRAIN_CORAL_FAN:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+BRAIN_CORAL_WALL_FAN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - UNDERWATER
+BREAD:
+  kind: ITEM
+  difficulty: 1
+BREEZE_ROD:
+  kind: ITEM
+  difficulty: 3
+BREEZE_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+BREWER_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+BREWING_STAND:
+  kind: BLOCK
+  difficulty: 1
+BRICK:
+  kind: ITEM
+  difficulty: 1
+BRICKS:
+  kind: BLOCK
+  difficulty: 0
+BRICK_SLAB:
+  kind: BLOCK
+  difficulty: 0
+BRICK_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+BRICK_WALL:
+  kind: BLOCK
+  difficulty: 1
+BROWN_BANNER:
+  kind: BLOCK
+  difficulty: 0
+BROWN_BED:
+  kind: BLOCK
+  difficulty: 0
+BROWN_BUNDLE:
+  kind: ITEM
+  difficulty: 2
+BROWN_CANDLE:
+  kind: BLOCK
+  difficulty: 0
+BROWN_CANDLE_CAKE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+BROWN_CARPET:
+  kind: BLOCK
+  difficulty: 0
+BROWN_CONCRETE:
+  kind: BLOCK
+  difficulty: 0
+BROWN_CONCRETE_POWDER:
+  kind: BLOCK
+  difficulty: 0
+BROWN_DYE:
+  kind: ITEM
+  difficulty: 0
+BROWN_EGG:
+  kind: ITEM
+  difficulty: 1
+BROWN_GLAZED_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+BROWN_HARNESS:
+  kind: ITEM
+  difficulty: 2
+BROWN_MUSHROOM:
+  kind: BLOCK
+  difficulty: 1
+BROWN_MUSHROOM_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+BROWN_SHULKER_BOX:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+BROWN_STAINED_GLASS:
+  kind: BLOCK
+  difficulty: 0
+BROWN_STAINED_GLASS_PANE:
+  kind: BLOCK
+  difficulty: 0
+BROWN_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+BROWN_WALL_BANNER:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+BROWN_WOOL:
+  kind: BLOCK
+  difficulty: 0
+BRUSH:
+  kind: ITEM
+  difficulty: 2
+BUBBLE_COLUMN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+BUBBLE_CORAL:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+BUBBLE_CORAL_BLOCK:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+BUBBLE_CORAL_FAN:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+BUBBLE_CORAL_WALL_FAN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - UNDERWATER
+BUCKET:
+  kind: ITEM
+  difficulty: 1
+BUDDING_AMETHYST:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - CREATIVE_ONLY
+BUNDLE:
+  kind: ITEM
+  difficulty: 2
+BURN_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+BUSH:
+  kind: BLOCK
   difficulty: 1
 CACTUS:
+  kind: BLOCK
+  difficulty: 0
+CACTUS_FLOWER:
+  kind: BLOCK
   difficulty: 1
-MELON_SLICE:
+CAKE:
+  kind: BLOCK
   difficulty: 1
-PUMPKIN:
+CALCITE:
+  kind: BLOCK
+  difficulty: 1
+CALIBRATED_SCULK_SENSOR:
+  kind: BLOCK
+  difficulty: 3
+CAMEL_HUSK_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+CAMEL_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+CAMPFIRE:
+  kind: BLOCK
+  difficulty: 1
+CANDLE:
+  kind: BLOCK
+  difficulty: 0
+CANDLE_CAKE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+CARROT:
+  kind: ITEM
+  difficulty: 0
+CARROTS:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+CARROT_ON_A_STICK:
+  kind: ITEM
+  difficulty: 2
+CARTOGRAPHY_TABLE:
+  kind: BLOCK
+  difficulty: 1
+CARVED_PUMPKIN:
+  kind: BLOCK
+  difficulty: 1
+CAT_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+CAULDRON:
+  kind: BLOCK
+  difficulty: 1
+CAVE_AIR:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+CAVE_SPIDER_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+CAVE_VINES:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+CAVE_VINES_PLANT:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+CHAINMAIL_BOOTS:
+  kind: ITEM
+  difficulty: 2
+CHAINMAIL_CHESTPLATE:
+  kind: ITEM
+  difficulty: 2
+CHAINMAIL_HELMET:
+  kind: ITEM
+  difficulty: 2
+CHAINMAIL_LEGGINGS:
+  kind: ITEM
+  difficulty: 1
+CHAIN_COMMAND_BLOCK:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+CHARCOAL:
+  kind: ITEM
+  difficulty: 1
+CHERRY_BOAT:
+  kind: ITEM
+  difficulty: 1
+CHERRY_BUTTON:
+  kind: BLOCK
+  difficulty: 0
+CHERRY_CHEST_BOAT:
+  kind: ITEM
+  difficulty: 1
+CHERRY_DOOR:
+  kind: BLOCK
+  difficulty: 0
+CHERRY_FENCE:
+  kind: BLOCK
+  difficulty: 0
+CHERRY_FENCE_GATE:
+  kind: BLOCK
+  difficulty: 0
+CHERRY_HANGING_SIGN:
+  kind: BLOCK
+  difficulty: 0
+CHERRY_LEAVES:
+  kind: BLOCK
+  difficulty: 1
+CHERRY_LOG:
+  kind: BLOCK
+  difficulty: 0
+CHERRY_PLANKS:
+  kind: BLOCK
+  difficulty: 0
+CHERRY_PRESSURE_PLATE:
+  kind: BLOCK
+  difficulty: 0
+CHERRY_SAPLING:
+  kind: BLOCK
+  difficulty: 0
+CHERRY_SHELF:
+  kind: BLOCK
+  difficulty: 1
+CHERRY_SIGN:
+  kind: BLOCK
+  difficulty: 0
+CHERRY_SLAB:
+  kind: BLOCK
+  difficulty: 0
+CHERRY_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+CHERRY_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 0
+CHERRY_WALL_HANGING_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+CHERRY_WALL_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+CHERRY_WOOD:
+  kind: BLOCK
+  difficulty: 0
+CHEST:
+  kind: BLOCK
+  difficulty: 1
+CHEST_MINECART:
+  kind: ITEM
+  difficulty: 1
+CHICKEN:
+  kind: ITEM
+  difficulty: 2
+CHICKEN_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+CHIPPED_ANVIL:
+  kind: BLOCK
+  difficulty: 1
+CHISELED_BOOKSHELF:
+  kind: BLOCK
+  difficulty: 1
+CHISELED_CINNABAR:
+  kind: BLOCK
+  difficulty: 1
+CHISELED_COPPER:
+  kind: BLOCK
+  difficulty: 1
+CHISELED_DEEPSLATE:
+  kind: BLOCK
+  difficulty: 1
+CHISELED_NETHER_BRICKS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CHISELED_POLISHED_BLACKSTONE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CHISELED_QUARTZ_BLOCK:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CHISELED_RED_SANDSTONE:
+  kind: BLOCK
+  difficulty: 1
+CHISELED_RESIN_BRICKS:
+  kind: BLOCK
+  difficulty: 1
+CHISELED_SANDSTONE:
+  kind: BLOCK
+  difficulty: 1
+CHISELED_STONE_BRICKS:
+  kind: BLOCK
+  difficulty: 1
+CHISELED_SULFUR:
+  kind: BLOCK
+  difficulty: 1
+CHISELED_TUFF:
+  kind: BLOCK
+  difficulty: 1
+CHISELED_TUFF_BRICKS:
+  kind: BLOCK
+  difficulty: 1
+CHORUS_FLOWER:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+CHORUS_FRUIT:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - THE_END
+CHORUS_PLANT:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+CINNABAR:
+  kind: BLOCK
+  difficulty: 1
+CINNABAR_BRICKS:
+  kind: BLOCK
+  difficulty: 1
+CINNABAR_BRICK_SLAB:
+  kind: BLOCK
+  difficulty: 0
+CINNABAR_BRICK_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+CINNABAR_BRICK_WALL:
+  kind: BLOCK
+  difficulty: 1
+CINNABAR_SLAB:
+  kind: BLOCK
+  difficulty: 0
+CINNABAR_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+CINNABAR_WALL:
+  kind: BLOCK
+  difficulty: 1
+CLAY:
+  kind: BLOCK
+  difficulty: 0
+CLAY_BALL:
+  kind: ITEM
+  difficulty: 0
+CLOCK:
+  kind: ITEM
+  difficulty: 2
+CLOSED_EYEBLOSSOM:
+  kind: BLOCK
+  difficulty: 2
+COAL:
+  kind: ITEM
+  difficulty: 1
+COAL_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+COAL_ORE:
+  kind: BLOCK
+  difficulty: 1
+COARSE_DIRT:
+  kind: BLOCK
+  difficulty: 0
+COAST_ARMOR_TRIM_SMITHING_TEMPLATE:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+COBBLED_DEEPSLATE:
+  kind: BLOCK
+  difficulty: 1
+COBBLED_DEEPSLATE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+COBBLED_DEEPSLATE_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+COBBLED_DEEPSLATE_WALL:
+  kind: BLOCK
+  difficulty: 1
+COBBLESTONE:
+  kind: BLOCK
+  difficulty: 0
+COBBLESTONE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+COBBLESTONE_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+COBBLESTONE_WALL:
+  kind: BLOCK
+  difficulty: 1
+COBWEB:
+  kind: BLOCK
+  difficulty: 1
+COCOA:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+COCOA_BEANS:
+  kind: ITEM
+  difficulty: 1
+COD:
+  kind: ITEM
+  difficulty: 1
+  tags:
+  - UNDERWATER
+COD_BUCKET:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - UNDERWATER
+COD_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - UNDERWATER
+COMMAND_BLOCK:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+COMMAND_BLOCK_MINECART:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+COMPARATOR:
+  kind: BLOCK
+  difficulty: 1
+COMPASS:
+  kind: ITEM
+  difficulty: 2
+COMPOSTER:
+  kind: BLOCK
+  difficulty: 1
+CONDUIT:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - UNDERWATER
+COOKED_BEEF:
+  kind: ITEM
+  difficulty: 2
+COOKED_CHICKEN:
+  kind: ITEM
+  difficulty: 2
+COOKED_COD:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - UNDERWATER
+COOKED_MUTTON:
+  kind: ITEM
+  difficulty: 2
+COOKED_PORKCHOP:
+  kind: ITEM
+  difficulty: 2
+COOKED_RABBIT:
+  kind: ITEM
+  difficulty: 2
+COOKED_SALMON:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - UNDERWATER
+COOKIE:
+  kind: ITEM
+  difficulty: 2
+COPPER_AXE:
+  kind: ITEM
+  difficulty: 1
+COPPER_BARS:
+  kind: BLOCK
+  difficulty: 1
+COPPER_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+COPPER_BOOTS:
+  kind: ITEM
+  difficulty: 1
+COPPER_BULB:
+  kind: BLOCK
+  difficulty: 1
+COPPER_CHAIN:
+  kind: BLOCK
+  difficulty: 1
+COPPER_CHEST:
+  kind: BLOCK
+  difficulty: 1
+COPPER_CHESTPLATE:
+  kind: ITEM
+  difficulty: 1
+COPPER_DOOR:
+  kind: BLOCK
+  difficulty: 0
+COPPER_GOLEM_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+COPPER_GOLEM_STATUE:
+  kind: BLOCK
+  difficulty: 1
+COPPER_GRATE:
+  kind: BLOCK
+  difficulty: 1
+COPPER_HELMET:
+  kind: ITEM
+  difficulty: 1
+COPPER_HOE:
+  kind: ITEM
+  difficulty: 1
+COPPER_HORSE_ARMOR:
+  kind: ITEM
+  difficulty: 1
+COPPER_INGOT:
+  kind: ITEM
+  difficulty: 1
+COPPER_LANTERN:
+  kind: BLOCK
+  difficulty: 1
+COPPER_LEGGINGS:
+  kind: ITEM
+  difficulty: 1
+COPPER_NAUTILUS_ARMOR:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - UNDERWATER
+COPPER_NUGGET:
+  kind: ITEM
+  difficulty: 1
+COPPER_ORE:
+  kind: BLOCK
+  difficulty: 1
+COPPER_PICKAXE:
+  kind: ITEM
+  difficulty: 1
+COPPER_SHOVEL:
+  kind: ITEM
+  difficulty: 1
+COPPER_SPEAR:
+  kind: ITEM
+  difficulty: 1
+COPPER_SWORD:
+  kind: ITEM
+  difficulty: 1
+COPPER_TORCH:
+  kind: BLOCK
+  difficulty: 1
+COPPER_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 0
+COPPER_WALL_TORCH:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+CORNFLOWER:
+  kind: BLOCK
+  difficulty: 1
+COW_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+CRACKED_DEEPSLATE_BRICKS:
+  kind: BLOCK
+  difficulty: 1
+CRACKED_DEEPSLATE_TILES:
+  kind: BLOCK
+  difficulty: 1
+CRACKED_NETHER_BRICKS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CRACKED_POLISHED_BLACKSTONE_BRICKS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CRACKED_STONE_BRICKS:
+  kind: BLOCK
+  difficulty: 1
+CRAFTER:
+  kind: BLOCK
+  difficulty: 1
+CRAFTING_TABLE:
+  kind: BLOCK
+  difficulty: 1
+CREAKING_HEART:
+  kind: BLOCK
+  difficulty: 2
+CREAKING_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+CREEPER_BANNER_PATTERN:
+  kind: ITEM
+  difficulty: 0
+CREEPER_HEAD:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - RARE_DROP
+CREEPER_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+CREEPER_WALL_HEAD:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - RARE_DROP
+CRIMSON_BUTTON:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CRIMSON_DOOR:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CRIMSON_FENCE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CRIMSON_FENCE_GATE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CRIMSON_FUNGUS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CRIMSON_HANGING_SIGN:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CRIMSON_HYPHAE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CRIMSON_NYLIUM:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CRIMSON_PLANKS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CRIMSON_PRESSURE_PLATE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CRIMSON_ROOTS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CRIMSON_SHELF:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CRIMSON_SIGN:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CRIMSON_SLAB:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CRIMSON_STAIRS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CRIMSON_STEM:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CRIMSON_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CRIMSON_WALL_HANGING_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - NETHER
+CRIMSON_WALL_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - NETHER
+CROSSBOW:
+  kind: ITEM
+  difficulty: 2
+CRYING_OBSIDIAN:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+CUT_COPPER:
+  kind: BLOCK
+  difficulty: 1
+CUT_COPPER_SLAB:
+  kind: BLOCK
+  difficulty: 0
+CUT_COPPER_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+CUT_RED_SANDSTONE:
+  kind: BLOCK
+  difficulty: 1
+CUT_RED_SANDSTONE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+CUT_SANDSTONE:
+  kind: BLOCK
+  difficulty: 1
+CUT_SANDSTONE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+CYAN_BANNER:
+  kind: BLOCK
+  difficulty: 0
+CYAN_BED:
+  kind: BLOCK
+  difficulty: 0
+CYAN_BUNDLE:
+  kind: ITEM
+  difficulty: 2
+CYAN_CANDLE:
+  kind: BLOCK
+  difficulty: 0
+CYAN_CANDLE_CAKE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+CYAN_CARPET:
+  kind: BLOCK
+  difficulty: 0
+CYAN_CONCRETE:
+  kind: BLOCK
+  difficulty: 0
+CYAN_CONCRETE_POWDER:
+  kind: BLOCK
+  difficulty: 0
+CYAN_DYE:
+  kind: ITEM
+  difficulty: 0
+CYAN_GLAZED_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+CYAN_HARNESS:
+  kind: ITEM
+  difficulty: 2
+CYAN_SHULKER_BOX:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+CYAN_STAINED_GLASS:
+  kind: BLOCK
+  difficulty: 0
+CYAN_STAINED_GLASS_PANE:
+  kind: BLOCK
+  difficulty: 0
+CYAN_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+CYAN_WALL_BANNER:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+CYAN_WOOL:
+  kind: BLOCK
+  difficulty: 0
+DAMAGED_ANVIL:
+  kind: BLOCK
+  difficulty: 1
+DANDELION:
+  kind: BLOCK
+  difficulty: 0
+DANGER_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+DARK_OAK_BOAT:
+  kind: ITEM
+  difficulty: 1
+DARK_OAK_BUTTON:
+  kind: BLOCK
+  difficulty: 0
+DARK_OAK_CHEST_BOAT:
+  kind: ITEM
+  difficulty: 1
+DARK_OAK_DOOR:
+  kind: BLOCK
+  difficulty: 0
+DARK_OAK_FENCE:
+  kind: BLOCK
+  difficulty: 0
+DARK_OAK_FENCE_GATE:
+  kind: BLOCK
+  difficulty: 0
+DARK_OAK_HANGING_SIGN:
+  kind: BLOCK
+  difficulty: 0
+DARK_OAK_LEAVES:
+  kind: BLOCK
+  difficulty: 0
+DARK_OAK_LOG:
+  kind: BLOCK
+  difficulty: 0
+DARK_OAK_PLANKS:
+  kind: BLOCK
+  difficulty: 0
+DARK_OAK_PRESSURE_PLATE:
+  kind: BLOCK
+  difficulty: 0
+DARK_OAK_SAPLING:
+  kind: BLOCK
+  difficulty: 0
+DARK_OAK_SHELF:
+  kind: BLOCK
+  difficulty: 1
+DARK_OAK_SIGN:
+  kind: BLOCK
+  difficulty: 0
+DARK_OAK_SLAB:
+  kind: BLOCK
+  difficulty: 0
+DARK_OAK_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+DARK_OAK_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 0
+DARK_OAK_WALL_HANGING_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+DARK_OAK_WALL_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+DARK_OAK_WOOD:
+  kind: BLOCK
+  difficulty: 0
+DARK_PRISMARINE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DARK_PRISMARINE_SLAB:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DARK_PRISMARINE_STAIRS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DAYLIGHT_DETECTOR:
+  kind: BLOCK
+  difficulty: 1
+DEAD_BRAIN_CORAL:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DEAD_BRAIN_CORAL_BLOCK:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DEAD_BRAIN_CORAL_FAN:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DEAD_BRAIN_CORAL_WALL_FAN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - UNDERWATER
+DEAD_BUBBLE_CORAL:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DEAD_BUBBLE_CORAL_BLOCK:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DEAD_BUBBLE_CORAL_FAN:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DEAD_BUBBLE_CORAL_WALL_FAN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - UNDERWATER
+DEAD_BUSH:
+  kind: BLOCK
+  difficulty: 1
+DEAD_FIRE_CORAL:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DEAD_FIRE_CORAL_BLOCK:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DEAD_FIRE_CORAL_FAN:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DEAD_FIRE_CORAL_WALL_FAN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - UNDERWATER
+DEAD_HORN_CORAL:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DEAD_HORN_CORAL_BLOCK:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DEAD_HORN_CORAL_FAN:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DEAD_HORN_CORAL_WALL_FAN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - UNDERWATER
+DEAD_TUBE_CORAL:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DEAD_TUBE_CORAL_BLOCK:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DEAD_TUBE_CORAL_FAN:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DEAD_TUBE_CORAL_WALL_FAN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - UNDERWATER
+DEBUG_STICK:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+DECORATED_POT:
+  kind: BLOCK
+  difficulty: 1
+DEEPSLATE:
+  kind: BLOCK
+  difficulty: 1
+DEEPSLATE_BRICKS:
+  kind: BLOCK
+  difficulty: 1
+DEEPSLATE_BRICK_SLAB:
+  kind: BLOCK
+  difficulty: 0
+DEEPSLATE_BRICK_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+DEEPSLATE_BRICK_WALL:
+  kind: BLOCK
+  difficulty: 1
+DEEPSLATE_COAL_ORE:
+  kind: BLOCK
+  difficulty: 1
+DEEPSLATE_COPPER_ORE:
+  kind: BLOCK
+  difficulty: 1
+DEEPSLATE_DIAMOND_ORE:
+  kind: BLOCK
+  difficulty: 3
+DEEPSLATE_EMERALD_ORE:
+  kind: BLOCK
+  difficulty: 3
+DEEPSLATE_GOLD_ORE:
+  kind: BLOCK
+  difficulty: 1
+DEEPSLATE_IRON_ORE:
+  kind: BLOCK
+  difficulty: 1
+DEEPSLATE_LAPIS_ORE:
+  kind: BLOCK
+  difficulty: 1
+DEEPSLATE_REDSTONE_ORE:
+  kind: BLOCK
+  difficulty: 1
+DEEPSLATE_TILES:
+  kind: BLOCK
+  difficulty: 1
+DEEPSLATE_TILE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+DEEPSLATE_TILE_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+DEEPSLATE_TILE_WALL:
+  kind: BLOCK
+  difficulty: 1
+DETECTOR_RAIL:
+  kind: BLOCK
+  difficulty: 1
+DIAMOND:
+  kind: ITEM
+  difficulty: 3
+DIAMOND_AXE:
+  kind: ITEM
+  difficulty: 3
+DIAMOND_BLOCK:
+  kind: BLOCK
+  difficulty: 3
+DIAMOND_BOOTS:
+  kind: ITEM
+  difficulty: 3
+DIAMOND_CHESTPLATE:
+  kind: ITEM
+  difficulty: 3
+DIAMOND_HELMET:
+  kind: ITEM
+  difficulty: 3
+DIAMOND_HOE:
+  kind: ITEM
+  difficulty: 3
+DIAMOND_HORSE_ARMOR:
+  kind: ITEM
+  difficulty: 3
+DIAMOND_LEGGINGS:
+  kind: ITEM
+  difficulty: 3
+DIAMOND_NAUTILUS_ARMOR:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - UNDERWATER
+DIAMOND_ORE:
+  kind: BLOCK
+  difficulty: 3
+DIAMOND_PICKAXE:
+  kind: ITEM
+  difficulty: 3
+DIAMOND_SHOVEL:
+  kind: ITEM
+  difficulty: 3
+DIAMOND_SPEAR:
+  kind: ITEM
+  difficulty: 3
+DIAMOND_SWORD:
+  kind: ITEM
+  difficulty: 3
+DIORITE:
+  kind: BLOCK
+  difficulty: 0
+DIORITE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+DIORITE_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+DIORITE_WALL:
+  kind: BLOCK
+  difficulty: 1
+DIRT:
+  kind: BLOCK
+  difficulty: 0
+DIRT_PATH:
+  kind: BLOCK
+  difficulty: 1
+DISC_FRAGMENT_5:
+  kind: ITEM
+  difficulty: 4
+DISPENSER:
+  kind: BLOCK
+  difficulty: 1
+DOLPHIN_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - UNDERWATER
+DONKEY_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+DRAGON_BREATH:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - THE_END
+DRAGON_EGG:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - THE_END
+  - RARE_DROP
+DRAGON_HEAD:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+  - RARE_DROP
+DRAGON_WALL_HEAD:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - THE_END
+  - RARE_DROP
+DRIED_GHAST:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+DRIED_KELP:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DRIED_KELP_BLOCK:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+DRIPSTONE_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+DROPPER:
+  kind: BLOCK
+  difficulty: 1
+DROWNED_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - UNDERWATER
+DUNE_ARMOR_TRIM_SMITHING_TEMPLATE:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+ECHO_SHARD:
+  kind: ITEM
+  difficulty: 3
+EGG:
+  kind: ITEM
+  difficulty: 1
+ELDER_GUARDIAN_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - UNDERWATER
+ELYTRA:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - THE_END
+  - RARE_DROP
+EMERALD:
+  kind: ITEM
+  difficulty: 3
+EMERALD_BLOCK:
+  kind: BLOCK
+  difficulty: 3
+EMERALD_ORE:
+  kind: BLOCK
+  difficulty: 3
+ENCHANTED_BOOK:
+  kind: ITEM
+  difficulty: 3
+ENCHANTED_GOLDEN_APPLE:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - RARE_DROP
+ENCHANTING_TABLE:
+  kind: BLOCK
+  difficulty: 1
+ENDERMAN_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - THE_END
+ENDERMITE_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - THE_END
+ENDER_CHEST:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+ENDER_DRAGON_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - THE_END
+ENDER_EYE:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - THE_END
+ENDER_PEARL:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - THE_END
+END_CRYSTAL:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - THE_END
+END_GATEWAY:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - THE_END
+END_PORTAL:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - THE_END
+END_PORTAL_FRAME:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - THE_END
+END_ROD:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+END_STONE:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+END_STONE_BRICKS:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+END_STONE_BRICK_SLAB:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+END_STONE_BRICK_STAIRS:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+END_STONE_BRICK_WALL:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+EVOKER_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+EXPERIENCE_BOTTLE:
+  kind: ITEM
+  difficulty: 1
+EXPLORER_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+EXPOSED_CHISELED_COPPER:
+  kind: BLOCK
+  difficulty: 1
+EXPOSED_COPPER:
+  kind: BLOCK
+  difficulty: 1
+EXPOSED_COPPER_BARS:
+  kind: BLOCK
+  difficulty: 1
+EXPOSED_COPPER_BULB:
+  kind: BLOCK
+  difficulty: 1
+EXPOSED_COPPER_CHAIN:
+  kind: BLOCK
+  difficulty: 1
+EXPOSED_COPPER_CHEST:
+  kind: BLOCK
+  difficulty: 1
+EXPOSED_COPPER_DOOR:
+  kind: BLOCK
+  difficulty: 0
+EXPOSED_COPPER_GOLEM_STATUE:
+  kind: BLOCK
+  difficulty: 1
+EXPOSED_COPPER_GRATE:
+  kind: BLOCK
+  difficulty: 1
+EXPOSED_COPPER_LANTERN:
+  kind: BLOCK
+  difficulty: 1
+EXPOSED_COPPER_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 0
+EXPOSED_CUT_COPPER:
+  kind: BLOCK
+  difficulty: 1
+EXPOSED_CUT_COPPER_SLAB:
+  kind: BLOCK
+  difficulty: 0
+EXPOSED_CUT_COPPER_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+EXPOSED_LIGHTNING_ROD:
+  kind: BLOCK
+  difficulty: 1
+EYE_ARMOR_TRIM_SMITHING_TEMPLATE:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - RARE_DROP
+FARMLAND:
+  kind: BLOCK
+  difficulty: 1
+FEATHER:
+  kind: ITEM
+  difficulty: 1
+FERMENTED_SPIDER_EYE:
+  kind: ITEM
+  difficulty: 2
+FERN:
+  kind: BLOCK
+  difficulty: 1
+FIELD_MASONED_BANNER_PATTERN:
+  kind: ITEM
+  difficulty: 0
+FILLED_MAP:
+  kind: ITEM
+  difficulty: 2
+FIRE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+FIREFLY_BUSH:
+  kind: BLOCK
+  difficulty: 1
+FIREWORK_ROCKET:
+  kind: ITEM
+  difficulty: 2
+FIREWORK_STAR:
+  kind: ITEM
+  difficulty: 2
+FIRE_CHARGE:
+  kind: ITEM
+  difficulty: 2
+FIRE_CORAL:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+FIRE_CORAL_BLOCK:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+FIRE_CORAL_FAN:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+FIRE_CORAL_WALL_FAN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - UNDERWATER
+FISHING_ROD:
+  kind: ITEM
+  difficulty: 2
+FLETCHING_TABLE:
+  kind: BLOCK
+  difficulty: 1
+FLINT:
+  kind: ITEM
+  difficulty: 1
+FLINT_AND_STEEL:
+  kind: ITEM
+  difficulty: 2
+FLOWERING_AZALEA:
+  kind: BLOCK
+  difficulty: 1
+FLOWERING_AZALEA_LEAVES:
+  kind: BLOCK
+  difficulty: 0
+FLOWER_BANNER_PATTERN:
+  kind: ITEM
+  difficulty: 0
+FLOWER_POT:
+  kind: BLOCK
+  difficulty: 1
+FLOW_ARMOR_TRIM_SMITHING_TEMPLATE:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+FLOW_BANNER_PATTERN:
+  kind: ITEM
+  difficulty: 0
+FLOW_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+FOX_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+FRIEND_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - THE_END
+FROGSPAWN:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+FROG_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+FROSTED_ICE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+FURNACE:
+  kind: BLOCK
+  difficulty: 1
+FURNACE_MINECART:
+  kind: ITEM
+  difficulty: 1
+GHAST_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - NETHER
+GHAST_TEAR:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - NETHER
+GILDED_BLACKSTONE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+GLASS:
+  kind: BLOCK
+  difficulty: 1
+GLASS_BOTTLE:
+  kind: ITEM
+  difficulty: 1
+GLASS_PANE:
+  kind: BLOCK
+  difficulty: 1
+GLISTERING_MELON_SLICE:
+  kind: ITEM
+  difficulty: 2
+GLOBE_BANNER_PATTERN:
+  kind: ITEM
+  difficulty: 0
+GLOWSTONE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+GLOWSTONE_DUST:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - NETHER
+GLOW_BERRIES:
+  kind: ITEM
+  difficulty: 1
+GLOW_INK_SAC:
+  kind: ITEM
+  difficulty: 1
+GLOW_ITEM_FRAME:
+  kind: BLOCK
+  difficulty: 1
+GLOW_LICHEN:
+  kind: BLOCK
+  difficulty: 1
+GLOW_SQUID_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - UNDERWATER
+GOAT_HORN:
+  kind: ITEM
+  difficulty: 2
+GOAT_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+GOLDEN_APPLE:
+  kind: ITEM
+  difficulty: 2
+GOLDEN_AXE:
+  kind: ITEM
+  difficulty: 2
+GOLDEN_BOOTS:
+  kind: ITEM
+  difficulty: 2
+GOLDEN_CARROT:
+  kind: ITEM
+  difficulty: 2
+GOLDEN_CHESTPLATE:
+  kind: ITEM
+  difficulty: 2
+GOLDEN_DANDELION:
+  kind: BLOCK
+  difficulty: 1
+GOLDEN_HELMET:
+  kind: ITEM
+  difficulty: 2
+GOLDEN_HOE:
+  kind: ITEM
+  difficulty: 2
+GOLDEN_HORSE_ARMOR:
+  kind: ITEM
+  difficulty: 2
+GOLDEN_LEGGINGS:
+  kind: ITEM
+  difficulty: 1
+GOLDEN_NAUTILUS_ARMOR:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - UNDERWATER
+GOLDEN_PICKAXE:
+  kind: ITEM
+  difficulty: 2
+GOLDEN_SHOVEL:
+  kind: ITEM
+  difficulty: 2
+GOLDEN_SPEAR:
+  kind: ITEM
+  difficulty: 2
+GOLDEN_SWORD:
+  kind: ITEM
+  difficulty: 2
+GOLD_BLOCK:
+  kind: BLOCK
   difficulty: 1
 GOLD_INGOT:
+  kind: ITEM
   difficulty: 2
+GOLD_NUGGET:
+  kind: ITEM
+  difficulty: 1
+GOLD_ORE:
+  kind: BLOCK
+  difficulty: 1
+GRANITE:
+  kind: BLOCK
+  difficulty: 0
+GRANITE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+GRANITE_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+GRANITE_WALL:
+  kind: BLOCK
+  difficulty: 1
+GRASS_BLOCK:
+  kind: BLOCK
+  difficulty: 0
+GRAVEL:
+  kind: BLOCK
+  difficulty: 0
+GRAY_BANNER:
+  kind: BLOCK
+  difficulty: 0
+GRAY_BED:
+  kind: BLOCK
+  difficulty: 0
+GRAY_BUNDLE:
+  kind: ITEM
+  difficulty: 2
+GRAY_CANDLE:
+  kind: BLOCK
+  difficulty: 0
+GRAY_CANDLE_CAKE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+GRAY_CARPET:
+  kind: BLOCK
+  difficulty: 0
+GRAY_CONCRETE:
+  kind: BLOCK
+  difficulty: 0
+GRAY_CONCRETE_POWDER:
+  kind: BLOCK
+  difficulty: 0
+GRAY_DYE:
+  kind: ITEM
+  difficulty: 0
+GRAY_GLAZED_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+GRAY_HARNESS:
+  kind: ITEM
+  difficulty: 2
+GRAY_SHULKER_BOX:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+GRAY_STAINED_GLASS:
+  kind: BLOCK
+  difficulty: 0
+GRAY_STAINED_GLASS_PANE:
+  kind: BLOCK
+  difficulty: 0
+GRAY_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+GRAY_WALL_BANNER:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+GRAY_WOOL:
+  kind: BLOCK
+  difficulty: 0
+GREEN_BANNER:
+  kind: BLOCK
+  difficulty: 0
+GREEN_BED:
+  kind: BLOCK
+  difficulty: 0
+GREEN_BUNDLE:
+  kind: ITEM
+  difficulty: 2
+GREEN_CANDLE:
+  kind: BLOCK
+  difficulty: 0
+GREEN_CANDLE_CAKE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+GREEN_CARPET:
+  kind: BLOCK
+  difficulty: 0
+GREEN_CONCRETE:
+  kind: BLOCK
+  difficulty: 0
+GREEN_CONCRETE_POWDER:
+  kind: BLOCK
+  difficulty: 0
+GREEN_DYE:
+  kind: ITEM
+  difficulty: 0
+GREEN_GLAZED_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+GREEN_HARNESS:
+  kind: ITEM
+  difficulty: 2
+GREEN_SHULKER_BOX:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+GREEN_STAINED_GLASS:
+  kind: BLOCK
+  difficulty: 0
+GREEN_STAINED_GLASS_PANE:
+  kind: BLOCK
+  difficulty: 0
+GREEN_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+GREEN_WALL_BANNER:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+GREEN_WOOL:
+  kind: BLOCK
+  difficulty: 0
+GRINDSTONE:
+  kind: BLOCK
+  difficulty: 1
+GUARDIAN_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - UNDERWATER
+GUNPOWDER:
+  kind: ITEM
+  difficulty: 1
+GUSTER_BANNER_PATTERN:
+  kind: ITEM
+  difficulty: 0
+GUSTER_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+HANGING_ROOTS:
+  kind: BLOCK
+  difficulty: 1
+HAPPY_GHAST_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - NETHER
+HAY_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+HEARTBREAK_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+HEART_OF_THE_SEA:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - UNDERWATER
+  - RARE_DROP
+HEART_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+HEAVY_CORE:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - RARE_DROP
+HEAVY_WEIGHTED_PRESSURE_PLATE:
+  kind: BLOCK
+  difficulty: 0
+HOGLIN_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - NETHER
+HONEYCOMB:
+  kind: ITEM
+  difficulty: 1
+HONEYCOMB_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+HONEY_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+HONEY_BOTTLE:
+  kind: ITEM
+  difficulty: 1
+HOPPER:
+  kind: BLOCK
+  difficulty: 1
+HOPPER_MINECART:
+  kind: ITEM
+  difficulty: 1
+HORN_CORAL:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+HORN_CORAL_BLOCK:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+HORN_CORAL_FAN:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+HORN_CORAL_WALL_FAN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - UNDERWATER
+HORSE_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+HOST_ARMOR_TRIM_SMITHING_TEMPLATE:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+HOWL_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+HUSK_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+ICE:
+  kind: BLOCK
+  difficulty: 1
+INFESTED_CHISELED_STONE_BRICKS:
+  kind: BLOCK
+  difficulty: 1
+INFESTED_COBBLESTONE:
+  kind: BLOCK
+  difficulty: 1
+INFESTED_CRACKED_STONE_BRICKS:
+  kind: BLOCK
+  difficulty: 1
+INFESTED_DEEPSLATE:
+  kind: BLOCK
+  difficulty: 1
+INFESTED_MOSSY_STONE_BRICKS:
+  kind: BLOCK
+  difficulty: 1
+INFESTED_STONE:
+  kind: BLOCK
+  difficulty: 1
+INFESTED_STONE_BRICKS:
+  kind: BLOCK
+  difficulty: 1
+INK_SAC:
+  kind: ITEM
+  difficulty: 1
+IRON_AXE:
+  kind: ITEM
+  difficulty: 1
+IRON_BARS:
+  kind: BLOCK
+  difficulty: 1
+IRON_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+IRON_BOOTS:
+  kind: ITEM
+  difficulty: 1
+IRON_CHAIN:
+  kind: BLOCK
+  difficulty: 1
+IRON_CHESTPLATE:
+  kind: ITEM
+  difficulty: 1
+IRON_DOOR:
+  kind: BLOCK
+  difficulty: 0
+IRON_GOLEM_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+IRON_HELMET:
+  kind: ITEM
+  difficulty: 1
+IRON_HOE:
+  kind: ITEM
+  difficulty: 1
+IRON_HORSE_ARMOR:
+  kind: ITEM
+  difficulty: 1
+IRON_INGOT:
+  kind: ITEM
+  difficulty: 1
+IRON_LEGGINGS:
+  kind: ITEM
+  difficulty: 1
+IRON_NAUTILUS_ARMOR:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - UNDERWATER
+IRON_NUGGET:
+  kind: ITEM
+  difficulty: 1
+IRON_ORE:
+  kind: BLOCK
+  difficulty: 1
+IRON_PICKAXE:
+  kind: ITEM
+  difficulty: 1
+IRON_SHOVEL:
+  kind: ITEM
+  difficulty: 1
+IRON_SPEAR:
+  kind: ITEM
+  difficulty: 1
+IRON_SWORD:
+  kind: ITEM
+  difficulty: 1
+IRON_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 0
+ITEM_FRAME:
+  kind: BLOCK
+  difficulty: 1
+JACK_O_LANTERN:
+  kind: BLOCK
+  difficulty: 1
+JIGSAW:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+JUKEBOX:
+  kind: BLOCK
+  difficulty: 1
+JUNGLE_BOAT:
+  kind: ITEM
+  difficulty: 1
+JUNGLE_BUTTON:
+  kind: BLOCK
+  difficulty: 0
+JUNGLE_CHEST_BOAT:
+  kind: ITEM
+  difficulty: 1
+JUNGLE_DOOR:
+  kind: BLOCK
+  difficulty: 0
+JUNGLE_FENCE:
+  kind: BLOCK
+  difficulty: 0
+JUNGLE_FENCE_GATE:
+  kind: BLOCK
+  difficulty: 0
+JUNGLE_HANGING_SIGN:
+  kind: BLOCK
+  difficulty: 0
+JUNGLE_LEAVES:
+  kind: BLOCK
+  difficulty: 0
+JUNGLE_LOG:
+  kind: BLOCK
+  difficulty: 0
+JUNGLE_PLANKS:
+  kind: BLOCK
+  difficulty: 0
+JUNGLE_PRESSURE_PLATE:
+  kind: BLOCK
+  difficulty: 0
+JUNGLE_SAPLING:
+  kind: BLOCK
+  difficulty: 0
+JUNGLE_SHELF:
+  kind: BLOCK
+  difficulty: 1
+JUNGLE_SIGN:
+  kind: BLOCK
+  difficulty: 0
+JUNGLE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+JUNGLE_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+JUNGLE_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 0
+JUNGLE_WALL_HANGING_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+JUNGLE_WALL_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+JUNGLE_WOOD:
+  kind: BLOCK
+  difficulty: 0
+KELP:
+  kind: BLOCK
+  difficulty: 1
+  tags:
+  - UNDERWATER
+KELP_PLANT:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - UNDERWATER
+KNOWLEDGE_BOOK:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+LADDER:
+  kind: BLOCK
+  difficulty: 1
+LANTERN:
+  kind: BLOCK
+  difficulty: 1
+LAPIS_BLOCK:
+  kind: BLOCK
+  difficulty: 1
 LAPIS_LAZULI:
+  kind: ITEM
   difficulty: 2
-REDSTONE:
+LAPIS_ORE:
+  kind: BLOCK
+  difficulty: 1
+LARGE_AMETHYST_BUD:
+  kind: BLOCK
+  difficulty: 1
+LARGE_FERN:
+  kind: BLOCK
+  difficulty: 1
+LAVA:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+LAVA_BUCKET:
+  kind: ITEM
+  difficulty: 1
+LAVA_CAULDRON:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+LEAD:
+  kind: ITEM
   difficulty: 2
-DIAMOND:
+LEAF_LITTER:
+  kind: BLOCK
+  difficulty: 1
+LEATHER:
+  kind: ITEM
+  difficulty: 1
+LEATHER_BOOTS:
+  kind: ITEM
+  difficulty: 1
+LEATHER_CHESTPLATE:
+  kind: ITEM
+  difficulty: 1
+LEATHER_HELMET:
+  kind: ITEM
+  difficulty: 1
+LEATHER_HORSE_ARMOR:
+  kind: ITEM
+  difficulty: 1
+LEATHER_LEGGINGS:
+  kind: ITEM
+  difficulty: 1
+LECTERN:
+  kind: BLOCK
+  difficulty: 1
+LEVER:
+  kind: BLOCK
+  difficulty: 1
+LIGHT:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+LIGHTNING_ROD:
+  kind: BLOCK
+  difficulty: 1
+LIGHT_BLUE_BANNER:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_BLUE_BED:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_BLUE_BUNDLE:
+  kind: ITEM
+  difficulty: 2
+LIGHT_BLUE_CANDLE:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_BLUE_CANDLE_CAKE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+LIGHT_BLUE_CARPET:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_BLUE_CONCRETE:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_BLUE_CONCRETE_POWDER:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_BLUE_DYE:
+  kind: ITEM
+  difficulty: 0
+LIGHT_BLUE_GLAZED_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_BLUE_HARNESS:
+  kind: ITEM
+  difficulty: 2
+LIGHT_BLUE_SHULKER_BOX:
+  kind: BLOCK
   difficulty: 3
-EMERALD:
+  tags:
+  - THE_END
+LIGHT_BLUE_STAINED_GLASS:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_BLUE_STAINED_GLASS_PANE:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_BLUE_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_BLUE_WALL_BANNER:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+LIGHT_BLUE_WOOL:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_GRAY_BANNER:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_GRAY_BED:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_GRAY_BUNDLE:
+  kind: ITEM
+  difficulty: 2
+LIGHT_GRAY_CANDLE:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_GRAY_CANDLE_CAKE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+LIGHT_GRAY_CARPET:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_GRAY_CONCRETE:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_GRAY_CONCRETE_POWDER:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_GRAY_DYE:
+  kind: ITEM
+  difficulty: 0
+LIGHT_GRAY_GLAZED_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_GRAY_HARNESS:
+  kind: ITEM
+  difficulty: 2
+LIGHT_GRAY_SHULKER_BOX:
+  kind: BLOCK
   difficulty: 3
-BLAZE_ROD:
+  tags:
+  - THE_END
+LIGHT_GRAY_STAINED_GLASS:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_GRAY_STAINED_GLASS_PANE:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_GRAY_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_GRAY_WALL_BANNER:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+LIGHT_GRAY_WOOL:
+  kind: BLOCK
+  difficulty: 0
+LIGHT_WEIGHTED_PRESSURE_PLATE:
+  kind: BLOCK
+  difficulty: 0
+LILAC:
+  kind: BLOCK
+  difficulty: 1
+LILY_OF_THE_VALLEY:
+  kind: BLOCK
+  difficulty: 1
+LILY_PAD:
+  kind: BLOCK
+  difficulty: 0
+LIME_BANNER:
+  kind: BLOCK
+  difficulty: 0
+LIME_BED:
+  kind: BLOCK
+  difficulty: 0
+LIME_BUNDLE:
+  kind: ITEM
+  difficulty: 2
+LIME_CANDLE:
+  kind: BLOCK
+  difficulty: 0
+LIME_CANDLE_CAKE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+LIME_CARPET:
+  kind: BLOCK
+  difficulty: 0
+LIME_CONCRETE:
+  kind: BLOCK
+  difficulty: 0
+LIME_CONCRETE_POWDER:
+  kind: BLOCK
+  difficulty: 0
+LIME_DYE:
+  kind: ITEM
+  difficulty: 0
+LIME_GLAZED_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+LIME_HARNESS:
+  kind: ITEM
+  difficulty: 2
+LIME_SHULKER_BOX:
+  kind: BLOCK
   difficulty: 3
-  tags: [NETHER]
+  tags:
+  - THE_END
+LIME_STAINED_GLASS:
+  kind: BLOCK
+  difficulty: 0
+LIME_STAINED_GLASS_PANE:
+  kind: BLOCK
+  difficulty: 0
+LIME_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+LIME_WALL_BANNER:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+LIME_WOOL:
+  kind: BLOCK
+  difficulty: 0
+LINGERING_POTION:
+  kind: ITEM
+  difficulty: 2
+LLAMA_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+LODESTONE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+LOOM:
+  kind: BLOCK
+  difficulty: 1
+MACE:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - RARE_DROP
+MAGENTA_BANNER:
+  kind: BLOCK
+  difficulty: 0
+MAGENTA_BED:
+  kind: BLOCK
+  difficulty: 0
+MAGENTA_BUNDLE:
+  kind: ITEM
+  difficulty: 2
+MAGENTA_CANDLE:
+  kind: BLOCK
+  difficulty: 0
+MAGENTA_CANDLE_CAKE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+MAGENTA_CARPET:
+  kind: BLOCK
+  difficulty: 0
+MAGENTA_CONCRETE:
+  kind: BLOCK
+  difficulty: 0
+MAGENTA_CONCRETE_POWDER:
+  kind: BLOCK
+  difficulty: 0
+MAGENTA_DYE:
+  kind: ITEM
+  difficulty: 0
+MAGENTA_GLAZED_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+MAGENTA_HARNESS:
+  kind: ITEM
+  difficulty: 2
+MAGENTA_SHULKER_BOX:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+MAGENTA_STAINED_GLASS:
+  kind: BLOCK
+  difficulty: 0
+MAGENTA_STAINED_GLASS_PANE:
+  kind: BLOCK
+  difficulty: 0
+MAGENTA_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+MAGENTA_WALL_BANNER:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+MAGENTA_WOOL:
+  kind: BLOCK
+  difficulty: 0
+MAGMA_BLOCK:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+MAGMA_CREAM:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - NETHER
+MAGMA_CUBE_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - NETHER
+MANGROVE_BOAT:
+  kind: ITEM
+  difficulty: 1
+MANGROVE_BUTTON:
+  kind: BLOCK
+  difficulty: 0
+MANGROVE_CHEST_BOAT:
+  kind: ITEM
+  difficulty: 1
+MANGROVE_DOOR:
+  kind: BLOCK
+  difficulty: 0
+MANGROVE_FENCE:
+  kind: BLOCK
+  difficulty: 0
+MANGROVE_FENCE_GATE:
+  kind: BLOCK
+  difficulty: 0
+MANGROVE_HANGING_SIGN:
+  kind: BLOCK
+  difficulty: 0
+MANGROVE_LEAVES:
+  kind: BLOCK
+  difficulty: 0
+MANGROVE_LOG:
+  kind: BLOCK
+  difficulty: 0
+MANGROVE_PLANKS:
+  kind: BLOCK
+  difficulty: 0
+MANGROVE_PRESSURE_PLATE:
+  kind: BLOCK
+  difficulty: 0
+MANGROVE_PROPAGULE:
+  kind: BLOCK
+  difficulty: 0
+MANGROVE_ROOTS:
+  kind: BLOCK
+  difficulty: 1
+MANGROVE_SHELF:
+  kind: BLOCK
+  difficulty: 1
+MANGROVE_SIGN:
+  kind: BLOCK
+  difficulty: 0
+MANGROVE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+MANGROVE_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+MANGROVE_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 0
+MANGROVE_WALL_HANGING_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+MANGROVE_WALL_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+MANGROVE_WOOD:
+  kind: BLOCK
+  difficulty: 0
+MAP:
+  kind: ITEM
+  difficulty: 2
+MEDIUM_AMETHYST_BUD:
+  kind: BLOCK
+  difficulty: 1
+MELON:
+  kind: BLOCK
+  difficulty: 1
+MELON_SEEDS:
+  kind: ITEM
+  difficulty: 2
+MELON_SLICE:
+  kind: ITEM
+  difficulty: 0
+MELON_STEM:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+MILK_BUCKET:
+  kind: ITEM
+  difficulty: 1
+MINECART:
+  kind: ITEM
+  difficulty: 1
+MINER_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+MOJANG_BANNER_PATTERN:
+  kind: ITEM
+  difficulty: 0
+MOOSHROOM_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+MOSSY_COBBLESTONE:
+  kind: BLOCK
+  difficulty: 1
+MOSSY_COBBLESTONE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+MOSSY_COBBLESTONE_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+MOSSY_COBBLESTONE_WALL:
+  kind: BLOCK
+  difficulty: 1
+MOSSY_STONE_BRICKS:
+  kind: BLOCK
+  difficulty: 1
+MOSSY_STONE_BRICK_SLAB:
+  kind: BLOCK
+  difficulty: 0
+MOSSY_STONE_BRICK_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+MOSSY_STONE_BRICK_WALL:
+  kind: BLOCK
+  difficulty: 1
+MOSS_BLOCK:
+  kind: BLOCK
+  difficulty: 0
+MOSS_CARPET:
+  kind: BLOCK
+  difficulty: 0
+MOURNER_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+MOVING_PISTON:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+MUD:
+  kind: BLOCK
+  difficulty: 0
+MUDDY_MANGROVE_ROOTS:
+  kind: BLOCK
+  difficulty: 1
+MUD_BRICKS:
+  kind: BLOCK
+  difficulty: 0
+MUD_BRICK_SLAB:
+  kind: BLOCK
+  difficulty: 0
+MUD_BRICK_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+MUD_BRICK_WALL:
+  kind: BLOCK
+  difficulty: 1
+MULE_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+MUSHROOM_STEM:
+  kind: BLOCK
+  difficulty: 0
+MUSHROOM_STEW:
+  kind: ITEM
+  difficulty: 2
+MUSIC_DISC_11:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_13:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_5:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_BLOCKS:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_BOUNCE:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_CAT:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_CHIRP:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_CREATOR:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_CREATOR_MUSIC_BOX:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_FAR:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_LAVA_CHICKEN:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_MALL:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_MELLOHI:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_OTHERSIDE:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_PIGSTEP:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_PRECIPICE:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_RELIC:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_STAL:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_STRAD:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_TEARS:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_WAIT:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUSIC_DISC_WARD:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+MUTTON:
+  kind: ITEM
+  difficulty: 2
+MYCELIUM:
+  kind: BLOCK
+  difficulty: 1
+NAME_TAG:
+  kind: ITEM
+  difficulty: 2
+NAUTILUS_SHELL:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - UNDERWATER
+NAUTILUS_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - UNDERWATER
+NETHERITE_AXE:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - NETHER
+NETHERITE_BLOCK:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - NETHER
+  - RARE_DROP
+NETHERITE_BOOTS:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - NETHER
+NETHERITE_CHESTPLATE:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - NETHER
+NETHERITE_HELMET:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - NETHER
+NETHERITE_HOE:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - NETHER
+NETHERITE_HORSE_ARMOR:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - NETHER
+NETHERITE_INGOT:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - NETHER
+  - RARE_DROP
+NETHERITE_LEGGINGS:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - NETHER
+NETHERITE_NAUTILUS_ARMOR:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - NETHER
+  - UNDERWATER
+NETHERITE_PICKAXE:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - NETHER
+NETHERITE_SCRAP:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - NETHER
+  - RARE_DROP
+NETHERITE_SHOVEL:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - NETHER
+NETHERITE_SPEAR:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - NETHER
+NETHERITE_SWORD:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - NETHER
+NETHERITE_UPGRADE_SMITHING_TEMPLATE:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - NETHER
+NETHERRACK:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+NETHER_BRICK:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - NETHER
+NETHER_BRICKS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+NETHER_BRICK_FENCE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+NETHER_BRICK_SLAB:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+NETHER_BRICK_STAIRS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+NETHER_BRICK_WALL:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+NETHER_GOLD_ORE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+NETHER_PORTAL:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - NETHER
+NETHER_QUARTZ_ORE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+NETHER_SPROUTS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
 NETHER_STAR:
+  kind: ITEM
   difficulty: 4
-ELYTRA:
+  tags:
+  - NETHER
+  - RARE_DROP
+NETHER_WART:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+NETHER_WART_BLOCK:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+NOTE_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+OAK_BOAT:
+  kind: ITEM
+  difficulty: 1
+OAK_BUTTON:
+  kind: BLOCK
+  difficulty: 0
+OAK_CHEST_BOAT:
+  kind: ITEM
+  difficulty: 1
+OAK_DOOR:
+  kind: BLOCK
+  difficulty: 0
+OAK_FENCE:
+  kind: BLOCK
+  difficulty: 0
+OAK_FENCE_GATE:
+  kind: BLOCK
+  difficulty: 0
+OAK_HANGING_SIGN:
+  kind: BLOCK
+  difficulty: 0
+OAK_LEAVES:
+  kind: BLOCK
+  difficulty: 0
+OAK_LOG:
+  kind: BLOCK
+  difficulty: 0
+OAK_PLANKS:
+  kind: BLOCK
+  difficulty: 0
+OAK_PRESSURE_PLATE:
+  kind: BLOCK
+  difficulty: 0
+OAK_SAPLING:
+  kind: BLOCK
+  difficulty: 0
+OAK_SHELF:
+  kind: BLOCK
+  difficulty: 1
+OAK_SIGN:
+  kind: BLOCK
+  difficulty: 0
+OAK_SLAB:
+  kind: BLOCK
+  difficulty: 0
+OAK_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+OAK_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 0
+OAK_WALL_HANGING_SIGN:
+  kind: BLOCK_STATE
   difficulty: 4
-  tags: [THE_END]
+  tags:
+  - UNOBTAINABLE
+OAK_WALL_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+OAK_WOOD:
+  kind: BLOCK
+  difficulty: 0
+OBSERVER:
+  kind: BLOCK
+  difficulty: 1
+OBSIDIAN:
+  kind: BLOCK
+  difficulty: 2
+OCELOT_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+OCHRE_FROGLIGHT:
+  kind: BLOCK
+  difficulty: 1
+OMINOUS_BOTTLE:
+  kind: ITEM
+  difficulty: 3
+OMINOUS_TRIAL_KEY:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - RARE_DROP
+OPEN_EYEBLOSSOM:
+  kind: BLOCK
+  difficulty: 2
+ORANGE_BANNER:
+  kind: BLOCK
+  difficulty: 0
+ORANGE_BED:
+  kind: BLOCK
+  difficulty: 0
+ORANGE_BUNDLE:
+  kind: ITEM
+  difficulty: 2
+ORANGE_CANDLE:
+  kind: BLOCK
+  difficulty: 0
+ORANGE_CANDLE_CAKE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+ORANGE_CARPET:
+  kind: BLOCK
+  difficulty: 0
+ORANGE_CONCRETE:
+  kind: BLOCK
+  difficulty: 0
+ORANGE_CONCRETE_POWDER:
+  kind: BLOCK
+  difficulty: 0
+ORANGE_DYE:
+  kind: ITEM
+  difficulty: 0
+ORANGE_GLAZED_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+ORANGE_HARNESS:
+  kind: ITEM
+  difficulty: 2
+ORANGE_SHULKER_BOX:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+ORANGE_STAINED_GLASS:
+  kind: BLOCK
+  difficulty: 0
+ORANGE_STAINED_GLASS_PANE:
+  kind: BLOCK
+  difficulty: 0
+ORANGE_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+ORANGE_TULIP:
+  kind: BLOCK
+  difficulty: 1
+ORANGE_WALL_BANNER:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+ORANGE_WOOL:
+  kind: BLOCK
+  difficulty: 0
+OXEYE_DAISY:
+  kind: BLOCK
+  difficulty: 1
+OXIDIZED_CHISELED_COPPER:
+  kind: BLOCK
+  difficulty: 1
+OXIDIZED_COPPER:
+  kind: BLOCK
+  difficulty: 1
+OXIDIZED_COPPER_BARS:
+  kind: BLOCK
+  difficulty: 1
+OXIDIZED_COPPER_BULB:
+  kind: BLOCK
+  difficulty: 1
+OXIDIZED_COPPER_CHAIN:
+  kind: BLOCK
+  difficulty: 1
+OXIDIZED_COPPER_CHEST:
+  kind: BLOCK
+  difficulty: 1
+OXIDIZED_COPPER_DOOR:
+  kind: BLOCK
+  difficulty: 0
+OXIDIZED_COPPER_GOLEM_STATUE:
+  kind: BLOCK
+  difficulty: 1
+OXIDIZED_COPPER_GRATE:
+  kind: BLOCK
+  difficulty: 1
+OXIDIZED_COPPER_LANTERN:
+  kind: BLOCK
+  difficulty: 1
+OXIDIZED_COPPER_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 0
+OXIDIZED_CUT_COPPER:
+  kind: BLOCK
+  difficulty: 1
+OXIDIZED_CUT_COPPER_SLAB:
+  kind: BLOCK
+  difficulty: 0
+OXIDIZED_CUT_COPPER_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+OXIDIZED_LIGHTNING_ROD:
+  kind: BLOCK
+  difficulty: 1
+PACKED_ICE:
+  kind: BLOCK
+  difficulty: 1
+PACKED_MUD:
+  kind: BLOCK
+  difficulty: 0
+PAINTING:
+  kind: ITEM
+  difficulty: 2
+PALE_HANGING_MOSS:
+  kind: BLOCK
+  difficulty: 1
+PALE_MOSS_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+PALE_MOSS_CARPET:
+  kind: BLOCK
+  difficulty: 1
+PALE_OAK_BOAT:
+  kind: ITEM
+  difficulty: 1
+PALE_OAK_BUTTON:
+  kind: BLOCK
+  difficulty: 0
+PALE_OAK_CHEST_BOAT:
+  kind: ITEM
+  difficulty: 1
+PALE_OAK_DOOR:
+  kind: BLOCK
+  difficulty: 0
+PALE_OAK_FENCE:
+  kind: BLOCK
+  difficulty: 0
+PALE_OAK_FENCE_GATE:
+  kind: BLOCK
+  difficulty: 0
+PALE_OAK_HANGING_SIGN:
+  kind: BLOCK
+  difficulty: 0
+PALE_OAK_LEAVES:
+  kind: BLOCK
+  difficulty: 1
+PALE_OAK_LOG:
+  kind: BLOCK
+  difficulty: 0
+PALE_OAK_PLANKS:
+  kind: BLOCK
+  difficulty: 0
+PALE_OAK_PRESSURE_PLATE:
+  kind: BLOCK
+  difficulty: 0
+PALE_OAK_SAPLING:
+  kind: BLOCK
+  difficulty: 0
+PALE_OAK_SHELF:
+  kind: BLOCK
+  difficulty: 1
+PALE_OAK_SIGN:
+  kind: BLOCK
+  difficulty: 0
+PALE_OAK_SLAB:
+  kind: BLOCK
+  difficulty: 0
+PALE_OAK_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+PALE_OAK_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 0
+PALE_OAK_WALL_HANGING_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+PALE_OAK_WALL_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+PALE_OAK_WOOD:
+  kind: BLOCK
+  difficulty: 0
+PANDA_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+PAPER:
+  kind: ITEM
+  difficulty: 1
+PARCHED_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+PARROT_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+PEARLESCENT_FROGLIGHT:
+  kind: BLOCK
+  difficulty: 1
+PEONY:
+  kind: BLOCK
+  difficulty: 1
+PETRIFIED_OAK_SLAB:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+PHANTOM_MEMBRANE:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - RARE_DROP
+PHANTOM_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+PIGLIN_BANNER_PATTERN:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - NETHER
+PIGLIN_BRUTE_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - NETHER
+PIGLIN_HEAD:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - NETHER
+  - RARE_DROP
+PIGLIN_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - NETHER
+PIGLIN_WALL_HEAD:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - NETHER
+  - RARE_DROP
+PIG_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+PILLAGER_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+PINK_BANNER:
+  kind: BLOCK
+  difficulty: 0
+PINK_BED:
+  kind: BLOCK
+  difficulty: 0
+PINK_BUNDLE:
+  kind: ITEM
+  difficulty: 2
+PINK_CANDLE:
+  kind: BLOCK
+  difficulty: 0
+PINK_CANDLE_CAKE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+PINK_CARPET:
+  kind: BLOCK
+  difficulty: 0
+PINK_CONCRETE:
+  kind: BLOCK
+  difficulty: 0
+PINK_CONCRETE_POWDER:
+  kind: BLOCK
+  difficulty: 0
+PINK_DYE:
+  kind: ITEM
+  difficulty: 0
+PINK_GLAZED_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+PINK_HARNESS:
+  kind: ITEM
+  difficulty: 2
+PINK_PETALS:
+  kind: BLOCK
+  difficulty: 0
+PINK_SHULKER_BOX:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+PINK_STAINED_GLASS:
+  kind: BLOCK
+  difficulty: 0
+PINK_STAINED_GLASS_PANE:
+  kind: BLOCK
+  difficulty: 0
+PINK_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+PINK_TULIP:
+  kind: BLOCK
+  difficulty: 1
+PINK_WALL_BANNER:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+PINK_WOOL:
+  kind: BLOCK
+  difficulty: 0
+PISTON:
+  kind: BLOCK
+  difficulty: 1
+PISTON_HEAD:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - RARE_DROP
+PITCHER_CROP:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+PITCHER_PLANT:
+  kind: BLOCK
+  difficulty: 2
+PITCHER_POD:
+  kind: ITEM
+  difficulty: 2
+PLAYER_HEAD:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - RARE_DROP
+PLAYER_WALL_HEAD:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - RARE_DROP
+PLENTY_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+PODZOL:
+  kind: BLOCK
+  difficulty: 1
+POINTED_DRIPSTONE:
+  kind: BLOCK
+  difficulty: 1
+POISONOUS_POTATO:
+  kind: ITEM
+  difficulty: 2
+POLAR_BEAR_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+POLISHED_ANDESITE:
+  kind: BLOCK
+  difficulty: 1
+POLISHED_ANDESITE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+POLISHED_ANDESITE_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+POLISHED_BASALT:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+POLISHED_BLACKSTONE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+POLISHED_BLACKSTONE_BRICKS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+POLISHED_BLACKSTONE_BRICK_SLAB:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+POLISHED_BLACKSTONE_BRICK_STAIRS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+POLISHED_BLACKSTONE_BRICK_WALL:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+POLISHED_BLACKSTONE_BUTTON:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+POLISHED_BLACKSTONE_PRESSURE_PLATE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+POLISHED_BLACKSTONE_SLAB:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+POLISHED_BLACKSTONE_STAIRS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+POLISHED_BLACKSTONE_WALL:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+POLISHED_CINNABAR:
+  kind: BLOCK
+  difficulty: 1
+POLISHED_CINNABAR_SLAB:
+  kind: BLOCK
+  difficulty: 0
+POLISHED_CINNABAR_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+POLISHED_CINNABAR_WALL:
+  kind: BLOCK
+  difficulty: 1
+POLISHED_DEEPSLATE:
+  kind: BLOCK
+  difficulty: 1
+POLISHED_DEEPSLATE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+POLISHED_DEEPSLATE_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+POLISHED_DEEPSLATE_WALL:
+  kind: BLOCK
+  difficulty: 1
+POLISHED_DIORITE:
+  kind: BLOCK
+  difficulty: 1
+POLISHED_DIORITE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+POLISHED_DIORITE_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+POLISHED_GRANITE:
+  kind: BLOCK
+  difficulty: 1
+POLISHED_GRANITE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+POLISHED_GRANITE_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+POLISHED_SULFUR:
+  kind: BLOCK
+  difficulty: 1
+POLISHED_SULFUR_SLAB:
+  kind: BLOCK
+  difficulty: 0
+POLISHED_SULFUR_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+POLISHED_SULFUR_WALL:
+  kind: BLOCK
+  difficulty: 1
+POLISHED_TUFF:
+  kind: BLOCK
+  difficulty: 1
+POLISHED_TUFF_SLAB:
+  kind: BLOCK
+  difficulty: 0
+POLISHED_TUFF_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+POLISHED_TUFF_WALL:
+  kind: BLOCK
+  difficulty: 1
+POPPED_CHORUS_FRUIT:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - THE_END
+POPPY:
+  kind: BLOCK
+  difficulty: 0
+PORKCHOP:
+  kind: ITEM
+  difficulty: 2
+POTATO:
+  kind: ITEM
+  difficulty: 0
+POTATOES:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTENT_SULFUR:
+  kind: BLOCK
+  difficulty: 1
+POTION:
+  kind: ITEM
+  difficulty: 2
+POTTED_ACACIA_SAPLING:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_ALLIUM:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_AZALEA_BUSH:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_AZURE_BLUET:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_BAMBOO:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_BIRCH_SAPLING:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_BLUE_ORCHID:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_BROWN_MUSHROOM:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_CACTUS:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_CHERRY_SAPLING:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_CLOSED_EYEBLOSSOM:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_CORNFLOWER:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_CRIMSON_FUNGUS:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - NETHER
+POTTED_CRIMSON_ROOTS:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - NETHER
+POTTED_DANDELION:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_DARK_OAK_SAPLING:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_DEAD_BUSH:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_FERN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_FLOWERING_AZALEA_BUSH:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_GOLDEN_DANDELION:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_JUNGLE_SAPLING:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_LILY_OF_THE_VALLEY:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_MANGROVE_PROPAGULE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_OAK_SAPLING:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_OPEN_EYEBLOSSOM:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_ORANGE_TULIP:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_OXEYE_DAISY:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_PALE_OAK_SAPLING:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_PINK_TULIP:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_POPPY:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_RED_MUSHROOM:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_RED_TULIP:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_SPRUCE_SAPLING:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_TORCHFLOWER:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_WARPED_FUNGUS:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - NETHER
+POTTED_WARPED_ROOTS:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - NETHER
+POTTED_WHITE_TULIP:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POTTED_WITHER_ROSE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - NETHER
+POWDER_SNOW:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POWDER_SNOW_BUCKET:
+  kind: ITEM
+  difficulty: 1
+POWDER_SNOW_CAULDRON:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+POWERED_RAIL:
+  kind: BLOCK
+  difficulty: 1
+PRISMARINE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+PRISMARINE_BRICKS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+PRISMARINE_BRICK_SLAB:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+PRISMARINE_BRICK_STAIRS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+PRISMARINE_CRYSTALS:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - UNDERWATER
+PRISMARINE_SHARD:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - UNDERWATER
+PRISMARINE_SLAB:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+PRISMARINE_STAIRS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+PRISMARINE_WALL:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+PRIZE_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+PUFFERFISH:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - UNDERWATER
+PUFFERFISH_BUCKET:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - UNDERWATER
+PUFFERFISH_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - UNDERWATER
+PUMPKIN:
+  kind: BLOCK
+  difficulty: 0
+PUMPKIN_PIE:
+  kind: ITEM
+  difficulty: 2
+PUMPKIN_SEEDS:
+  kind: ITEM
+  difficulty: 2
+PUMPKIN_STEM:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+PURPLE_BANNER:
+  kind: BLOCK
+  difficulty: 0
+PURPLE_BED:
+  kind: BLOCK
+  difficulty: 0
+PURPLE_BUNDLE:
+  kind: ITEM
+  difficulty: 2
+PURPLE_CANDLE:
+  kind: BLOCK
+  difficulty: 0
+PURPLE_CANDLE_CAKE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+PURPLE_CARPET:
+  kind: BLOCK
+  difficulty: 0
+PURPLE_CONCRETE:
+  kind: BLOCK
+  difficulty: 0
+PURPLE_CONCRETE_POWDER:
+  kind: BLOCK
+  difficulty: 0
+PURPLE_DYE:
+  kind: ITEM
+  difficulty: 0
+PURPLE_GLAZED_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+PURPLE_HARNESS:
+  kind: ITEM
+  difficulty: 2
+PURPLE_SHULKER_BOX:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+PURPLE_STAINED_GLASS:
+  kind: BLOCK
+  difficulty: 0
+PURPLE_STAINED_GLASS_PANE:
+  kind: BLOCK
+  difficulty: 0
+PURPLE_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+PURPLE_WALL_BANNER:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+PURPLE_WOOL:
+  kind: BLOCK
+  difficulty: 0
+PURPUR_BLOCK:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+PURPUR_PILLAR:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+PURPUR_SLAB:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+PURPUR_STAIRS:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+QUARTZ:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - NETHER
+QUARTZ_BLOCK:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+QUARTZ_BRICKS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+QUARTZ_PILLAR:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+QUARTZ_SLAB:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+QUARTZ_STAIRS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+RABBIT:
+  kind: ITEM
+  difficulty: 2
+RABBIT_FOOT:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - RARE_DROP
+RABBIT_HIDE:
+  kind: ITEM
+  difficulty: 1
+RABBIT_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+RABBIT_STEW:
+  kind: ITEM
+  difficulty: 2
+RAIL:
+  kind: BLOCK
+  difficulty: 1
+RAISER_ARMOR_TRIM_SMITHING_TEMPLATE:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+RAVAGER_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+RAW_COPPER:
+  kind: ITEM
+  difficulty: 1
+RAW_COPPER_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+RAW_GOLD:
+  kind: ITEM
+  difficulty: 1
+RAW_GOLD_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+RAW_IRON:
+  kind: ITEM
+  difficulty: 1
+RAW_IRON_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+RECOVERY_COMPASS:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - RARE_DROP
+REDSTONE:
+  kind: ITEM
+  difficulty: 2
+REDSTONE_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+REDSTONE_LAMP:
+  kind: BLOCK
+  difficulty: 1
+REDSTONE_ORE:
+  kind: BLOCK
+  difficulty: 1
+REDSTONE_TORCH:
+  kind: BLOCK
+  difficulty: 1
+REDSTONE_WALL_TORCH:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+REDSTONE_WIRE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+RED_BANNER:
+  kind: BLOCK
+  difficulty: 0
+RED_BED:
+  kind: BLOCK
+  difficulty: 0
+RED_BUNDLE:
+  kind: ITEM
+  difficulty: 2
+RED_CANDLE:
+  kind: BLOCK
+  difficulty: 0
+RED_CANDLE_CAKE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+RED_CARPET:
+  kind: BLOCK
+  difficulty: 0
+RED_CONCRETE:
+  kind: BLOCK
+  difficulty: 0
+RED_CONCRETE_POWDER:
+  kind: BLOCK
+  difficulty: 0
+RED_DYE:
+  kind: ITEM
+  difficulty: 0
+RED_GLAZED_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+RED_HARNESS:
+  kind: ITEM
+  difficulty: 2
+RED_MUSHROOM:
+  kind: BLOCK
+  difficulty: 1
+RED_MUSHROOM_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+RED_NETHER_BRICKS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+RED_NETHER_BRICK_SLAB:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+RED_NETHER_BRICK_STAIRS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+RED_NETHER_BRICK_WALL:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+RED_SAND:
+  kind: BLOCK
+  difficulty: 0
+RED_SANDSTONE:
+  kind: BLOCK
+  difficulty: 1
+RED_SANDSTONE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+RED_SANDSTONE_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+RED_SANDSTONE_WALL:
+  kind: BLOCK
+  difficulty: 1
+RED_SHULKER_BOX:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+RED_STAINED_GLASS:
+  kind: BLOCK
+  difficulty: 0
+RED_STAINED_GLASS_PANE:
+  kind: BLOCK
+  difficulty: 0
+RED_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+RED_TULIP:
+  kind: BLOCK
+  difficulty: 1
+RED_WALL_BANNER:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+RED_WOOL:
+  kind: BLOCK
+  difficulty: 0
+REINFORCED_DEEPSLATE:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+REPEATER:
+  kind: BLOCK
+  difficulty: 1
+REPEATING_COMMAND_BLOCK:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+RESIN_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+RESIN_BRICK:
+  kind: ITEM
+  difficulty: 1
+RESIN_BRICKS:
+  kind: BLOCK
+  difficulty: 2
+RESIN_BRICK_SLAB:
+  kind: BLOCK
+  difficulty: 0
+RESIN_BRICK_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+RESIN_BRICK_WALL:
+  kind: BLOCK
+  difficulty: 1
+RESIN_CLUMP:
+  kind: BLOCK
+  difficulty: 1
+RESPAWN_ANCHOR:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+RIB_ARMOR_TRIM_SMITHING_TEMPLATE:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - RARE_DROP
+  - NETHER
+ROOTED_DIRT:
+  kind: BLOCK
+  difficulty: 0
+ROSE_BUSH:
+  kind: BLOCK
+  difficulty: 1
+ROTTEN_FLESH:
+  kind: ITEM
+  difficulty: 1
+SADDLE:
+  kind: ITEM
+  difficulty: 2
+SALMON:
+  kind: ITEM
+  difficulty: 1
+  tags:
+  - UNDERWATER
+SALMON_BUCKET:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - UNDERWATER
+SALMON_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - UNDERWATER
+SAND:
+  kind: BLOCK
+  difficulty: 0
+SANDSTONE:
+  kind: BLOCK
+  difficulty: 1
+SANDSTONE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+SANDSTONE_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+SANDSTONE_WALL:
+  kind: BLOCK
+  difficulty: 1
+SCAFFOLDING:
+  kind: BLOCK
+  difficulty: 1
+SCRAPE_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+SCULK:
+  kind: BLOCK
+  difficulty: 2
+SCULK_CATALYST:
+  kind: BLOCK
+  difficulty: 3
+SCULK_SENSOR:
+  kind: BLOCK
+  difficulty: 2
+SCULK_SHRIEKER:
+  kind: BLOCK
+  difficulty: 3
+SCULK_VEIN:
+  kind: BLOCK
+  difficulty: 2
+SEAGRASS:
+  kind: BLOCK
+  difficulty: 1
+  tags:
+  - UNDERWATER
+SEA_LANTERN:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+SEA_PICKLE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+SHEAF_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+SHEARS:
+  kind: ITEM
+  difficulty: 2
+SHEEP_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+SHELTER_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+SHIELD:
+  kind: ITEM
+  difficulty: 2
+SHORT_DRY_GRASS:
+  kind: BLOCK
+  difficulty: 1
+SHORT_GRASS:
+  kind: BLOCK
+  difficulty: 1
+SHROOMLIGHT:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+SHULKER_BOX:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
 SHULKER_SHELL:
+  kind: ITEM
   difficulty: 4
-  tags: [THE_END]
-DRAGON_EGG:
+  tags:
+  - THE_END
+SHULKER_SPAWN_EGG:
+  kind: ITEM
   difficulty: 4
-  tags: [THE_END]
+  tags:
+  - CREATIVE_ONLY
+  - THE_END
+SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - RARE_DROP
+SILVERFISH_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+SKELETON_HORSE_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+SKELETON_SKULL:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - RARE_DROP
+SKELETON_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+SKELETON_WALL_SKULL:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - RARE_DROP
+SKULL_BANNER_PATTERN:
+  kind: ITEM
+  difficulty: 0
+SKULL_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+SLIME_BALL:
+  kind: ITEM
+  difficulty: 1
+SLIME_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+SLIME_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+SMALL_AMETHYST_BUD:
+  kind: BLOCK
+  difficulty: 1
+SMALL_DRIPLEAF:
+  kind: BLOCK
+  difficulty: 1
+SMITHING_TABLE:
+  kind: BLOCK
+  difficulty: 1
+SMOKER:
+  kind: BLOCK
+  difficulty: 1
+SMOOTH_BASALT:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+SMOOTH_QUARTZ:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+SMOOTH_QUARTZ_SLAB:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+SMOOTH_QUARTZ_STAIRS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+SMOOTH_RED_SANDSTONE:
+  kind: BLOCK
+  difficulty: 1
+SMOOTH_RED_SANDSTONE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+SMOOTH_RED_SANDSTONE_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+SMOOTH_SANDSTONE:
+  kind: BLOCK
+  difficulty: 1
+SMOOTH_SANDSTONE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+SMOOTH_SANDSTONE_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+SMOOTH_STONE:
+  kind: BLOCK
+  difficulty: 1
+SMOOTH_STONE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+SNIFFER_EGG:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - RARE_DROP
+SNIFFER_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+SNORT_POTTERY_SHERD:
+  kind: ITEM
+  difficulty: 2
+SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - RARE_DROP
+  - NETHER
+SNOW:
+  kind: BLOCK
+  difficulty: 1
+SNOWBALL:
+  kind: ITEM
+  difficulty: 1
+SNOW_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+SNOW_GOLEM_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+SOUL_CAMPFIRE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+SOUL_FIRE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - NETHER
+SOUL_LANTERN:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+SOUL_SAND:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+SOUL_SOIL:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+SOUL_TORCH:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+SOUL_WALL_TORCH:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - NETHER
+SPAWNER:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+SPECTRAL_ARROW:
+  kind: ITEM
+  difficulty: 2
+SPIDER_EYE:
+  kind: ITEM
+  difficulty: 1
+SPIDER_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - THE_END
+  - RARE_DROP
+SPLASH_POTION:
+  kind: ITEM
+  difficulty: 2
+SPONGE:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - UNDERWATER
+SPORE_BLOSSOM:
+  kind: BLOCK
+  difficulty: 1
+SPRUCE_BOAT:
+  kind: ITEM
+  difficulty: 1
+SPRUCE_BUTTON:
+  kind: BLOCK
+  difficulty: 0
+SPRUCE_CHEST_BOAT:
+  kind: ITEM
+  difficulty: 1
+SPRUCE_DOOR:
+  kind: BLOCK
+  difficulty: 0
+SPRUCE_FENCE:
+  kind: BLOCK
+  difficulty: 0
+SPRUCE_FENCE_GATE:
+  kind: BLOCK
+  difficulty: 0
+SPRUCE_HANGING_SIGN:
+  kind: BLOCK
+  difficulty: 0
+SPRUCE_LEAVES:
+  kind: BLOCK
+  difficulty: 0
+SPRUCE_LOG:
+  kind: BLOCK
+  difficulty: 0
+SPRUCE_PLANKS:
+  kind: BLOCK
+  difficulty: 0
+SPRUCE_PRESSURE_PLATE:
+  kind: BLOCK
+  difficulty: 0
+SPRUCE_SAPLING:
+  kind: BLOCK
+  difficulty: 0
+SPRUCE_SHELF:
+  kind: BLOCK
+  difficulty: 1
+SPRUCE_SIGN:
+  kind: BLOCK
+  difficulty: 0
+SPRUCE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+SPRUCE_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+SPRUCE_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 0
+SPRUCE_WALL_HANGING_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+SPRUCE_WALL_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+SPRUCE_WOOD:
+  kind: BLOCK
+  difficulty: 0
+SPYGLASS:
+  kind: ITEM
+  difficulty: 2
+SQUID_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - UNDERWATER
+STICK:
+  kind: ITEM
+  difficulty: 0
+STICKY_PISTON:
+  kind: BLOCK
+  difficulty: 1
+STONE:
+  kind: BLOCK
+  difficulty: 0
+STONECUTTER:
+  kind: BLOCK
+  difficulty: 1
+STONE_AXE:
+  kind: ITEM
+  difficulty: 2
+STONE_BRICKS:
+  kind: BLOCK
+  difficulty: 1
+STONE_BRICK_SLAB:
+  kind: BLOCK
+  difficulty: 0
+STONE_BRICK_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+STONE_BRICK_WALL:
+  kind: BLOCK
+  difficulty: 1
+STONE_BUTTON:
+  kind: BLOCK
+  difficulty: 0
+STONE_HOE:
+  kind: ITEM
+  difficulty: 2
+STONE_PICKAXE:
+  kind: ITEM
+  difficulty: 2
+STONE_PRESSURE_PLATE:
+  kind: BLOCK
+  difficulty: 0
+STONE_SHOVEL:
+  kind: ITEM
+  difficulty: 2
+STONE_SLAB:
+  kind: BLOCK
+  difficulty: 0
+STONE_SPEAR:
+  kind: ITEM
+  difficulty: 2
+STONE_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+STONE_SWORD:
+  kind: ITEM
+  difficulty: 2
+STRAY_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+STRIDER_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - NETHER
+STRING:
+  kind: ITEM
+  difficulty: 1
+STRIPPED_ACACIA_LOG:
+  kind: BLOCK
+  difficulty: 0
+STRIPPED_ACACIA_WOOD:
+  kind: BLOCK
+  difficulty: 0
+STRIPPED_BAMBOO_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+STRIPPED_BIRCH_LOG:
+  kind: BLOCK
+  difficulty: 0
+STRIPPED_BIRCH_WOOD:
+  kind: BLOCK
+  difficulty: 0
+STRIPPED_CHERRY_LOG:
+  kind: BLOCK
+  difficulty: 0
+STRIPPED_CHERRY_WOOD:
+  kind: BLOCK
+  difficulty: 0
+STRIPPED_CRIMSON_HYPHAE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+STRIPPED_CRIMSON_STEM:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+STRIPPED_DARK_OAK_LOG:
+  kind: BLOCK
+  difficulty: 0
+STRIPPED_DARK_OAK_WOOD:
+  kind: BLOCK
+  difficulty: 0
+STRIPPED_JUNGLE_LOG:
+  kind: BLOCK
+  difficulty: 0
+STRIPPED_JUNGLE_WOOD:
+  kind: BLOCK
+  difficulty: 0
+STRIPPED_MANGROVE_LOG:
+  kind: BLOCK
+  difficulty: 0
+STRIPPED_MANGROVE_WOOD:
+  kind: BLOCK
+  difficulty: 0
+STRIPPED_OAK_LOG:
+  kind: BLOCK
+  difficulty: 0
+STRIPPED_OAK_WOOD:
+  kind: BLOCK
+  difficulty: 0
+STRIPPED_PALE_OAK_LOG:
+  kind: BLOCK
+  difficulty: 0
+STRIPPED_PALE_OAK_WOOD:
+  kind: BLOCK
+  difficulty: 0
+STRIPPED_SPRUCE_LOG:
+  kind: BLOCK
+  difficulty: 0
+STRIPPED_SPRUCE_WOOD:
+  kind: BLOCK
+  difficulty: 0
+STRIPPED_WARPED_HYPHAE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+STRIPPED_WARPED_STEM:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+STRUCTURE_BLOCK:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+STRUCTURE_VOID:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+SUGAR:
+  kind: ITEM
+  difficulty: 2
+SUGAR_CANE:
+  kind: BLOCK
+  difficulty: 0
+SULFUR:
+  kind: BLOCK
+  difficulty: 1
+SULFUR_BRICKS:
+  kind: BLOCK
+  difficulty: 1
+SULFUR_BRICK_SLAB:
+  kind: BLOCK
+  difficulty: 0
+SULFUR_BRICK_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+SULFUR_BRICK_WALL:
+  kind: BLOCK
+  difficulty: 1
+SULFUR_CUBE_BUCKET:
+  kind: ITEM
+  difficulty: 1
+SULFUR_CUBE_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+SULFUR_SLAB:
+  kind: BLOCK
+  difficulty: 0
+SULFUR_SPIKE:
+  kind: BLOCK
+  difficulty: 1
+SULFUR_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+SULFUR_WALL:
+  kind: BLOCK
+  difficulty: 1
+SUNFLOWER:
+  kind: BLOCK
+  difficulty: 1
+SUSPICIOUS_GRAVEL:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+SUSPICIOUS_SAND:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+SUSPICIOUS_STEW:
+  kind: ITEM
+  difficulty: 2
+SWEET_BERRIES:
+  kind: ITEM
+  difficulty: 0
+SWEET_BERRY_BUSH:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+TADPOLE_BUCKET:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - UNDERWATER
+TADPOLE_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - UNDERWATER
+TALL_DRY_GRASS:
+  kind: BLOCK
+  difficulty: 1
+TALL_GRASS:
+  kind: BLOCK
+  difficulty: 1
+TALL_SEAGRASS:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - UNDERWATER
+TARGET:
+  kind: BLOCK
+  difficulty: 1
+TERRACOTTA:
+  kind: BLOCK
+  difficulty: 1
+TEST_BLOCK:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+TEST_INSTANCE_BLOCK:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+TIDE_ARMOR_TRIM_SMITHING_TEMPLATE:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+TINTED_GLASS:
+  kind: BLOCK
+  difficulty: 1
+TIPPED_ARROW:
+  kind: ITEM
+  difficulty: 2
+TNT:
+  kind: BLOCK
+  difficulty: 1
+TNT_MINECART:
+  kind: ITEM
+  difficulty: 1
+TORCH:
+  kind: BLOCK
+  difficulty: 1
+TORCHFLOWER:
+  kind: BLOCK
+  difficulty: 2
+TORCHFLOWER_CROP:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+TORCHFLOWER_SEEDS:
+  kind: ITEM
+  difficulty: 2
+TOTEM_OF_UNDYING:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - RARE_DROP
+TRADER_LLAMA_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+TRAPPED_CHEST:
+  kind: BLOCK
+  difficulty: 1
+TRIAL_KEY:
+  kind: ITEM
+  difficulty: 3
+TRIAL_SPAWNER:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+TRIDENT:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - UNDERWATER
+  - RARE_DROP
+TRIPWIRE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+TRIPWIRE_HOOK:
+  kind: BLOCK
+  difficulty: 1
+TROPICAL_FISH:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - UNDERWATER
+TROPICAL_FISH_BUCKET:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - UNDERWATER
+TROPICAL_FISH_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - UNDERWATER
+TUBE_CORAL:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+TUBE_CORAL_BLOCK:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+TUBE_CORAL_FAN:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+TUBE_CORAL_WALL_FAN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - UNDERWATER
+TUFF:
+  kind: BLOCK
+  difficulty: 1
+TUFF_BRICKS:
+  kind: BLOCK
+  difficulty: 1
+TUFF_BRICK_SLAB:
+  kind: BLOCK
+  difficulty: 0
+TUFF_BRICK_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+TUFF_BRICK_WALL:
+  kind: BLOCK
+  difficulty: 1
+TUFF_SLAB:
+  kind: BLOCK
+  difficulty: 0
+TUFF_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+TUFF_WALL:
+  kind: BLOCK
+  difficulty: 1
+TURTLE_EGG:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - UNDERWATER
+TURTLE_HELMET:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - UNDERWATER
+TURTLE_SCUTE:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - UNDERWATER
+TURTLE_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - UNDERWATER
+TWISTING_VINES:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+TWISTING_VINES_PLANT:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - NETHER
+VAULT:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+VERDANT_FROGLIGHT:
+  kind: BLOCK
+  difficulty: 1
+VEX_ARMOR_TRIM_SMITHING_TEMPLATE:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+VEX_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+VILLAGER_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+VINDICATOR_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+VINE:
+  kind: BLOCK
+  difficulty: 0
+VOID_AIR:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+WALL_TORCH:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+WANDERING_TRADER_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+WARDEN_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+WARD_ARMOR_TRIM_SMITHING_TEMPLATE:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+WARPED_BUTTON:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WARPED_DOOR:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WARPED_FENCE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WARPED_FENCE_GATE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WARPED_FUNGUS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WARPED_FUNGUS_ON_A_STICK:
+  kind: ITEM
+  difficulty: 2
+  tags:
+  - NETHER
+WARPED_HANGING_SIGN:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WARPED_HYPHAE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WARPED_NYLIUM:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WARPED_PLANKS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WARPED_PRESSURE_PLATE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WARPED_ROOTS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WARPED_SHELF:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WARPED_SIGN:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WARPED_SLAB:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WARPED_STAIRS:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WARPED_STEM:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WARPED_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WARPED_WALL_HANGING_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - NETHER
+WARPED_WALL_SIGN:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - NETHER
+WARPED_WART_BLOCK:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WATER:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+WATER_BUCKET:
+  kind: ITEM
+  difficulty: 1
+WATER_CAULDRON:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+WAXED_CHISELED_COPPER:
+  kind: BLOCK
+  difficulty: 1
+WAXED_COPPER_BARS:
+  kind: BLOCK
+  difficulty: 1
+WAXED_COPPER_BLOCK:
+  kind: BLOCK
+  difficulty: 1
+WAXED_COPPER_BULB:
+  kind: BLOCK
+  difficulty: 1
+WAXED_COPPER_CHAIN:
+  kind: BLOCK
+  difficulty: 1
+WAXED_COPPER_CHEST:
+  kind: BLOCK
+  difficulty: 1
+WAXED_COPPER_DOOR:
+  kind: BLOCK
+  difficulty: 0
+WAXED_COPPER_GOLEM_STATUE:
+  kind: BLOCK
+  difficulty: 1
+WAXED_COPPER_GRATE:
+  kind: BLOCK
+  difficulty: 1
+WAXED_COPPER_LANTERN:
+  kind: BLOCK
+  difficulty: 1
+WAXED_COPPER_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 0
+WAXED_CUT_COPPER:
+  kind: BLOCK
+  difficulty: 1
+WAXED_CUT_COPPER_SLAB:
+  kind: BLOCK
+  difficulty: 0
+WAXED_CUT_COPPER_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+WAXED_EXPOSED_CHISELED_COPPER:
+  kind: BLOCK
+  difficulty: 1
+WAXED_EXPOSED_COPPER:
+  kind: BLOCK
+  difficulty: 1
+WAXED_EXPOSED_COPPER_BARS:
+  kind: BLOCK
+  difficulty: 1
+WAXED_EXPOSED_COPPER_BULB:
+  kind: BLOCK
+  difficulty: 1
+WAXED_EXPOSED_COPPER_CHAIN:
+  kind: BLOCK
+  difficulty: 1
+WAXED_EXPOSED_COPPER_CHEST:
+  kind: BLOCK
+  difficulty: 1
+WAXED_EXPOSED_COPPER_DOOR:
+  kind: BLOCK
+  difficulty: 0
+WAXED_EXPOSED_COPPER_GOLEM_STATUE:
+  kind: BLOCK
+  difficulty: 1
+WAXED_EXPOSED_COPPER_GRATE:
+  kind: BLOCK
+  difficulty: 1
+WAXED_EXPOSED_COPPER_LANTERN:
+  kind: BLOCK
+  difficulty: 1
+WAXED_EXPOSED_COPPER_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 0
+WAXED_EXPOSED_CUT_COPPER:
+  kind: BLOCK
+  difficulty: 1
+WAXED_EXPOSED_CUT_COPPER_SLAB:
+  kind: BLOCK
+  difficulty: 0
+WAXED_EXPOSED_CUT_COPPER_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+WAXED_EXPOSED_LIGHTNING_ROD:
+  kind: BLOCK
+  difficulty: 1
+WAXED_LIGHTNING_ROD:
+  kind: BLOCK
+  difficulty: 1
+WAXED_OXIDIZED_CHISELED_COPPER:
+  kind: BLOCK
+  difficulty: 1
+WAXED_OXIDIZED_COPPER:
+  kind: BLOCK
+  difficulty: 1
+WAXED_OXIDIZED_COPPER_BARS:
+  kind: BLOCK
+  difficulty: 1
+WAXED_OXIDIZED_COPPER_BULB:
+  kind: BLOCK
+  difficulty: 1
+WAXED_OXIDIZED_COPPER_CHAIN:
+  kind: BLOCK
+  difficulty: 1
+WAXED_OXIDIZED_COPPER_CHEST:
+  kind: BLOCK
+  difficulty: 1
+WAXED_OXIDIZED_COPPER_DOOR:
+  kind: BLOCK
+  difficulty: 0
+WAXED_OXIDIZED_COPPER_GOLEM_STATUE:
+  kind: BLOCK
+  difficulty: 1
+WAXED_OXIDIZED_COPPER_GRATE:
+  kind: BLOCK
+  difficulty: 1
+WAXED_OXIDIZED_COPPER_LANTERN:
+  kind: BLOCK
+  difficulty: 1
+WAXED_OXIDIZED_COPPER_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 0
+WAXED_OXIDIZED_CUT_COPPER:
+  kind: BLOCK
+  difficulty: 1
+WAXED_OXIDIZED_CUT_COPPER_SLAB:
+  kind: BLOCK
+  difficulty: 0
+WAXED_OXIDIZED_CUT_COPPER_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+WAXED_OXIDIZED_LIGHTNING_ROD:
+  kind: BLOCK
+  difficulty: 1
+WAXED_WEATHERED_CHISELED_COPPER:
+  kind: BLOCK
+  difficulty: 1
+WAXED_WEATHERED_COPPER:
+  kind: BLOCK
+  difficulty: 1
+WAXED_WEATHERED_COPPER_BARS:
+  kind: BLOCK
+  difficulty: 1
+WAXED_WEATHERED_COPPER_BULB:
+  kind: BLOCK
+  difficulty: 1
+WAXED_WEATHERED_COPPER_CHAIN:
+  kind: BLOCK
+  difficulty: 1
+WAXED_WEATHERED_COPPER_CHEST:
+  kind: BLOCK
+  difficulty: 1
+WAXED_WEATHERED_COPPER_DOOR:
+  kind: BLOCK
+  difficulty: 0
+WAXED_WEATHERED_COPPER_GOLEM_STATUE:
+  kind: BLOCK
+  difficulty: 1
+WAXED_WEATHERED_COPPER_GRATE:
+  kind: BLOCK
+  difficulty: 1
+WAXED_WEATHERED_COPPER_LANTERN:
+  kind: BLOCK
+  difficulty: 1
+WAXED_WEATHERED_COPPER_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 0
+WAXED_WEATHERED_CUT_COPPER:
+  kind: BLOCK
+  difficulty: 1
+WAXED_WEATHERED_CUT_COPPER_SLAB:
+  kind: BLOCK
+  difficulty: 0
+WAXED_WEATHERED_CUT_COPPER_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+WAXED_WEATHERED_LIGHTNING_ROD:
+  kind: BLOCK
+  difficulty: 1
+WAYFINDER_ARMOR_TRIM_SMITHING_TEMPLATE:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+WEATHERED_CHISELED_COPPER:
+  kind: BLOCK
+  difficulty: 1
+WEATHERED_COPPER:
+  kind: BLOCK
+  difficulty: 1
+WEATHERED_COPPER_BARS:
+  kind: BLOCK
+  difficulty: 1
+WEATHERED_COPPER_BULB:
+  kind: BLOCK
+  difficulty: 1
+WEATHERED_COPPER_CHAIN:
+  kind: BLOCK
+  difficulty: 1
+WEATHERED_COPPER_CHEST:
+  kind: BLOCK
+  difficulty: 1
+WEATHERED_COPPER_DOOR:
+  kind: BLOCK
+  difficulty: 0
+WEATHERED_COPPER_GOLEM_STATUE:
+  kind: BLOCK
+  difficulty: 1
+WEATHERED_COPPER_GRATE:
+  kind: BLOCK
+  difficulty: 1
+WEATHERED_COPPER_LANTERN:
+  kind: BLOCK
+  difficulty: 1
+WEATHERED_COPPER_TRAPDOOR:
+  kind: BLOCK
+  difficulty: 0
+WEATHERED_CUT_COPPER:
+  kind: BLOCK
+  difficulty: 1
+WEATHERED_CUT_COPPER_SLAB:
+  kind: BLOCK
+  difficulty: 0
+WEATHERED_CUT_COPPER_STAIRS:
+  kind: BLOCK
+  difficulty: 0
+WEATHERED_LIGHTNING_ROD:
+  kind: BLOCK
+  difficulty: 1
+WEEPING_VINES:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WEEPING_VINES_PLANT:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - NETHER
+WET_SPONGE:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - UNDERWATER
+WHEAT:
+  kind: BLOCK
+  difficulty: 0
+WHEAT_SEEDS:
+  kind: ITEM
+  difficulty: 0
+WHITE_BANNER:
+  kind: BLOCK
+  difficulty: 0
+WHITE_BED:
+  kind: BLOCK
+  difficulty: 0
+WHITE_BUNDLE:
+  kind: ITEM
+  difficulty: 2
+WHITE_CANDLE:
+  kind: BLOCK
+  difficulty: 0
+WHITE_CANDLE_CAKE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+WHITE_CARPET:
+  kind: BLOCK
+  difficulty: 0
+WHITE_CONCRETE:
+  kind: BLOCK
+  difficulty: 0
+WHITE_CONCRETE_POWDER:
+  kind: BLOCK
+  difficulty: 0
+WHITE_DYE:
+  kind: ITEM
+  difficulty: 0
+WHITE_GLAZED_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+WHITE_HARNESS:
+  kind: ITEM
+  difficulty: 2
+WHITE_SHULKER_BOX:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+WHITE_STAINED_GLASS:
+  kind: BLOCK
+  difficulty: 0
+WHITE_STAINED_GLASS_PANE:
+  kind: BLOCK
+  difficulty: 0
+WHITE_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+WHITE_TULIP:
+  kind: BLOCK
+  difficulty: 1
+WHITE_WALL_BANNER:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+WHITE_WOOL:
+  kind: BLOCK
+  difficulty: 1
+WILDFLOWERS:
+  kind: BLOCK
+  difficulty: 1
+WILD_ARMOR_TRIM_SMITHING_TEMPLATE:
+  kind: ITEM
+  difficulty: 3
+  tags:
+  - RARE_DROP
+WIND_CHARGE:
+  kind: ITEM
+  difficulty: 2
+WITCH_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+WITHER_ROSE:
+  kind: BLOCK
+  difficulty: 2
+  tags:
+  - NETHER
+WITHER_SKELETON_SKULL:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - NETHER
+  - RARE_DROP
+WITHER_SKELETON_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - NETHER
+WITHER_SKELETON_WALL_SKULL:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - NETHER
+  - RARE_DROP
+WITHER_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - NETHER
+WOLF_ARMOR:
+  kind: ITEM
+  difficulty: 2
+WOLF_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+WOODEN_AXE:
+  kind: ITEM
+  difficulty: 2
+WOODEN_HOE:
+  kind: ITEM
+  difficulty: 2
+WOODEN_PICKAXE:
+  kind: ITEM
+  difficulty: 2
+WOODEN_SHOVEL:
+  kind: ITEM
+  difficulty: 2
+WOODEN_SPEAR:
+  kind: ITEM
+  difficulty: 2
+WOODEN_SWORD:
+  kind: ITEM
+  difficulty: 2
+WRITABLE_BOOK:
+  kind: ITEM
+  difficulty: 2
+WRITTEN_BOOK:
+  kind: ITEM
+  difficulty: 2
+YELLOW_BANNER:
+  kind: BLOCK
+  difficulty: 0
+YELLOW_BED:
+  kind: BLOCK
+  difficulty: 0
+YELLOW_BUNDLE:
+  kind: ITEM
+  difficulty: 2
+YELLOW_CANDLE:
+  kind: BLOCK
+  difficulty: 0
+YELLOW_CANDLE_CAKE:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+YELLOW_CARPET:
+  kind: BLOCK
+  difficulty: 0
+YELLOW_CONCRETE:
+  kind: BLOCK
+  difficulty: 0
+YELLOW_CONCRETE_POWDER:
+  kind: BLOCK
+  difficulty: 0
+YELLOW_DYE:
+  kind: ITEM
+  difficulty: 0
+YELLOW_GLAZED_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+YELLOW_HARNESS:
+  kind: ITEM
+  difficulty: 2
+YELLOW_SHULKER_BOX:
+  kind: BLOCK
+  difficulty: 3
+  tags:
+  - THE_END
+YELLOW_STAINED_GLASS:
+  kind: BLOCK
+  difficulty: 0
+YELLOW_STAINED_GLASS_PANE:
+  kind: BLOCK
+  difficulty: 0
+YELLOW_TERRACOTTA:
+  kind: BLOCK
+  difficulty: 0
+YELLOW_WALL_BANNER:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+YELLOW_WOOL:
+  kind: BLOCK
+  difficulty: 0
+ZOGLIN_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - NETHER
+ZOMBIE_HEAD:
+  kind: BLOCK
+  difficulty: 4
+  tags:
+  - RARE_DROP
+ZOMBIE_HORSE_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+ZOMBIE_NAUTILUS_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - UNDERWATER
+ZOMBIE_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+ZOMBIE_VILLAGER_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+ZOMBIE_WALL_HEAD:
+  kind: BLOCK_STATE
+  difficulty: 4
+  tags:
+  - UNOBTAINABLE
+  - RARE_DROP
+ZOMBIFIED_PIGLIN_SPAWN_EGG:
+  kind: ITEM
+  difficulty: 4
+  tags:
+  - CREATIVE_ONLY
+  - NETHER

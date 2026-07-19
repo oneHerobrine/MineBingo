@@ -1,14 +1,12 @@
 package dev.onelili.minebingo.map;
 
-import com.comphenix.protocol.PacketType;
-import com.comphenix.protocol.ProtocolLibrary;
-import com.comphenix.protocol.events.PacketContainer;
 import dev.onelili.minebingo.MineBingo;
 import dev.onelili.minebingo.game.BingoBoard;
 import dev.onelili.minebingo.game.BingoTeam;
 import dev.onelili.minebingo.game.TeamColor;
 import org.bukkit.entity.Player;
-import org.bukkit.map.MapPalette;
+import org.bukkit.map.MapCanvas;
+import org.bukkit.map.MapView;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
@@ -16,11 +14,9 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.*;
-import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 
-@SuppressWarnings("deprecation")
-public class MapRenderer {
+public class MapRenderer extends org.bukkit.map.MapRenderer {
 
     // 地图布局常量
     private static final int MAP_SIZE = 128;
@@ -40,47 +36,45 @@ public class MapRenderer {
     private static final Color CELL_COLOR = new Color(0x4A4A4A); // 格子背景
     // GRID_COLOR 仅用于格线（由背景色自然形成，无需单独绘制）
 
-    private final int mapId;
     private final BingoBoard board;
     private final Map<TeamColor, BingoTeam> teams;
 
-    // 渲染缓存（volatile 保证跨线程可见性）
-    private volatile byte[] cachedPixels = null;
+    private volatile BufferedImage cachedImage;
 
-    public MapRenderer(int mapId, BingoBoard board, Map<TeamColor, BingoTeam> teams) {
-        this.mapId = mapId;
+    public MapRenderer(BingoBoard board, Map<TeamColor, BingoTeam> teams) {
+        super(false);
         this.board = board;
         this.teams = teams;
     }
 
-    /**
-     * 重新渲染地图并推送给指定玩家列表。
-     * 通常在有玩家收集物品、队伍状态变化后调用。
-     */
-    public void render(List<Player> players) {
-        cachedPixels = compose();
+    /** 重新渲染地图并主动推送给参与玩家。 */
+    public void refresh(MapView mapView, Collection<Player> players) {
+        cachedImage = compose();
         for (Player player : players) {
-            sendMapPacket(player, cachedPixels);
+            player.sendMap(mapView);
         }
     }
 
-    /**
-     * 向单个玩家发送当前缓存的地图。
-     * 用于玩家加入游戏或重新打开地图时补发。
-     */
-    public void sendCached(Player player) {
-        byte[] pixels = cachedPixels;
-        if (pixels == null) {
-            pixels = compose();
-            cachedPixels = pixels;
+    /** 向单个玩家补发当前棋盘。 */
+    public void sendCached(Player player, MapView mapView) {
+        if (cachedImage == null) cachedImage = compose();
+        player.sendMap(mapView);
+    }
+
+    @Override
+    public void render(MapView mapView, MapCanvas canvas, Player player) {
+        BufferedImage image = cachedImage;
+        if (image == null) {
+            image = compose();
+            cachedImage = image;
         }
-        sendMapPacket(player, pixels);
+        canvas.drawImage(0, 0, image);
     }
 
     /**
-     * 合成 128×128 地图图像并转换为 Minecraft 地图调色板字节数组。
+     * 合成 128×128 棋盘图像。
      */
-    private byte[] compose() {
+    private BufferedImage compose() {
         BufferedImage image = new BufferedImage(MAP_SIZE, MAP_SIZE, BufferedImage.TYPE_INT_RGB);
         Graphics2D g = image.createGraphics();
 
@@ -137,8 +131,7 @@ public class MapRenderer {
 
         g.dispose();
 
-        // MapPalette.imageToBytes 将 RGB 图像映射到 Minecraft 地图调色板索引
-        return MapPalette.imageToBytes(image);
+        return image;
     }
 
     /**
@@ -149,10 +142,11 @@ public class MapRenderer {
         String name = mat.name().toLowerCase(Locale.ROOT);
         return TEXTURE_CACHE.computeIfAbsent(name, k -> {
             for (String prefix : new String[]{"textures/item/", "textures/block/"}) {
-                InputStream in = MineBingo.getInstance().getResource(prefix + k + ".png");
+                InputStream in = MapRenderer.class.getClassLoader().getResourceAsStream(prefix + k + ".png");
                 if (in != null) {
-                    try {
+                    try (in) {
                         BufferedImage img = ImageIO.read(in);
+                        if (img == null) continue;
                         // 缩放到 ICON_SIZE × ICON_SIZE，使用最近邻插值保留像素风格
                         BufferedImage scaled = new BufferedImage(ICON_SIZE, ICON_SIZE, BufferedImage.TYPE_INT_ARGB);
                         Graphics2D sg = scaled.createGraphics();
@@ -160,20 +154,25 @@ public class MapRenderer {
                             RenderingHints.KEY_INTERPOLATION,
                             RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR
                         );
-                        sg.drawImage(img, 0, 0, ICON_SIZE, ICON_SIZE, null);
+                        int frameSize = Math.min(img.getWidth(), img.getHeight());
+                        sg.drawImage(img, 0, 0, ICON_SIZE, ICON_SIZE,
+                                0, 0, frameSize, frameSize, null);
                         sg.dispose();
                         return scaled;
                     } catch (IOException e) {
-                        MineBingo.getInstance().getLogger().warning(
-                            "无法加载纹理: " + prefix + k + ".png — " + e.getMessage()
-                        );
+                        MineBingo plugin = MineBingo.getInstance();
+                        if (plugin != null) {
+                            plugin.getLogger().warning(
+                                    "无法加载纹理: " + prefix + k + ".png — " + e.getMessage());
+                        }
                     }
                 }
             }
             // 兜底：barrier 占位图
-            InputStream fallback = MineBingo.getInstance().getResource("textures/item/barrier.png");
+            InputStream fallback = MapRenderer.class.getClassLoader()
+                    .getResourceAsStream("textures/item/barrier.png");
             if (fallback != null) {
-                try {
+                try (fallback) {
                     return ImageIO.read(fallback);
                 } catch (IOException ignored) {
                     // 忽略，返回 null 让格子留空
@@ -183,56 +182,4 @@ public class MapRenderer {
         });
     }
 
-    /**
-     * 通过 ProtocolLib 向玩家发送 Play.Server.MAP 数据包。
-     *
-     * MAP 包结构（1.20.x / 26.x NMS ClientboundMapItemDataPacket）：
-     *   int      mapId
-     *   byte     scale       = 0
-     *   boolean  locked      = true  (防止服务端地图数据覆盖)
-     *   Optional decorations = empty
-     *   ColorPatch (内嵌结构):
-     *     int   startX  = 0
-     *     int   startY  = 0
-     *     int   width   = 128
-     *     int   height  = 128
-     *     byte[] data   = 16384 字节
-     */
-    private void sendMapPacket(Player player, byte[] pixels) {
-        try {
-            var manager = ProtocolLibrary.getProtocolManager();
-            PacketContainer packet = manager.createPacket(PacketType.Play.Server.MAP);
-
-            // mapId
-            packet.getIntegers().write(0, mapId);
-            // scale = 0
-            packet.getBytes().write(0, (byte) 0);
-            // locked = true
-            packet.getBooleans().write(0, true);
-            // decorations = Optional.empty()
-            packet.getSpecificModifier(Optional.class).write(0, Optional.empty());
-
-            // ColorPatch 结构体
-            var structures = packet.getStructures();
-            if (structures.size() > 0) {
-                // ProtocolLib 将 ColorPatch 包装为 InternalStructure
-                var patch = structures.read(0);
-                patch.getIntegers().write(0, 0);    // startX
-                patch.getIntegers().write(1, 0);    // startY
-                patch.getIntegers().write(2, 128);  // width
-                patch.getIntegers().write(3, 128);  // height
-                patch.getByteArrays().write(0, pixels);
-                structures.write(0, patch);
-            } else {
-                // 旧版平铺字段降级处理
-                packet.getByteArrays().write(0, pixels);
-            }
-
-            manager.sendServerPacket(player, packet);
-        } catch (Exception e) {
-            MineBingo.getInstance().getLogger().warning(
-                "发送地图数据包失败 (mapId=" + mapId + ", player=" + player.getName() + "): " + e.getMessage()
-            );
-        }
-    }
 }

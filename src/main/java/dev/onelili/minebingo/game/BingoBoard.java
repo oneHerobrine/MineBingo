@@ -1,11 +1,9 @@
 package dev.onelili.minebingo.game;
 
-import lombok.Getter;
 import org.bukkit.Material;
 
 import java.util.*;
 
-@Getter
 public class BingoBoard {
     private final Material[][] grid = new Material[5][5]; // grid[row][col]
     private final Set<Material> allItems = EnumSet.noneOf(Material.class);
@@ -21,6 +19,8 @@ public class BingoBoard {
 
     public Material get(int row, int col) { return grid[row][col]; }
     public boolean contains(Material m) { return allItems.contains(m); }
+    public Material[][] getGrid() { return grid; }
+    public Set<Material> getAllItems() { return allItems; }
 
     /** 检查某队伍是否连线（行/列/对角） */
     public boolean hasLine(BingoTeam team) {

@@ -2,35 +2,57 @@
 
 prefix: "&8[&bMineBingo&8] "
 
-join: "&a你已加入游戏！使用快捷栏物品选择队伍并准备。"
-leave: "&c你已离开游戏。"
-not-in-game: "&c你当前不在游戏中。"
-game-full: "&c游戏已满员。"
-game-in-progress: "&c游戏正在进行中，无法加入。"
+not-in-game: "&c你当前不在进行中的游戏里。"
+cannot-unready: "&c全员准备倒计时已经锁定，不能取消准备。"
+cannot-vote-draw: "&c你没有队伍，无法投票平局。"
 
-team-join: "&a你加入了 {team}&a 队！"
-team-leave: "&7你离开了队伍。"
-team-full: "&c该队伍已满。"
+join:
+  not-joinable: "&c游戏已经开始或倒计时已锁定，暂时无法加入。"
+  full: "&c游戏人数已满。"
+  already-in: "&e你已经在游戏中。"
+  joined: "&b{player} &a加入了游戏。&7（当前 {count} 人）"
 
-ready: "&a你已准备就绪！"
-unready: "&7你取消了准备。"
-all-ready: "&e所有玩家已准备，倒计时缩短到 {seconds} 秒！"
+leave:
+  left: "&b{player} &7离开了游戏。&7（剩余 {count} 人）"
 
-countdown-waiting: "&e等待玩家... &7({current}/{min})"
-countdown-starting: "&e游戏将在 &c{seconds} &e秒后开始！"
-countdown-cancelled: "&c玩家不足，倒计时已取消。"
+team:
+  joined: "&a你已加入 {team}&a。"
+  left: "&7你已退出当前队伍。"
+  full: "&c该队伍人数已满。"
+  locked: "&c当前阶段不能更换队伍。"
 
-game-start: "&a&l游戏开始！请观察四周，准备落地！"
+ready:
+  team-required: "&c请先选择一个队伍。"
+  set: "&a你已准备就绪。"
+  unset: "&7你取消了准备。"
+  all: "&e所有玩家已准备，倒计时缩短并锁定为 &c{seconds} &e秒！"
+
+waiting:
+  world-loading: "&e正在生成游戏世界，请稍候..."
+  world-failed: "&c游戏世界生成失败，请管理员停止本局后重试。"
+  need-more-players: "&c人数不足，倒计时已取消。&7（当前 {current} 人，还需 {needed} 人）"
+  waiting-for-players: "&e等待玩家... &7（{current}/{needed}）"
+  countdown-start: "&e人数已满足，游戏将在 &c{seconds} &e秒后开始。"
+  countdown: "&e游戏将在 &c{seconds} &e秒后开始"
+
+observing:
+  start: "&a出生点已生成。观察四周，&e{seconds} &a秒后开始缓降。"
+  countdown: "&e{seconds} 秒后解除冻结"
+
+running:
+  start: "&a&l游戏开始！&r &e收集棋盘物品，率先完成连线。"
+  collected: "{team} &e的 &b{player} &e收集了 &a{item}&e！"
+
+finishing:
+  win: "&6&l{team} &6&l完成连线并获得胜利！"
+  teleported-back: "&7本局已结束，你已返回主世界。"
+
+draw-vote-add: "&b{player} &e投票平局！&7（&a{current}&7/&a{required}&7）"
+draw-vote-remove: "&7{player} 取消了平局投票。"
+draw-result: "&6&l游戏平局！所有队伍势均力敌！"
+
 game-start-instruction:
   - "&e&l== MineBingo 规则 =="
   - "&7在 5x5 格子中收集物品，率先连线的队伍获胜！"
   - "&7连线方式：横、竖、斜线均可。"
   - "&7手持地图查看收集进度。"
-
-observation-countdown: "&e{seconds} 秒后开始缓降..."
-
-collect: "{team} &e的 &b{player} &e收集了 &a{item}&e！"
-team-win: "&6&l{team} &6&l获得了胜利！"
-game-draw: "&e游戏平局！"
-
-bingo-line: "&a&lBINGO！{team} &a&l完成了一条连线！"

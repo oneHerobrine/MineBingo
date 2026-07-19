@@ -6,17 +6,14 @@ import dev.onelili.minebingo.game.BoardGenerator;
 import dev.onelili.minebingo.gui.TeamSelectorGui;
 import dev.onelili.minebingo.listener.GameListener;
 import dev.onelili.minebingo.util.Messages;
-import lombok.Getter;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class MineBingo extends JavaPlugin {
 
     private static MineBingo instance;
 
-    @Getter
     private ArenaManager arenaManager;
 
-    @Getter
     private TeamSelectorGui teamSelectorGui;
 
     @Override
@@ -60,5 +57,13 @@ public class MineBingo extends JavaPlugin {
 
     public static MineBingo getInstance() {
         return instance;
+    }
+
+    public ArenaManager getArenaManager() {
+        return arenaManager;
+    }
+
+    public TeamSelectorGui getTeamSelectorGui() {
+        return teamSelectorGui;
     }
 }

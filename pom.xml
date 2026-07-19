@@ -10,14 +10,13 @@
     <packaging>jar</packaging>
 
     <name>MineBingo</name>
-    <description>A Bingo minigame plugin for Minecraft Paper/Folia</description>
+    <description>A Bingo minigame plugin for Minecraft Paper</description>
 
     <properties>
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <java.home>E:\Jdks\openjdk-25.0.2</java.home>
     </properties>
 
     <repositories>
@@ -31,11 +30,6 @@
             <id>thenextlvl-snapshots</id>
             <url>https://repo.thenextlvl.net/snapshots</url>
         </repository>
-        <!-- ProtocolLib -->
-        <repository>
-            <id>dmulloy2-repo</id>
-            <url>https://repo.dmulloy2.net/repository/public/</url>
-        </repository>
     </repositories>
 
     <dependencies>
@@ -43,7 +37,7 @@
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>1.21.5-R0.1-SNAPSHOT</version>
+            <version>26.2.build.60-beta</version>
             <scope>provided</scope>
         </dependency>
 
@@ -53,23 +47,22 @@
             <artifactId>worlds</artifactId>
             <version>4.3.0-pre1</version>
             <scope>provided</scope>
+            <exclusions>
+                <!-- Supplied by the Worlds server plugin; not published as a Maven artifact. -->
+                <exclusion>
+                    <groupId>net.thenextlvl</groupId>
+                    <artifactId>static-binder</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
-        <!-- ProtocolLib -->
         <dependency>
-            <groupId>com.comphenix.protocol</groupId>
-            <artifactId>ProtocolLib</artifactId>
-            <version>5.5.0-SNAPSHOT</version>
-            <scope>provided</scope>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.13.4</version>
+            <scope>test</scope>
         </dependency>
 
-        <!-- Lombok -->
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-            <version>1.18.36</version>
-            <scope>provided</scope>
-        </dependency>
     </dependencies>
 
     <build>
@@ -82,18 +75,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
                 <configuration>
-                    <source>25</source>
-                    <target>25</target>
                     <release>25</release>
-                    <fork>true</fork>
-                    <executable>E:\Jdks\openjdk-25.0.2\bin\javac.exe</executable>
-                    <annotationProcessorPaths>
-                        <path>
-                            <groupId>org.projectlombok</groupId>
-                            <artifactId>lombok</artifactId>
-                            <version>1.18.36</version>
-                        </path>
-                    </annotationProcessorPaths>
                 </configuration>
             </plugin>
 
@@ -121,9 +103,12 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
                 <version>3.3.1</version>
-                <configuration>
-                    <filtering>true</filtering>
-                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.3</version>
             </plugin>
         </plugins>
 
@@ -131,6 +116,16 @@
             <resource>
                 <directory>src/main/resources</directory>
                 <filtering>true</filtering>
+                <includes>
+                    <include>plugin.yml</include>
+                </includes>
+            </resource>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>false</filtering>
+                <excludes>
+                    <exclude>plugin.yml</exclude>
+                </excludes>
             </resource>
         </resources>
     </build>

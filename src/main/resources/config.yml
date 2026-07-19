@@ -19,10 +19,6 @@ game:
 world:
   # 世界名称前缀
   prefix: "bingo_"
-  # 是否生成下界
-  enable-nether: false
-  # 是否生成末地
-  enable-end: false
   # 出生点随机范围
   spawn-range: 500
 
