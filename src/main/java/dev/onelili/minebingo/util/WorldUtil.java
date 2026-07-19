@@ -1,7 +1,6 @@
-package dev.onelili.minebingo.world;
+package dev.onelili.minebingo.util;
 
 import dev.onelili.minebingo.MineBingo;
-import dev.onelili.minebingo.util.Config;
 import net.kyori.adventure.key.Key;
 import net.thenextlvl.worlds.Dimension;
 import net.thenextlvl.worlds.Level;

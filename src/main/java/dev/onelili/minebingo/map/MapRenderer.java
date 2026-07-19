@@ -135,18 +135,18 @@ public class MapRenderer extends org.bukkit.map.MapRenderer {
     }
 
     /**
-     * 加载物品纹理。先尝试 textures/item/，再尝试 textures/block/，失败则用 barrier 占位。
+     * 从统一纹理目录加载材质，失败则用 barrier 占位。
      * 结果缓存到静态 Map 中，避免重复 IO。
      */
     private static BufferedImage loadTexture(org.bukkit.Material mat) {
         String name = mat.name().toLowerCase(Locale.ROOT);
         return TEXTURE_CACHE.computeIfAbsent(name, k -> {
-            for (String prefix : new String[]{"textures/item/", "textures/block/"}) {
-                InputStream in = MapRenderer.class.getClassLoader().getResourceAsStream(prefix + k + ".png");
-                if (in != null) {
-                    try (in) {
-                        BufferedImage img = ImageIO.read(in);
-                        if (img == null) continue;
+            String resource = "textures/" + k + ".png";
+            InputStream in = MapRenderer.class.getClassLoader().getResourceAsStream(resource);
+            if (in != null) {
+                try (in) {
+                    BufferedImage img = ImageIO.read(in);
+                    if (img != null) {
                         // 缩放到 ICON_SIZE × ICON_SIZE，使用最近邻插值保留像素风格
                         BufferedImage scaled = new BufferedImage(ICON_SIZE, ICON_SIZE, BufferedImage.TYPE_INT_ARGB);
                         Graphics2D sg = scaled.createGraphics();
@@ -159,18 +159,18 @@ public class MapRenderer extends org.bukkit.map.MapRenderer {
                                 0, 0, frameSize, frameSize, null);
                         sg.dispose();
                         return scaled;
-                    } catch (IOException e) {
-                        MineBingo plugin = MineBingo.getInstance();
-                        if (plugin != null) {
-                            plugin.getLogger().warning(
-                                    "无法加载纹理: " + prefix + k + ".png — " + e.getMessage());
-                        }
+                    }
+                } catch (IOException e) {
+                    MineBingo plugin = MineBingo.getInstance();
+                    if (plugin != null) {
+                        plugin.getLogger().warning(
+                                "无法加载纹理: " + resource + " — " + e.getMessage());
                     }
                 }
             }
             // 兜底：barrier 占位图
             InputStream fallback = MapRenderer.class.getClassLoader()
-                    .getResourceAsStream("textures/item/barrier.png");
+                    .getResourceAsStream("textures/barrier.png");
             if (fallback != null) {
                 try (fallback) {
                     return ImageIO.read(fallback);

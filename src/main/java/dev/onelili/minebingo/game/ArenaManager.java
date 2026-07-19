@@ -4,7 +4,7 @@ import dev.onelili.minebingo.MineBingo;
 import dev.onelili.minebingo.map.MapRenderer;
 import dev.onelili.minebingo.util.Config;
 import dev.onelili.minebingo.util.Messages;
-import dev.onelili.minebingo.world.WorldUtil;
+import dev.onelili.minebingo.util.WorldUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.*;
