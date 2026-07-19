@@ -10,7 +10,6 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -21,21 +20,20 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import java.util.WeakHashMap;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class TeamSelectorGui implements Listener {
 
     private static final Component TITLE = legacy("§0§l⚑ 选择你的队伍");
     private static final int[] TEAM_CENTERS = {11, 15, 38, 42};
     private static final int LEAVE_SLOT = 49;
-    private static final Set<Inventory> OPEN_GUIS = Collections.newSetFromMap(new WeakHashMap<>());
+    private static final Set<Inventory> OPEN_GUIS = ConcurrentHashMap.newKeySet();
     private static final Map<Integer, TeamColor> TEAM_SLOT_COLORS = createTeamSlotColors();
 
     public TeamSelectorGui() {}
@@ -174,10 +172,9 @@ public class TeamSelectorGui implements Listener {
     }
 
     private static String playerName(UUID uuid) {
-        Player online = Bukkit.getPlayer(uuid);
+        Player online = MineBingo.getInstance().getFoliaScheduler().getPlayer(uuid);
         if (online != null) return online.getName();
-        OfflinePlayer offline = Bukkit.getOfflinePlayer(uuid);
-        return offline.getName() == null ? uuid.toString().substring(0, 8) : offline.getName();
+        return uuid.toString().substring(0, 8);
     }
 
     private static Material getGlassMaterial(TeamColor color) {

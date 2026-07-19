@@ -15,12 +15,14 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -37,7 +39,7 @@ class BoardGeneratorTest {
                 BoardGeneratorTest.class.getResourceAsStream("/board.yml"), StandardCharsets.UTF_8));
 
         int loaded = BoardGenerator.loadConfiguration(configuration, message -> fail(message));
-        assertEquals(1691, loaded);
+        assertEquals(1424, loaded);
 
         ConfigurationSection limits = configuration.getConfigurationSection("tags");
         assertNotNull(limits);
@@ -75,15 +77,28 @@ class BoardGeneratorTest {
     }
 
     @Test
-    void registryKindsCoverAllMaterials() {
+    void registryOnlyContainsCollectibleKinds() {
         Map<String, Long> kindCounts = configuration.getKeys(false).stream()
                 .filter(key -> !key.equals("tags"))
                 .map(key -> configuration.getString(key + ".kind"))
                 .collect(java.util.stream.Collectors.groupingBy(kind -> kind, java.util.stream.Collectors.counting()));
 
-        assertEquals(1044L, kindCounts.get("BLOCK"));
-        assertEquals(493L, kindCounts.get("ITEM"));
-        assertEquals(154L, kindCounts.get("BLOCK_STATE"));
+        assertEquals(Map.of("BLOCK", 1022L, "ITEM", 402L), kindCounts);
+    }
+
+    @Test
+    void barrierIsTheOnlyUnobtainableEntry() {
+        assertFalse(configuration.contains("tags.CREATIVE_ONLY"));
+        assertEquals(0, configuration.getInt("tags.UNOBTAINABLE.limit", -1));
+        assertEquals(4, configuration.getInt("BARRIER.difficulty", -1));
+        assertEquals(List.of("UNOBTAINABLE"), configuration.getStringList("BARRIER.tags"));
+
+        long restrictedEntries = configuration.getKeys(false).stream()
+                .filter(key -> !key.equals("tags"))
+                .filter(key -> configuration.getStringList(key + ".tags").stream()
+                        .anyMatch(tag -> tag.equals("CREATIVE_ONLY") || tag.equals("UNOBTAINABLE")))
+                .count();
+        assertEquals(1L, restrictedEntries);
     }
 
     @Test
@@ -107,6 +122,6 @@ class BoardGeneratorTest {
         Map<TeamColor, BingoTeam> teams = java.util.Arrays.stream(TeamColor.values())
                 .collect(Collectors.toMap(color -> color, BingoTeam::new));
         MapRenderer renderer = new MapRenderer(board, teams);
-        renderer.refresh(null, java.util.List.of());
+        renderer.refresh(0, java.util.List.of());
     }
 }

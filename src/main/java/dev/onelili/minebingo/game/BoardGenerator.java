@@ -60,7 +60,7 @@ public final class BoardGenerator {
         plugin.getLogger().info("board.yml 加载完毕，共 " + total + " 种材料");
     }
 
-    static int loadConfiguration(FileConfiguration cfg, Consumer<String> warning) {
+    static synchronized int loadConfiguration(FileConfiguration cfg, Consumer<String> warning) {
         POOL.clear();
         TAG_LIMITS.clear();
         for (int i = 0; i <= 4; i++) {
@@ -112,7 +112,7 @@ public final class BoardGenerator {
         return generate(Config.getDifficultyMidpoint(), Config.getDifficultyRange(), new Random());
     }
 
-    static BingoBoard generate(int difficultyMidpoint, int difficultyRange, Random random) {
+    static synchronized BingoBoard generate(int difficultyMidpoint, int difficultyRange, Random random) {
         // midpoint(0-100) 映射到难度均值 0-4
         double avgDifficulty = difficultyMidpoint / 25.0;
         double sigma = difficultyRange / 25.0;

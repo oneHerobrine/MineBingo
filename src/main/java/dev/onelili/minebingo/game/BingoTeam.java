@@ -15,17 +15,17 @@ public class BingoTeam {
         this.color = color;
     }
 
-    public boolean addPlayer(UUID uuid) { return players.add(uuid); }
-    public boolean removePlayer(UUID uuid) { return players.remove(uuid); }
-    public boolean hasPlayer(UUID uuid) { return players.contains(uuid); }
-    public boolean collect(Material material) { return collected.add(material); }
-    public boolean hasCollected(Material material) { return collected.contains(material); }
-    public int size() { return players.size(); }
-    public boolean isEmpty() { return players.isEmpty(); }
+    public synchronized boolean addPlayer(UUID uuid) { return players.add(uuid); }
+    public synchronized boolean removePlayer(UUID uuid) { return players.remove(uuid); }
+    public synchronized boolean hasPlayer(UUID uuid) { return players.contains(uuid); }
+    public synchronized boolean collect(Material material) { return collected.add(material); }
+    public synchronized boolean hasCollected(Material material) { return collected.contains(material); }
+    public synchronized int size() { return players.size(); }
+    public synchronized boolean isEmpty() { return players.isEmpty(); }
 
     public TeamColor getColor() { return color; }
-    public Set<UUID> getPlayers() { return players; }
-    public Set<Material> getCollected() { return collected; }
-    public Location getSpawn() { return spawn; }
-    public void setSpawn(Location spawn) { this.spawn = spawn; }
+    public synchronized Set<UUID> getPlayers() { return Set.copyOf(players); }
+    public synchronized Set<Material> getCollected() { return Set.copyOf(collected); }
+    public synchronized Location getSpawn() { return spawn == null ? null : spawn.clone(); }
+    public synchronized void setSpawn(Location spawn) { this.spawn = spawn == null ? null : spawn.clone(); }
 }

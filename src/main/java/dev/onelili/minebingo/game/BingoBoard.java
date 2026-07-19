@@ -19,8 +19,14 @@ public class BingoBoard {
 
     public Material get(int row, int col) { return grid[row][col]; }
     public boolean contains(Material m) { return allItems.contains(m); }
-    public Material[][] getGrid() { return grid; }
-    public Set<Material> getAllItems() { return allItems; }
+    public Material[][] getGrid() {
+        Material[][] copy = new Material[5][5];
+        for (int row = 0; row < 5; row++) {
+            System.arraycopy(grid[row], 0, copy[row], 0, 5);
+        }
+        return copy;
+    }
+    public Set<Material> getAllItems() { return Set.copyOf(allItems); }
 
     /** 检查某队伍是否连线（行/列/对角） */
     public boolean hasLine(BingoTeam team) {

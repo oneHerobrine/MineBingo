@@ -7,8 +7,6 @@ import dev.onelili.minebingo.game.BingoTeam;
 import dev.onelili.minebingo.game.GamePhase;
 import dev.onelili.minebingo.game.TeamColor;
 import dev.onelili.minebingo.util.Config;
-import org.bukkit.Bukkit;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -170,10 +168,9 @@ public class BingoCommand implements CommandExecutor, TabCompleter {
     }
 
     private static String playerName(UUID uuid) {
-        Player online = Bukkit.getPlayer(uuid);
+        Player online = MineBingo.getInstance().getFoliaScheduler().getPlayer(uuid);
         if (online != null) return online.getName();
-        OfflinePlayer offline = Bukkit.getOfflinePlayer(uuid);
-        return offline.getName() == null ? uuid.toString().substring(0, 8) : offline.getName();
+        return uuid.toString().substring(0, 8);
     }
 
     /**

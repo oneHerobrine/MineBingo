@@ -6,29 +6,21 @@ import net.thenextlvl.worlds.Dimension;
 import net.thenextlvl.worlds.Level;
 import net.thenextlvl.worlds.WorldsAccess;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.entity.Player;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
-/**
- * 世界管理工具类，封装 Worlds API 的创建/删除操作。
- * <p>
- * 所有方法均返回 {@link CompletableFuture}，避免阻塞 Paper 主线程。
- */
+/** Folia-safe facade for the Worlds API. */
 public final class WorldUtil {
 
     private WorldUtil() {}
 
-    /**
-     * 异步创建游戏主世界（仅 Overworld，不生成下界/末地）。
-     * <p>
-     * 世界名格式：{prefix}{arenaId 前 8 位，无连字符}
-     *
-     * @param arenaId 竞技场 UUID
-     * @return 创建完成后的世界，失败时返回 {@code null}
-     */
     public static CompletableFuture<World> createGameWorld(UUID arenaId) {
         String shortId = arenaId.toString().replace("-", "").substring(0, 8);
         String prefix = Config.getWorldPrefix().toLowerCase(Locale.ROOT)
@@ -42,41 +34,106 @@ public final class WorldUtil {
                 .structures(true)
                 .build();
 
-        return WorldsAccess.access()
-                .create(level)
-                .exceptionally(ex -> {
-                    MineBingo.getInstance().getLogger().severe(
-                            "创建世界失败: " + worldName + " - " + ex.getMessage());
-                    return null;
+        MineBingo plugin = MineBingo.getInstance();
+        CompletableFuture<World> result = new CompletableFuture<>();
+        plugin.getFoliaScheduler().runGlobal(() -> WorldsAccess.access().create(level)
+                .whenComplete((world, error) -> {
+                    if (error != null) {
+                        plugin.getLogger().severe(
+                                "Failed to create world " + worldName + ": " + error.getMessage());
+                        result.complete(null);
+                    } else {
+                        result.complete(world);
+                    }
+                })).whenComplete((ignored, schedulingError) -> {
+                    if (schedulingError != null) {
+                        plugin.getLogger().severe(
+                                "Failed to schedule world creation for " + worldName + ": "
+                                        + schedulingError.getMessage());
+                        result.complete(null);
+                    }
                 });
+        return result;
     }
 
     /**
-     * 异步删除游戏世界。
-     * <p>
-     * 先将世界内所有玩家传送到服务器主世界（{@code getWorlds().get(0)}），
-     * 再通过 Worlds API 删除（卸载 + 清除文件）。
-     *
-     * @param world 要删除的世界，传 {@code null} 时直接返回 {@code true}
-     * @return 删除成功返回 {@code true}，失败返回 {@code false}
+     * Moves every online player out of the target world on their entity thread,
+     * then invokes Worlds deletion from the global region.
      */
     public static CompletableFuture<Boolean> deleteGameWorld(World world) {
         if (world == null) {
             return CompletableFuture.completedFuture(true);
         }
 
-        // 把世界内所有玩家传送到主世界出生点，避免卸载时出错
-        World lobby = Bukkit.getWorlds().get(0);
-        for (org.bukkit.entity.Player player : world.getPlayers()) {
-            player.teleport(lobby.getSpawnLocation());
-        }
+        MineBingo plugin = MineBingo.getInstance();
+        CompletableFuture<Boolean> result = new CompletableFuture<>();
+        plugin.getFoliaScheduler().runGlobal(() -> {
+            World lobby = Bukkit.getWorlds().stream()
+                    .filter(candidate -> candidate != world)
+                    .findFirst()
+                    .orElse(null);
+            if (lobby == null) {
+                plugin.getLogger().severe("Cannot delete " + world.getName()
+                        + ": no fallback world is loaded");
+                result.complete(false);
+                return;
+            }
 
-        return WorldsAccess.access()
-                .delete(world)
-                .exceptionally(ex -> {
-                    MineBingo.getInstance().getLogger().severe(
-                            "删除世界失败: " + world.getName() + " - " + ex.getMessage());
-                    return false;
+            Location destination = lobby.getSpawnLocation();
+            List<CompletableFuture<Boolean>> evacuations = new ArrayList<>();
+            for (Player player : List.copyOf(Bukkit.getOnlinePlayers())) {
+                evacuations.add(evacuateIfPresent(player, world, destination));
+            }
+
+            CompletableFuture.allOf(evacuations.toArray(CompletableFuture[]::new))
+                    .whenComplete((ignored, evacuationError) -> {
+                        boolean evacuated = evacuationError == null
+                                && evacuations.stream().allMatch(future -> future.getNow(false));
+                        if (!evacuated) {
+                            plugin.getLogger().warning("Not deleting " + world.getName()
+                                    + " because at least one player could not be evacuated");
+                            result.complete(false);
+                            return;
+                        }
+                        deleteOnGlobalRegion(world, result);
+                    });
+        }).whenComplete((ignored, schedulingError) -> {
+            if (schedulingError != null) result.complete(false);
+        });
+        return result;
+    }
+
+    private static CompletableFuture<Boolean> evacuateIfPresent(
+            Player player, World targetWorld, Location destination) {
+        MineBingo plugin = MineBingo.getInstance();
+        CompletableFuture<Boolean> result = new CompletableFuture<>();
+        plugin.getFoliaScheduler().runAtEntity(player, () -> {
+            if (player.getWorld() != targetWorld) {
+                result.complete(true);
+                return;
+            }
+            plugin.getFoliaScheduler().teleportAsync(player, destination.clone())
+                    .whenComplete((success, error) -> result.complete(
+                            error == null && Boolean.TRUE.equals(success)));
+        }, () -> result.complete(true)).whenComplete((taskResult, error) -> {
+            if (error != null) result.complete(false);
+        });
+        return result;
+    }
+
+    private static void deleteOnGlobalRegion(World world, CompletableFuture<Boolean> result) {
+        MineBingo plugin = MineBingo.getInstance();
+        plugin.getFoliaScheduler().runGlobal(() -> WorldsAccess.access().delete(world)
+                .whenComplete((success, error) -> {
+                    if (error != null) {
+                        plugin.getLogger().severe(
+                                "Failed to delete world " + world.getName() + ": " + error.getMessage());
+                        result.complete(false);
+                    } else {
+                        result.complete(Boolean.TRUE.equals(success));
+                    }
+                })).whenComplete((ignored, schedulingError) -> {
+                    if (schedulingError != null) result.complete(false);
                 });
     }
 }

@@ -1,9 +1,11 @@
 name: MineBingo
 version: ${project.version}
 main: dev.onelili.minebingo.MineBingo
-api-version: '26.2'
+api-version: '26.1'
+folia-supported: true
 depend:
   - Worlds
+  - packetevents
 commands:
   bingo:
     description: MineBingo main command

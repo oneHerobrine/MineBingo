@@ -5,6 +5,9 @@ import dev.onelili.minebingo.map.MapRenderer;
 import dev.onelili.minebingo.util.Config;
 import dev.onelili.minebingo.util.Messages;
 import dev.onelili.minebingo.util.WorldUtil;
+import com.tcoded.folialib.wrapper.task.WrappedTask;
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.MapId;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.*;
@@ -14,12 +17,14 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.inventory.meta.MapMeta;
 import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.map.MapView;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.*;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * 游戏核心控制器（单例）。
@@ -28,6 +33,7 @@ import java.util.*;
 public class ArenaManager {
 
     private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.legacySection();
+    private static final AtomicInteger NEXT_VIRTUAL_MAP_ID = new AtomicInteger(Integer.MAX_VALUE);
 
     // -----------------------------------------------------------------------
     // 单例
@@ -46,7 +52,7 @@ public class ArenaManager {
     // 字段
     // -----------------------------------------------------------------------
     private final MineBingo plugin;
-    private Arena arena;
+    private volatile Arena arena;
 
     /** 等待/倒计时阶段的周期任务。 */
     private TaskHandle waitingTask;
@@ -60,6 +66,9 @@ public class ArenaManager {
 
     /** 当前竞技场的世界创建是否已经失败。 */
     private boolean worldCreationFailed;
+
+    /** 正在执行的出生点生成与观察阶段传送链。 */
+    private CompletableFuture<Void> observationSetupTask;
 
     // PDC key
     private final NamespacedKey noCheckKey;
@@ -77,7 +86,7 @@ public class ArenaManager {
     // -----------------------------------------------------------------------
 
     /** 获取当前活跃的 Arena，不存在时自动创建。 */
-    public Arena getOrCreateArena() {
+    public synchronized Arena getOrCreateArena() {
         if (arena == null) {
             Arena created = new Arena(UUID.randomUUID());
             created.setBoard(BoardGenerator.generate());
@@ -91,22 +100,24 @@ public class ArenaManager {
                     if (world != null) WorldUtil.deleteGameWorld(world);
                     return;
                 }
-                runSync(() -> {
-                    if (arena != created) {
-                        if (world != null) WorldUtil.deleteGameWorld(world);
-                        return;
-                    }
-                    if (world == null) {
-                        worldCreationFailed = true;
-                        Messages.broadcast("waiting.world-failed", Map.of());
-                        return;
-                    }
-                    created.setOverworld(world);
-                    refreshWaitingState();
-                });
+                runGlobal(() -> handleWorldCreated(created, world));
             });
         }
         return arena;
+    }
+
+    private synchronized void handleWorldCreated(Arena created, World world) {
+        if (arena != created) {
+            if (world != null) WorldUtil.deleteGameWorld(world);
+            return;
+        }
+        if (world == null) {
+            worldCreationFailed = true;
+            Messages.broadcast("waiting.world-failed", Map.of());
+            return;
+        }
+        created.setOverworld(world);
+        refreshWaitingState();
     }
 
     public Arena getArena() {
@@ -117,8 +128,9 @@ public class ArenaManager {
      * 获取玩家所在的 Arena（玩家必须在 players 集合中）。
      */
     public Arena getArena(Player player) {
-        if (arena != null && arena.getPlayers().contains(player.getUniqueId())) {
-            return arena;
+        Arena current = arena;
+        if (current != null && current.getPlayers().contains(player.getUniqueId())) {
+            return current;
         }
         return null;
     }
@@ -132,7 +144,7 @@ public class ArenaManager {
      *
      * @return true 加入成功；false 满员或阶段不允许
      */
-    public boolean joinArena(Player player) {
+    public synchronized boolean joinArena(Player player) {
         Arena a = getOrCreateArena();
         if ((a.getPhase() != GamePhase.WAITING && a.getPhase() != GamePhase.STARTING)
                 || a.isAllReadyMode()) {
@@ -159,16 +171,16 @@ public class ArenaManager {
     /**
      * 玩家离开游戏（WAITING / STARTING 阶段）。
      */
-    public void leaveArena(Player player) {
+    public synchronized void leaveArena(Player player) {
         removePlayer(player, true);
     }
 
     /** 玩家断线时仅清理竞技场状态，不再发起传送。 */
-    public void handleDisconnect(Player player) {
+    public synchronized void handleDisconnect(Player player) {
         removePlayer(player, false);
     }
 
-    private void removePlayer(Player player, boolean teleportToLobby) {
+    private synchronized void removePlayer(Player player, boolean teleportToLobby) {
         Arena current = arena;
         if (current == null) return;
         UUID uuid = player.getUniqueId();
@@ -176,14 +188,14 @@ public class ArenaManager {
 
         if (!current.removePlayer(uuid)) return;
         player.getInventory().clear();
-        if (teleportToLobby && player.isOnline() && current.getOverworld() == player.getWorld()) {
-            World lobby = Bukkit.getWorlds().get(0);
-            player.teleport(lobby.getSpawnLocation());
-        }
         Messages.broadcast("leave.left", Map.of("player", player.getName(),
                 "count", String.valueOf(current.getPlayers().size())));
 
-        if (current.getPlayers().isEmpty()) {
+        boolean arenaEmpty = current.getPlayers().isEmpty();
+        if (teleportToLobby && player.isOnline() && !arenaEmpty) {
+            teleportToLobby(player, current.getOverworld());
+        }
+        if (arenaEmpty) {
             if (teleportToLobby) {
                 destroyArena();
             } else {
@@ -202,7 +214,7 @@ public class ArenaManager {
     }
 
     /** 将玩家加入指定队伍。 */
-    public boolean joinTeam(Player player, TeamColor color) {
+    public synchronized boolean joinTeam(Player player, TeamColor color) {
         Arena a = getArena(player);
         if (a == null) {
             Messages.send(player, "not-in-game");
@@ -232,7 +244,7 @@ public class ArenaManager {
     }
 
     /** 让玩家退出当前队伍，但仍留在游戏大厅。 */
-    public void leaveTeam(Player player) {
+    public synchronized void leaveTeam(Player player) {
         Arena a = getArena(player);
         if (a == null) {
             Messages.send(player, "not-in-game");
@@ -253,7 +265,7 @@ public class ArenaManager {
     }
 
     /** 将玩家标记为准备；玩家必须先选择队伍。 */
-    public void setReady(Player player) {
+    public synchronized void setReady(Player player) {
         Arena a = getArena(player);
         if (a == null) {
             Messages.send(player, "not-in-game");
@@ -272,7 +284,7 @@ public class ArenaManager {
     }
 
     /** 取消玩家的准备状态。 */
-    public void unsetReady(Player player) {
+    public synchronized void unsetReady(Player player) {
         Arena a = getArena(player);
         if (a == null) {
             Messages.send(player, "not-in-game");
@@ -316,7 +328,7 @@ public class ArenaManager {
             if (target == null) return false;
 
             current.assignTeam(uuid, target);
-            Player player = Bukkit.getPlayer(uuid);
+            Player player = plugin.getFoliaScheduler().getPlayer(uuid);
             if (player != null) {
                 Messages.send(player, "team.joined", Map.of(
                         "team", target.getColor().getLegacyColor() + target.getColor().getDisplayName()));
@@ -329,13 +341,13 @@ public class ArenaManager {
     // 等待阶段循环
     // -----------------------------------------------------------------------
 
-    private void startWaitingLoop() {
+    private synchronized void startWaitingLoop() {
         if (waitingTask == null) {
             waitingTask = runRepeat(this::tickWaiting, 20L, 20L);
         }
     }
 
-    private void stopWaitingLoop() {
+    private synchronized void stopWaitingLoop() {
         if (waitingTask != null) {
             waitingTask.cancel();
             waitingTask = null;
@@ -347,16 +359,16 @@ public class ArenaManager {
     /**
      * 每秒执行一次的等待逻辑。
      */
-    private void tickWaiting() {
+    private synchronized void tickWaiting() {
         updateWaitingState(true);
     }
 
     /** 在玩家/世界状态变化后刷新等待阶段，但不额外消耗一秒倒计时。 */
-    private void refreshWaitingState() {
+    private synchronized void refreshWaitingState() {
         updateWaitingState(false);
     }
 
-    private void updateWaitingState(boolean advanceCountdown) {
+    private synchronized void updateWaitingState(boolean advanceCountdown) {
         Arena current = arena;
         if (current == null) return;
         if (current.getPhase() != GamePhase.WAITING && current.getPhase() != GamePhase.STARTING) return;
@@ -429,8 +441,14 @@ public class ArenaManager {
 
         // 刷新等待阶段物品（ready 状态可能变化）
         for (UUID uuid : current.getPlayers()) {
-            Player p = Bukkit.getPlayer(uuid);
-            if (p != null) giveWaitingItems(p, current);
+            Player p = plugin.getFoliaScheduler().getPlayer(uuid);
+            if (p != null) {
+                plugin.getFoliaScheduler().runAtEntity(p, () -> {
+                    if (arena == current && current.getPlayers().contains(uuid)) {
+                        giveWaitingItems(p, current);
+                    }
+                });
+            }
         }
     }
 
@@ -475,7 +493,7 @@ public class ArenaManager {
     // OBSERVING 阶段
     // -----------------------------------------------------------------------
 
-    private void enterObserving() {
+    private synchronized void enterObserving() {
         Arena current = arena;
         if (current == null) return;
 
@@ -493,35 +511,33 @@ public class ArenaManager {
             return;
         }
         current.setPhase(GamePhase.OBSERVING);
+        current.setCountdown(-1);
 
-        // 生成各队出生点
-        generateTeamSpawns(world);
+        CompletableFuture<Void> setupTask = generateTeamSpawns(current, world)
+                .thenCompose(ignored -> teleportPlayersToObservation(current));
+        observationSetupTask = setupTask;
+        setupTask.whenComplete((ignored, error) -> runGlobal(
+                () -> finishObservationSetup(current, setupTask, error)));
+    }
 
-        // 传送玩家到出生点 + 高度偏移，冻结
-        int heightOffset = Config.getObservationHeightOffset();
-        for (UUID uuid : current.getPlayers()) {
-            Player p = Bukkit.getPlayer(uuid);
-            if (p == null) continue;
-            BingoTeam team = current.teamOf(uuid);
-            Location spawnLoc = (team != null && team.getSpawn() != null)
-                    ? team.getSpawn().clone().add(0, heightOffset, 0)
-                    : world.getSpawnLocation().clone().add(0, heightOffset, 0);
-            spawnLoc.setYaw(p.getLocation().getYaw());
-            spawnLoc.setPitch(0f);
-            p.teleport(spawnLoc);
-            p.getInventory().clear();
+    private synchronized void finishObservationSetup(
+            Arena current, CompletableFuture<Void> setupTask, Throwable error) {
+        if (arena != current || current.getPhase() != GamePhase.OBSERVING) return;
+        if (observationSetupTask == setupTask) observationSetupTask = null;
+        if (error != null) {
+            plugin.getLogger().severe("[MineBingo] 准备出生点失败: " + error.getMessage());
+            destroyArena();
+            return;
         }
 
         Messages.broadcast("observing.start", Map.of(
                 "seconds", String.valueOf(Config.getObservationSeconds())));
-
-        // 启动观察阶段倒计时
         observeCountdown = Config.getObservationSeconds();
         current.setCountdown(observeCountdown);
         observingTask = runRepeat(this::tickObserving, 20L, 20L);
     }
 
-    private void tickObserving() {
+    private synchronized void tickObserving() {
         if (arena == null || arena.getPhase() != GamePhase.OBSERVING) return;
 
         observeCountdown--;
@@ -535,7 +551,7 @@ public class ArenaManager {
         }
     }
 
-    private void stopObservingLoop() {
+    private synchronized void stopObservingLoop() {
         if (observingTask != null) {
             observingTask.cancel();
             observingTask = null;
@@ -548,7 +564,7 @@ public class ArenaManager {
     // RUNNING 阶段
     // -----------------------------------------------------------------------
 
-    private void enterRunning() {
+    private synchronized void enterRunning() {
         Arena current = arena;
         if (current == null) return;
         current.setPhase(GamePhase.RUNNING);
@@ -558,19 +574,24 @@ public class ArenaManager {
         // 解冻所有玩家，给予物品和缓降效果
         List<Player> onlinePlayers = new ArrayList<>();
         for (UUID uuid : current.getPlayers()) {
-            Player p = Bukkit.getPlayer(uuid);
+            Player p = plugin.getFoliaScheduler().getPlayer(uuid);
             if (p == null) continue;
-            p.setGameMode(GameMode.SURVIVAL);
-            p.getInventory().clear();
-            giveRunningItems(p);
-            Messages.sendList(p, "game-start-instruction", Map.of());
             onlinePlayers.add(p);
-            // 缓降效果（持续很长，落地时由 Listener 移除）
-            p.addPotionEffect(new PotionEffect(PotionEffectType.SLOW_FALLING, Integer.MAX_VALUE, 0, false, false));
+            plugin.getFoliaScheduler().runAtEntity(p, () -> {
+                if (arena != current || current.getPhase() != GamePhase.RUNNING
+                        || !current.getPlayers().contains(uuid)) return;
+                p.setGameMode(GameMode.SURVIVAL);
+                p.getInventory().clear();
+                giveRunningItems(p);
+                Messages.sendList(p, "game-start-instruction", Map.of());
+                // 缓降效果（持续很长，落地时由 Listener 移除）
+                p.addPotionEffect(new PotionEffect(
+                        PotionEffectType.SLOW_FALLING, Integer.MAX_VALUE, 0, false, false));
+            });
         }
 
         if (current.getMapRenderer() != null) {
-            current.getMapRenderer().refresh(current.getMapView(), onlinePlayers);
+            current.getMapRenderer().refresh(current.getMapId(), onlinePlayers);
         }
 
         Messages.broadcast("running.start", Map.of());
@@ -607,13 +628,13 @@ public class ArenaManager {
         player.getInventory().setItem(3, woodShovel);
 
         Arena current = getArena(player);
-        if (current != null && current.getMapView() != null) {
+        if (current != null && current.getMapId() != null) {
             ItemStack boardMap = new ItemStack(Material.FILLED_MAP);
             MapMeta mapMeta = (MapMeta) boardMap.getItemMeta();
             mapMeta.displayName(legacy("§e§lBingo 棋盘"));
-            mapMeta.setMapView(current.getMapView());
             markNoCheck(mapMeta);
             boardMap.setItemMeta(mapMeta);
+            boardMap.setData(DataComponentTypes.MAP_ID, MapId.mapId(current.getMapId()));
             player.getInventory().setItem(8, boardMap);
         }
     }
@@ -624,22 +645,15 @@ public class ArenaManager {
         if (current == null || current.getPhase() != GamePhase.RUNNING) return;
         giveRunningItems(player);
         if (current.getMapRenderer() != null) {
-            current.getMapRenderer().sendCached(player, current.getMapView());
+            current.getMapRenderer().sendCached(player, current.getMapId());
         }
     }
 
     private void prepareBoardMap(Arena current) {
-        if (current.getMapView() != null || current.getOverworld() == null || current.getBoard() == null) return;
+        if (current.getMapId() != null || current.getBoard() == null) return;
 
-        MapView mapView = Bukkit.createMap(current.getOverworld());
-        for (org.bukkit.map.MapRenderer renderer : new ArrayList<>(mapView.getRenderers())) {
-            mapView.removeRenderer(renderer);
-        }
-        mapView.setLocked(true);
-        mapView.setTrackingPosition(false);
-        current.setMapView(mapView);
+        current.setMapId(NEXT_VIRTUAL_MAP_ID.getAndDecrement());
         MapRenderer renderer = new MapRenderer(current.getBoard(), current.getTeams());
-        mapView.addRenderer(renderer);
         current.setMapRenderer(renderer);
     }
 
@@ -665,7 +679,7 @@ public class ArenaManager {
      * @param material 收集的方块/物品类型
      * @return true 表示成功收集并记录
      */
-    public boolean collect(Player player, Material material) {
+    public synchronized boolean collect(Player player, Material material) {
         if (arena == null || arena.getPhase() != GamePhase.RUNNING) return false;
 
         BingoBoard board = arena.getBoard();
@@ -680,10 +694,10 @@ public class ArenaManager {
 
         if (arena.getMapRenderer() != null) {
             List<Player> recipients = arena.getPlayers().stream()
-                    .map(Bukkit::getPlayer)
+                    .map(plugin.getFoliaScheduler()::getPlayer)
                     .filter(Objects::nonNull)
                     .toList();
-            arena.getMapRenderer().refresh(arena.getMapView(), recipients);
+            arena.getMapRenderer().refresh(arena.getMapId(), recipients);
         }
 
         Messages.broadcast("running.collected", Map.of(
@@ -702,7 +716,7 @@ public class ArenaManager {
     // FINISHING 阶段
     // -----------------------------------------------------------------------
 
-    private void enterFinishing(BingoTeam winner) {
+    private synchronized void enterFinishing(BingoTeam winner) {
         if (arena == null) return;
         stopWaitingLoop();
         stopObservingLoop();
@@ -723,7 +737,7 @@ public class ArenaManager {
     /**
      * 删除世界并重置 Arena。
      */
-    private void destroyArena() {
+    private synchronized void destroyArena() {
         Arena closing = arena;
         if (closing == null) return;
 
@@ -732,25 +746,38 @@ public class ArenaManager {
         arena = null;
         worldCreationFailed = false;
 
-        // 踢出所有玩家到主世界
-        World mainWorld = Bukkit.getWorlds().get(0);
-        for (UUID uuid : new HashSet<>(closing.getPlayers())) {
-            Player p = Bukkit.getPlayer(uuid);
-            if (p != null) {
-                p.getInventory().clear();
-                p.teleport(mainWorld.getSpawnLocation());
-                Messages.send(p, "finishing.teleported-back");
+        Set<UUID> participants = closing.getPlayers();
+        World world = closing.getOverworld();
+        List<CompletableFuture<?>> cleanups = new ArrayList<>();
+        CompletableFuture<Void> setupTask = observationSetupTask;
+        observationSetupTask = null;
+        if (setupTask != null) {
+            cleanups.add(setupTask.handle((ignored, error) -> null));
+        }
+        for (UUID uuid : participants) {
+            Player player = plugin.getFoliaScheduler().getPlayer(uuid);
+            if (player != null) {
+                cleanups.add(plugin.getFoliaScheduler().runAtEntity(
+                        player, () -> player.getInventory().clear(), () -> {}));
             }
         }
 
-        World world = closing.getOverworld();
-        if (world != null) {
-            WorldUtil.deleteGameWorld(world).thenAccept(success -> {
+        CompletableFuture.allOf(cleanups.toArray(CompletableFuture[]::new))
+                .whenComplete((ignored, cleanupError) -> {
+            CompletableFuture<Boolean> deletion = world == null
+                    ? CompletableFuture.completedFuture(true)
+                    : WorldUtil.deleteGameWorld(world);
+            deletion.thenAccept(success -> {
                 if (!success) {
                     plugin.getLogger().warning("[MineBingo] 世界删除失败: " + world.getName());
+                    return;
+                }
+                for (UUID uuid : participants) {
+                    Player player = plugin.getFoliaScheduler().getPlayer(uuid);
+                    if (player != null) Messages.send(player, "finishing.teleported-back");
                 }
             });
-        }
+        });
     }
 
     // -----------------------------------------------------------------------
@@ -760,19 +787,18 @@ public class ArenaManager {
     /**
      * 插件卸载时调用，取消所有任务并清理 Arena。
      */
-    public void shutdown() {
-        if (arena != null) {
-            destroyArena();
-        } else {
-            stopWaitingLoop();
-            stopObservingLoop();
-        }
+    public synchronized void shutdown() {
+        stopWaitingLoop();
+        stopObservingLoop();
+        arena = null;
+        observationSetupTask = null;
+        worldCreationFailed = false;
     }
 
     /**
      * 管理员强制开始游戏（跳过倒计时，直接进入 OBSERVING）。
      */
-    public void forceStart(org.bukkit.command.CommandSender sender) {
+    public synchronized void forceStart(org.bukkit.command.CommandSender sender) {
         if (arena == null || (arena.getPhase() != GamePhase.WAITING && arena.getPhase() != GamePhase.STARTING)) {
             sender.sendMessage("§c当前没有可开始的游戏（需要处于等待阶段）。");
             return;
@@ -793,7 +819,7 @@ public class ArenaManager {
     /**
      * 管理员强制停止游戏，销毁当前 Arena。
      */
-    public void forceStop(org.bukkit.command.CommandSender sender) {
+    public synchronized void forceStop(org.bukkit.command.CommandSender sender) {
         if (arena == null) {
             sender.sendMessage("§c当前没有活跃的游戏。");
             return;
@@ -810,7 +836,7 @@ public class ArenaManager {
      * 玩家切换平局投票（再次调用则取消投票）。
      * 当所有有队伍的玩家都投票时，触发平局结算。
      */
-    public void toggleDrawVote(Player player) {
+    public synchronized void toggleDrawVote(Player player) {
         Arena a = getArena(player);
         if (a == null || a.getPhase() != GamePhase.RUNNING) {
             Messages.send(player, "not-in-game");
@@ -842,7 +868,7 @@ public class ArenaManager {
                 .count();
     }
 
-    private void checkDrawConsensus(Arena current) {
+    private synchronized void checkDrawConsensus(Arena current) {
         long required = requiredDrawVotes(current);
         if (current == arena && current.getPhase() == GamePhase.RUNNING
                 && required > 0 && current.getDrawVotes() >= required) {
@@ -850,7 +876,7 @@ public class ArenaManager {
         }
     }
 
-    private void enterDraw() {
+    private synchronized void enterDraw() {
         if (arena == null) return;
         stopWaitingLoop();
         stopObservingLoop();
@@ -865,50 +891,133 @@ public class ArenaManager {
     }
 
     /**
-     * 为所有活跃队伍在游戏世界中生成出生点。
-     * 以 (0, 0) 为中心，±spawn-range 范围内随机，各队相距 ≥ 200 格。
+     * Generates spawn points one region at a time. Every height/block lookup is
+     * executed by FoliaLib on the region that owns the candidate chunk.
      */
-    private void generateTeamSpawns(World world) {
+    private CompletableFuture<Void> generateTeamSpawns(Arena current, World world) {
         int range = Math.max(1, Config.getSpawnRange());
         int minDistance = Math.min(200, range);
-        List<Location> assignedSpawns = new ArrayList<>();
-        Random rng = new Random();
+        Random random = new Random();
+        CompletableFuture<List<Location>> sequence =
+                CompletableFuture.completedFuture(new ArrayList<>());
 
-        for (BingoTeam team : arena.activeTeams()) {
-            Location spawn = null;
-            int attempts = 0;
-            while (attempts < 200) {
-                attempts++;
-                int x = rng.nextInt(range * 2 + 1) - range;
-                int z = rng.nextInt(range * 2 + 1) - range;
-                Location candidate = findSafeSpawn(world, x, z);
-                if (candidate == null) continue;
-
-                // 检查与其他出生点的距离
-                boolean tooClose = false;
-                for (Location existing : assignedSpawns) {
-                    if (candidate.distanceSquared(existing) < minDistance * minDistance) {
-                        tooClose = true;
-                        break;
-                    }
-                }
-                if (!tooClose) {
-                    spawn = candidate;
-                    break;
-                }
-            }
-            if (spawn == null) {
-                // 找不到合适位置时回退到随机位置
-                int x = rng.nextInt(range * 2 + 1) - range;
-                int z = rng.nextInt(range * 2 + 1) - range;
-                int y = world.getHighestBlockYAt(x, z) + 1;
-                spawn = new Location(world, x + 0.5, y, z + 0.5);
-                plugin.getLogger().warning("[MineBingo] 无法为队伍 " + team.getColor().getDisplayName()
-                        + " 找到合适的出生点，使用回退位置: " + spawn);
-            }
-            team.setSpawn(spawn);
-            assignedSpawns.add(spawn);
+        for (BingoTeam team : current.activeTeams()) {
+            sequence = sequence.thenCompose(assigned -> findTeamSpawn(
+                    current, world, team, assigned, range, minDistance, random, 0)
+                    .thenApply(spawn -> {
+                        ensureArenaActive(current);
+                        team.setSpawn(spawn);
+                        List<Location> updated = new ArrayList<>(assigned);
+                        updated.add(spawn);
+                        return updated;
+                    }));
         }
+        return sequence.thenApply(ignored -> null);
+    }
+
+    private CompletableFuture<Location> findTeamSpawn(
+            Arena current,
+            World world,
+            BingoTeam team,
+            List<Location> assigned,
+            int range,
+            int minDistance,
+            Random random,
+            int attempt) {
+        if (arena != current) {
+            return CompletableFuture.failedFuture(
+                    new CancellationException("Arena was closed during spawn generation"));
+        }
+        int x = random.nextInt(range * 2 + 1) - range;
+        int z = random.nextInt(range * 2 + 1) - range;
+        boolean fallback = attempt >= 200;
+
+        return inspectSpawn(world, x, z, !fallback).thenCompose(candidate -> {
+            ensureArenaActive(current);
+            if (fallback) {
+                plugin.getLogger().warning("[MineBingo] 无法为队伍 "
+                        + team.getColor().getDisplayName()
+                        + " 找到完全安全的出生点，使用回退位置: " + candidate);
+                return CompletableFuture.completedFuture(candidate);
+            }
+            if (candidate != null && isFarEnough(candidate, assigned, minDistance)) {
+                return CompletableFuture.completedFuture(candidate);
+            }
+            return findTeamSpawn(
+                    current, world, team, assigned, range, minDistance, random, attempt + 1);
+        });
+    }
+
+    private void ensureArenaActive(Arena expected) {
+        if (arena != expected) {
+            throw new CancellationException("Arena was closed during observation setup");
+        }
+    }
+
+    private CompletableFuture<Location> inspectSpawn(
+            World world, int x, int z, boolean requireSafeLocation) {
+        Location regionKey = new Location(world, x, 0, z);
+        CompletableFuture<Location> result = new CompletableFuture<>();
+        plugin.getFoliaScheduler().runAtLocation(regionKey, () -> {
+            try {
+                if (requireSafeLocation) {
+                    result.complete(findSafeSpawn(world, x, z));
+                } else {
+                    int y = world.getHighestBlockYAt(x, z) + 1;
+                    result.complete(new Location(world, x + 0.5, y, z + 0.5));
+                }
+            } catch (Throwable throwable) {
+                result.completeExceptionally(throwable);
+            }
+        }).whenComplete((ignored, schedulingError) -> {
+            if (schedulingError != null) result.completeExceptionally(schedulingError);
+        });
+        return result;
+    }
+
+    private static boolean isFarEnough(
+            Location candidate, Collection<Location> assigned, int minDistance) {
+        double requiredDistanceSquared = (double) minDistance * minDistance;
+        return assigned.stream().allMatch(existing ->
+                candidate.distanceSquared(existing) >= requiredDistanceSquared);
+    }
+
+    private CompletableFuture<Void> teleportPlayersToObservation(Arena current) {
+        int heightOffset = Config.getObservationHeightOffset();
+        List<CompletableFuture<Boolean>> teleports = new ArrayList<>();
+        for (UUID uuid : current.getPlayers()) {
+            Player player = plugin.getFoliaScheduler().getPlayer(uuid);
+            BingoTeam team = current.teamOf(uuid);
+            Location teamSpawn = team == null ? null : team.getSpawn();
+            if (player == null || teamSpawn == null) continue;
+
+            CompletableFuture<Boolean> teleported = new CompletableFuture<>();
+            teleports.add(teleported);
+            plugin.getFoliaScheduler().runAtEntity(player, () -> {
+                if (arena != current || !current.getPlayers().contains(uuid)) {
+                    teleported.complete(true);
+                    return;
+                }
+                Location destination = teamSpawn.clone().add(0, heightOffset, 0);
+                destination.setYaw(player.getLocation().getYaw());
+                destination.setPitch(0f);
+                player.getInventory().clear();
+                plugin.getFoliaScheduler().teleportAsync(player, destination)
+                        .whenComplete((success, error) -> teleported.complete(
+                                error == null && Boolean.TRUE.equals(success)));
+            }, () -> teleported.complete(true)).whenComplete((taskResult, error) -> {
+                if (error != null) teleported.complete(false);
+            });
+        }
+
+        return CompletableFuture.allOf(teleports.toArray(CompletableFuture[]::new))
+                .thenRun(() -> {
+                    long failures = teleports.stream().filter(future -> !future.getNow(false)).count();
+                    if (failures > 0) {
+                        plugin.getLogger().warning("[MineBingo] " + failures
+                                + " 名玩家未能传送到观察点");
+                    }
+                });
     }
 
     /**
@@ -950,28 +1059,25 @@ public class ArenaManager {
     // 调度器封装
     // -----------------------------------------------------------------------
 
-    /** 在 Paper 主线程执行。 */
-    private void runSync(Runnable task) {
-        if (Bukkit.isPrimaryThread()) {
-            task.run();
-        } else {
-            Bukkit.getScheduler().runTask(plugin, task);
-        }
+    /** 在 Paper 主线程或 Folia 全局区域执行。 */
+    private void runGlobal(Runnable task) {
+        plugin.getFoliaScheduler().runGlobal(task);
     }
 
     /** 延迟执行。 */
     private void runLater(Runnable task, long delayTicks) {
-        Bukkit.getScheduler().runTaskLater(plugin, task, delayTicks);
+        plugin.getFoliaScheduler().runGlobalLater(task, delayTicks);
     }
 
     /** 延迟执行玩家相关任务。 */
     public void runForPlayerLater(Player player, Runnable task, long delayTicks) {
-        Bukkit.getScheduler().runTaskLater(plugin, task, delayTicks);
+        plugin.getFoliaScheduler().runAtEntityLater(player, task, delayTicks);
     }
 
     /** 创建一个可取消的周期任务。 */
     private TaskHandle runRepeat(Runnable task, long delayTicks, long periodTicks) {
-        var scheduled = Bukkit.getScheduler().runTaskTimer(plugin, task, delayTicks, periodTicks);
+        WrappedTask scheduled = plugin.getFoliaScheduler()
+                .runGlobalTimer(task, delayTicks, periodTicks);
         return scheduled::cancel;
     }
 
@@ -984,6 +1090,26 @@ public class ArenaManager {
     // 内部工具
     // -----------------------------------------------------------------------
 
+    private void teleportToLobby(Player player, World sourceWorld) {
+        if (sourceWorld == null) return;
+        plugin.getFoliaScheduler().runGlobal(() -> {
+            World lobby = Bukkit.getWorlds().stream()
+                    .filter(world -> world != sourceWorld)
+                    .findFirst()
+                    .orElse(null);
+            if (lobby == null) {
+                plugin.getLogger().warning("[MineBingo] 没有可用的大厅世界，无法传送玩家");
+                return;
+            }
+            Location destination = lobby.getSpawnLocation();
+            plugin.getFoliaScheduler().runAtEntity(player, () -> {
+                if (player.isOnline() && player.getWorld() == sourceWorld) {
+                    plugin.getFoliaScheduler().teleportAsync(player, destination);
+                }
+            }, () -> {});
+        });
+    }
+
     private void broadcastWaiting(String key, Map<String, String> vars) {
         Messages.broadcast(key, vars);
     }
@@ -993,9 +1119,10 @@ public class ArenaManager {
     }
 
     private void broadcastActionBar(String key, Map<String, String> vars) {
-        if (arena == null) return;
-        for (UUID uuid : arena.getPlayers()) {
-            Player p = Bukkit.getPlayer(uuid);
+        Arena current = arena;
+        if (current == null) return;
+        for (UUID uuid : current.getPlayers()) {
+            Player p = plugin.getFoliaScheduler().getPlayer(uuid);
             if (p != null) Messages.sendActionBar(p, key, vars);
         }
     }

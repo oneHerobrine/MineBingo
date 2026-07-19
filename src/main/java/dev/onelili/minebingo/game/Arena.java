@@ -2,7 +2,6 @@ package dev.onelili.minebingo.game;
 
 import dev.onelili.minebingo.map.MapRenderer;
 import org.bukkit.World;
-import org.bukkit.map.MapView;
 
 import java.util.*;
 
@@ -20,7 +19,7 @@ public class Arena {
     private BingoTeam winner;
     private int countdown;
     private boolean allReadyMode;
-    private MapView mapView;
+    private Integer mapId;
     private MapRenderer mapRenderer;
 
     public Arena(UUID id) {
@@ -30,13 +29,13 @@ public class Arena {
         }
     }
 
-    public BingoTeam teamOf(UUID player) { return playerTeams.get(player); }
+    public synchronized BingoTeam teamOf(UUID player) { return playerTeams.get(player); }
 
-    public boolean addPlayer(UUID uuid) {
+    public synchronized boolean addPlayer(UUID uuid) {
         return players.add(uuid);
     }
 
-    public boolean removePlayer(UUID uuid) {
+    public synchronized boolean removePlayer(UUID uuid) {
         boolean removed = players.remove(uuid);
         readyPlayers.remove(uuid);
         drawVotes.remove(uuid);
@@ -45,46 +44,48 @@ public class Arena {
         return removed;
     }
 
-    public void assignTeam(UUID uuid, BingoTeam team) {
+    public synchronized void assignTeam(UUID uuid, BingoTeam team) {
         BingoTeam old = team == null ? playerTeams.remove(uuid) : playerTeams.put(uuid, team);
         if (old != null) old.removePlayer(uuid);
         if (team != null) team.addPlayer(uuid);
     }
 
-    public boolean setReady(UUID uuid) { return readyPlayers.add(uuid); }
-    public boolean unsetReady(UUID uuid) { return readyPlayers.remove(uuid); }
-    public boolean isReady(UUID uuid) { return readyPlayers.contains(uuid); }
-    public boolean allReady() { return !players.isEmpty() && readyPlayers.containsAll(players); }
+    public synchronized boolean setReady(UUID uuid) { return readyPlayers.add(uuid); }
+    public synchronized boolean unsetReady(UUID uuid) { return readyPlayers.remove(uuid); }
+    public synchronized boolean isReady(UUID uuid) { return readyPlayers.contains(uuid); }
+    public synchronized boolean allReady() { return !players.isEmpty() && readyPlayers.containsAll(players); }
 
-    public boolean voteForDraw(UUID uuid) { return drawVotes.add(uuid); }
-    public boolean unvoteForDraw(UUID uuid) { return drawVotes.remove(uuid); }
-    public boolean hasVotedForDraw(UUID uuid) { return drawVotes.contains(uuid); }
-    public int getDrawVotes() { return drawVotes.size(); }
-    public void clearDrawVotes() { drawVotes.clear(); }
+    public synchronized boolean voteForDraw(UUID uuid) { return drawVotes.add(uuid); }
+    public synchronized boolean unvoteForDraw(UUID uuid) { return drawVotes.remove(uuid); }
+    public synchronized boolean hasVotedForDraw(UUID uuid) { return drawVotes.contains(uuid); }
+    public synchronized int getDrawVotes() { return drawVotes.size(); }
+    public synchronized void clearDrawVotes() { drawVotes.clear(); }
 
-    public Collection<BingoTeam> activeTeams() {
+    public synchronized Collection<BingoTeam> activeTeams() {
         return teams.values().stream().filter(t -> !t.isEmpty()).toList();
     }
 
     public UUID getId() { return id; }
-    public Map<TeamColor, BingoTeam> getTeams() { return teams; }
-    public Map<UUID, BingoTeam> getPlayerTeams() { return playerTeams; }
-    public Set<UUID> getPlayers() { return players; }
-    public Set<UUID> getReadyPlayers() { return readyPlayers; }
-    public GamePhase getPhase() { return phase; }
-    public void setPhase(GamePhase phase) { this.phase = phase; }
-    public BingoBoard getBoard() { return board; }
-    public void setBoard(BingoBoard board) { this.board = board; }
-    public World getOverworld() { return overworld; }
-    public void setOverworld(World overworld) { this.overworld = overworld; }
-    public BingoTeam getWinner() { return winner; }
-    public void setWinner(BingoTeam winner) { this.winner = winner; }
-    public int getCountdown() { return countdown; }
-    public void setCountdown(int countdown) { this.countdown = countdown; }
-    public boolean isAllReadyMode() { return allReadyMode; }
-    public void setAllReadyMode(boolean allReadyMode) { this.allReadyMode = allReadyMode; }
-    public MapView getMapView() { return mapView; }
-    public void setMapView(MapView mapView) { this.mapView = mapView; }
-    public MapRenderer getMapRenderer() { return mapRenderer; }
-    public void setMapRenderer(MapRenderer mapRenderer) { this.mapRenderer = mapRenderer; }
+    public synchronized Map<TeamColor, BingoTeam> getTeams() {
+        return Collections.unmodifiableMap(new LinkedHashMap<>(teams));
+    }
+    public synchronized Map<UUID, BingoTeam> getPlayerTeams() { return Map.copyOf(playerTeams); }
+    public synchronized Set<UUID> getPlayers() { return Set.copyOf(players); }
+    public synchronized Set<UUID> getReadyPlayers() { return Set.copyOf(readyPlayers); }
+    public synchronized GamePhase getPhase() { return phase; }
+    public synchronized void setPhase(GamePhase phase) { this.phase = phase; }
+    public synchronized BingoBoard getBoard() { return board; }
+    public synchronized void setBoard(BingoBoard board) { this.board = board; }
+    public synchronized World getOverworld() { return overworld; }
+    public synchronized void setOverworld(World overworld) { this.overworld = overworld; }
+    public synchronized BingoTeam getWinner() { return winner; }
+    public synchronized void setWinner(BingoTeam winner) { this.winner = winner; }
+    public synchronized int getCountdown() { return countdown; }
+    public synchronized void setCountdown(int countdown) { this.countdown = countdown; }
+    public synchronized boolean isAllReadyMode() { return allReadyMode; }
+    public synchronized void setAllReadyMode(boolean allReadyMode) { this.allReadyMode = allReadyMode; }
+    public synchronized Integer getMapId() { return mapId; }
+    public synchronized void setMapId(Integer mapId) { this.mapId = mapId; }
+    public synchronized MapRenderer getMapRenderer() { return mapRenderer; }
+    public synchronized void setMapRenderer(MapRenderer mapRenderer) { this.mapRenderer = mapRenderer; }
 }

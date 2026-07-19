@@ -17,25 +17,26 @@ import java.util.Map;
 
 public final class Messages {
 
-    private static FileConfiguration messages;
+    private static volatile FileConfiguration messages = new YamlConfiguration();
 
     private Messages() {}
 
     public static void reload() {
         File file = new File(MineBingo.getInstance().getDataFolder(), "messages.yml");
         if (!file.exists()) MineBingo.getInstance().saveResource("messages.yml", false);
-        messages = YamlConfiguration.loadConfiguration(file);
+        FileConfiguration loaded = YamlConfiguration.loadConfiguration(file);
 
         InputStream defaults = MineBingo.getInstance().getResource("messages.yml");
         if (defaults != null) {
             try (defaults) {
-                messages.setDefaults(YamlConfiguration.loadConfiguration(
+                loaded.setDefaults(YamlConfiguration.loadConfiguration(
                         new InputStreamReader(defaults, StandardCharsets.UTF_8)));
-                messages.options().copyDefaults(true);
+                loaded.options().copyDefaults(true);
             } catch (java.io.IOException impossible) {
                 throw new IllegalStateException("无法关闭 messages.yml 资源流", impossible);
             }
         }
+        messages = loaded;
     }
 
     private static String prefix() {
@@ -78,27 +79,41 @@ public final class Messages {
 
     public static void send(Player player, String key, Map<String, String> vars) {
         String msg = replace(get(key), vars);
-        player.sendMessage(component(prefix() + msg));
+        Component component = component(prefix() + msg);
+        MineBingo.getInstance().getFoliaScheduler()
+                .runAtEntity(player, () -> player.sendMessage(component));
     }
 
     public static void send(Player player, String key) {
-        player.sendMessage(component(prefix() + get(key)));
+        Component component = component(prefix() + get(key));
+        MineBingo.getInstance().getFoliaScheduler()
+                .runAtEntity(player, () -> player.sendMessage(component));
     }
 
     public static void broadcast(String key, Map<String, String> vars) {
         String msg = prefix() + replace(get(key), vars);
-        Bukkit.getServer().broadcast(component(msg));
+        Component component = component(msg);
+        MineBingo plugin = MineBingo.getInstance();
+        plugin.getFoliaScheduler().runGlobal(() -> {
+            for (Player player : List.copyOf(Bukkit.getOnlinePlayers())) {
+                plugin.getFoliaScheduler()
+                        .runAtEntity(player, () -> player.sendMessage(component));
+            }
+        });
     }
 
     public static void sendList(Player player, String key, Map<String, String> vars) {
-        List<String> lines = messages.getStringList(key);
-        for (String line : lines) {
-            player.sendMessage(component(color(replace(line, vars))));
-        }
+        List<Component> lines = messages.getStringList(key).stream()
+                .map(line -> component(color(replace(line, vars))))
+                .toList();
+        MineBingo.getInstance().getFoliaScheduler().runAtEntity(player,
+                () -> lines.forEach(player::sendMessage));
     }
 
     public static void sendActionBar(Player player, String key, Map<String, String> vars) {
         String msg = replace(get(key), vars);
-        player.sendActionBar(component(color(msg)));
+        Component component = component(color(msg));
+        MineBingo.getInstance().getFoliaScheduler()
+                .runAtEntity(player, () -> player.sendActionBar(component));
     }
 }

@@ -6,11 +6,11 @@
 
     <groupId>dev.onelili.minebingo</groupId>
     <artifactId>MineBingo</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <packaging>jar</packaging>
 
     <name>MineBingo</name>
-    <description>A Bingo minigame plugin for Minecraft Paper</description>
+    <description>A Bingo minigame plugin for Minecraft Paper and Folia</description>
 
     <properties>
         <maven.compiler.source>25</maven.compiler.source>
@@ -29,6 +29,16 @@
         <repository>
             <id>thenextlvl-snapshots</id>
             <url>https://repo.thenextlvl.net/snapshots</url>
+        </repository>
+        <!-- FoliaLib -->
+        <repository>
+            <id>tcoded-releases</id>
+            <url>https://repo.tcoded.com/releases</url>
+        </repository>
+        <!-- PacketEvents releases -->
+        <repository>
+            <id>codemc-releases</id>
+            <url>https://repo.codemc.io/repository/maven-releases/</url>
         </repository>
     </repositories>
 
@@ -54,6 +64,21 @@
                     <artifactId>static-binder</artifactId>
                 </exclusion>
             </exclusions>
+        </dependency>
+
+        <!-- Shaded scheduler abstraction for Paper and Folia -->
+        <dependency>
+            <groupId>com.tcoded</groupId>
+            <artifactId>FoliaLib</artifactId>
+            <version>0.5.1</version>
+        </dependency>
+
+        <!-- Supplied by the separately installed PacketEvents server plugin. -->
+        <dependency>
+            <groupId>com.github.retrooper</groupId>
+            <artifactId>packetevents-spigot</artifactId>
+            <version>2.13.0</version>
+            <scope>provided</scope>
         </dependency>
 
         <dependency>
@@ -83,7 +108,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
-                <version>3.6.0</version>
+                <version>3.6.2</version>
                 <executions>
                     <execution>
                         <phase>package</phase>
@@ -93,6 +118,17 @@
                         <configuration>
                             <createDependencyReducedPom>false</createDependencyReducedPom>
                             <minimizeJar>false</minimizeJar>
+                            <artifactSet>
+                                <includes>
+                                    <include>com.tcoded:FoliaLib</include>
+                                </includes>
+                            </artifactSet>
+                            <relocations>
+                                <relocation>
+                                    <pattern>com.tcoded.folialib</pattern>
+                                    <shadedPattern>dev.onelili.minebingo.lib.folialib</shadedPattern>
+                                </relocation>
+                            </relocations>
                         </configuration>
                     </execution>
                 </executions>

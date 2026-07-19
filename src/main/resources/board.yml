@@ -1,6 +1,6 @@
-# MineBingo 26.2 complete material registry
+# MineBingo 26.2 survival-obtainable material registry
 # ITEM: inventory item; BLOCK: placeable block item; BLOCK_STATE: technical block without an item form.
-# CREATIVE_ONLY and UNOBTAINABLE entries are documented but excluded from survival board generation.
+# UNOBTAINABLE has limit 0 and is retained only for the Barrier fallback entry.
 
 tags:
   NETHER:
@@ -11,8 +11,6 @@ tags:
     limit: 4
   RARE_DROP:
     limit: 3
-  CREATIVE_ONLY:
-    limit: 0
   UNOBTAINABLE:
     limit: 0
 ACACIA_BOAT:
@@ -66,32 +64,12 @@ ACACIA_STAIRS:
 ACACIA_TRAPDOOR:
   kind: BLOCK
   difficulty: 0
-ACACIA_WALL_HANGING_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-ACACIA_WALL_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 ACACIA_WOOD:
   kind: BLOCK
   difficulty: 0
 ACTIVATOR_RAIL:
   kind: BLOCK
   difficulty: 1
-AIR:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-ALLAY_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 ALLIUM:
   kind: BLOCK
   difficulty: 1
@@ -137,11 +115,6 @@ ARCHER_POTTERY_SHERD:
 ARMADILLO_SCUTE:
   kind: ITEM
   difficulty: 2
-ARMADILLO_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 ARMOR_STAND:
   kind: ITEM
   difficulty: 2
@@ -151,24 +124,9 @@ ARMS_UP_POTTERY_SHERD:
 ARROW:
   kind: ITEM
   difficulty: 2
-ATTACHED_MELON_STEM:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-ATTACHED_PUMPKIN_STEM:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 AXOLOTL_BUCKET:
   kind: ITEM
   difficulty: 1
-AXOLOTL_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 AZALEA:
   kind: BLOCK
   difficulty: 1
@@ -223,11 +181,6 @@ BAMBOO_PRESSURE_PLATE:
 BAMBOO_RAFT:
   kind: ITEM
   difficulty: 2
-BAMBOO_SAPLING:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 BAMBOO_SHELF:
   kind: BLOCK
   difficulty: 1
@@ -243,16 +196,6 @@ BAMBOO_STAIRS:
 BAMBOO_TRAPDOOR:
   kind: BLOCK
   difficulty: 0
-BAMBOO_WALL_HANGING_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-BAMBOO_WALL_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 BARREL:
   kind: BLOCK
   difficulty: 1
@@ -260,25 +203,15 @@ BARRIER:
   kind: BLOCK
   difficulty: 4
   tags:
-  - CREATIVE_ONLY
+  - UNOBTAINABLE
 BASALT:
   kind: BLOCK
   difficulty: 2
   tags:
   - NETHER
-BAT_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 BEACON:
   kind: BLOCK
   difficulty: 3
-BEDROCK:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 BEEF:
   kind: ITEM
   difficulty: 2
@@ -288,11 +221,6 @@ BEEHIVE:
 BEETROOT:
   kind: ITEM
   difficulty: 0
-BEETROOTS:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 BEETROOT_SEEDS:
   kind: ITEM
   difficulty: 0
@@ -302,22 +230,12 @@ BEETROOT_SOUP:
 BEE_NEST:
   kind: BLOCK
   difficulty: 1
-BEE_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 BELL:
   kind: BLOCK
   difficulty: 1
 BIG_DRIPLEAF:
   kind: BLOCK
   difficulty: 1
-BIG_DRIPLEAF_STEM:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 BIRCH_BOAT:
   kind: ITEM
   difficulty: 1
@@ -369,16 +287,6 @@ BIRCH_STAIRS:
 BIRCH_TRAPDOOR:
   kind: BLOCK
   difficulty: 0
-BIRCH_WALL_HANGING_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-BIRCH_WALL_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 BIRCH_WOOD:
   kind: BLOCK
   difficulty: 0
@@ -414,11 +322,6 @@ BLACK_BUNDLE:
 BLACK_CANDLE:
   kind: BLOCK
   difficulty: 0
-BLACK_CANDLE_CAKE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 BLACK_CARPET:
   kind: BLOCK
   difficulty: 0
@@ -451,11 +354,6 @@ BLACK_STAINED_GLASS_PANE:
 BLACK_TERRACOTTA:
   kind: BLOCK
   difficulty: 0
-BLACK_WALL_BANNER:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 BLACK_WOOL:
   kind: BLOCK
   difficulty: 0
@@ -475,12 +373,6 @@ BLAZE_ROD:
   difficulty: 3
   tags:
   - NETHER
-BLAZE_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - NETHER
 BLUE_BANNER:
   kind: BLOCK
   difficulty: 0
@@ -493,11 +385,6 @@ BLUE_BUNDLE:
 BLUE_CANDLE:
   kind: BLOCK
   difficulty: 0
-BLUE_CANDLE_CAKE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 BLUE_CARPET:
   kind: BLOCK
   difficulty: 0
@@ -539,19 +426,9 @@ BLUE_STAINED_GLASS_PANE:
 BLUE_TERRACOTTA:
   kind: BLOCK
   difficulty: 0
-BLUE_WALL_BANNER:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 BLUE_WOOL:
   kind: BLOCK
   difficulty: 0
-BOGGED_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 BOLT_ARMOR_TRIM_SMITHING_TEMPLATE:
   kind: ITEM
   difficulty: 3
@@ -596,23 +473,12 @@ BRAIN_CORAL_FAN:
   difficulty: 2
   tags:
   - UNDERWATER
-BRAIN_CORAL_WALL_FAN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - UNDERWATER
 BREAD:
   kind: ITEM
   difficulty: 1
 BREEZE_ROD:
   kind: ITEM
   difficulty: 3
-BREEZE_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 BREWER_POTTERY_SHERD:
   kind: ITEM
   difficulty: 2
@@ -646,11 +512,6 @@ BROWN_BUNDLE:
 BROWN_CANDLE:
   kind: BLOCK
   difficulty: 0
-BROWN_CANDLE_CAKE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 BROWN_CARPET:
   kind: BLOCK
   difficulty: 0
@@ -692,22 +553,12 @@ BROWN_STAINED_GLASS_PANE:
 BROWN_TERRACOTTA:
   kind: BLOCK
   difficulty: 0
-BROWN_WALL_BANNER:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 BROWN_WOOL:
   kind: BLOCK
   difficulty: 0
 BRUSH:
   kind: ITEM
   difficulty: 2
-BUBBLE_COLUMN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 BUBBLE_CORAL:
   kind: BLOCK
   difficulty: 2
@@ -723,20 +574,9 @@ BUBBLE_CORAL_FAN:
   difficulty: 2
   tags:
   - UNDERWATER
-BUBBLE_CORAL_WALL_FAN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - UNDERWATER
 BUCKET:
   kind: ITEM
   difficulty: 1
-BUDDING_AMETHYST:
-  kind: BLOCK
-  difficulty: 3
-  tags:
-  - CREATIVE_ONLY
 BUNDLE:
   kind: ITEM
   difficulty: 2
@@ -761,35 +601,15 @@ CALCITE:
 CALIBRATED_SCULK_SENSOR:
   kind: BLOCK
   difficulty: 3
-CAMEL_HUSK_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-CAMEL_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 CAMPFIRE:
   kind: BLOCK
   difficulty: 1
 CANDLE:
   kind: BLOCK
   difficulty: 0
-CANDLE_CAKE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 CARROT:
   kind: ITEM
   difficulty: 0
-CARROTS:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 CARROT_ON_A_STICK:
   kind: ITEM
   difficulty: 2
@@ -799,34 +619,9 @@ CARTOGRAPHY_TABLE:
 CARVED_PUMPKIN:
   kind: BLOCK
   difficulty: 1
-CAT_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 CAULDRON:
   kind: BLOCK
   difficulty: 1
-CAVE_AIR:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-CAVE_SPIDER_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-CAVE_VINES:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-CAVE_VINES_PLANT:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 CHAINMAIL_BOOTS:
   kind: ITEM
   difficulty: 2
@@ -839,11 +634,6 @@ CHAINMAIL_HELMET:
 CHAINMAIL_LEGGINGS:
   kind: ITEM
   difficulty: 1
-CHAIN_COMMAND_BLOCK:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 CHARCOAL:
   kind: ITEM
   difficulty: 1
@@ -898,16 +688,6 @@ CHERRY_STAIRS:
 CHERRY_TRAPDOOR:
   kind: BLOCK
   difficulty: 0
-CHERRY_WALL_HANGING_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-CHERRY_WALL_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 CHERRY_WOOD:
   kind: BLOCK
   difficulty: 0
@@ -920,11 +700,6 @@ CHEST_MINECART:
 CHICKEN:
   kind: ITEM
   difficulty: 2
-CHICKEN_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 CHIPPED_ANVIL:
   kind: BLOCK
   difficulty: 1
@@ -1071,11 +846,6 @@ COBBLESTONE_WALL:
 COBWEB:
   kind: BLOCK
   difficulty: 1
-COCOA:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 COCOA_BEANS:
   kind: ITEM
   difficulty: 1
@@ -1089,22 +859,6 @@ COD_BUCKET:
   difficulty: 2
   tags:
   - UNDERWATER
-COD_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - UNDERWATER
-COMMAND_BLOCK:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-COMMAND_BLOCK_MINECART:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 COMPARATOR:
   kind: BLOCK
   difficulty: 1
@@ -1174,11 +928,6 @@ COPPER_CHESTPLATE:
 COPPER_DOOR:
   kind: BLOCK
   difficulty: 0
-COPPER_GOLEM_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 COPPER_GOLEM_STATUE:
   kind: BLOCK
   difficulty: 1
@@ -1232,19 +981,9 @@ COPPER_TORCH:
 COPPER_TRAPDOOR:
   kind: BLOCK
   difficulty: 0
-COPPER_WALL_TORCH:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 CORNFLOWER:
   kind: BLOCK
   difficulty: 1
-COW_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 CRACKED_DEEPSLATE_BRICKS:
   kind: BLOCK
   difficulty: 1
@@ -1273,11 +1012,6 @@ CRAFTING_TABLE:
 CREAKING_HEART:
   kind: BLOCK
   difficulty: 2
-CREAKING_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 CREEPER_BANNER_PATTERN:
   kind: ITEM
   difficulty: 0
@@ -1285,17 +1019,6 @@ CREEPER_HEAD:
   kind: BLOCK
   difficulty: 4
   tags:
-  - RARE_DROP
-CREEPER_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-CREEPER_WALL_HEAD:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
   - RARE_DROP
 CRIMSON_BUTTON:
   kind: BLOCK
@@ -1382,18 +1105,6 @@ CRIMSON_TRAPDOOR:
   difficulty: 2
   tags:
   - NETHER
-CRIMSON_WALL_HANGING_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - NETHER
-CRIMSON_WALL_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - NETHER
 CROSSBOW:
   kind: ITEM
   difficulty: 2
@@ -1435,11 +1146,6 @@ CYAN_BUNDLE:
 CYAN_CANDLE:
   kind: BLOCK
   difficulty: 0
-CYAN_CANDLE_CAKE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 CYAN_CARPET:
   kind: BLOCK
   difficulty: 0
@@ -1472,11 +1178,6 @@ CYAN_STAINED_GLASS_PANE:
 CYAN_TERRACOTTA:
   kind: BLOCK
   difficulty: 0
-CYAN_WALL_BANNER:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 CYAN_WOOL:
   kind: BLOCK
   difficulty: 0
@@ -1540,16 +1241,6 @@ DARK_OAK_STAIRS:
 DARK_OAK_TRAPDOOR:
   kind: BLOCK
   difficulty: 0
-DARK_OAK_WALL_HANGING_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-DARK_OAK_WALL_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 DARK_OAK_WOOD:
   kind: BLOCK
   difficulty: 0
@@ -1586,12 +1277,6 @@ DEAD_BRAIN_CORAL_FAN:
   difficulty: 2
   tags:
   - UNDERWATER
-DEAD_BRAIN_CORAL_WALL_FAN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - UNDERWATER
 DEAD_BUBBLE_CORAL:
   kind: BLOCK
   difficulty: 2
@@ -1606,12 +1291,6 @@ DEAD_BUBBLE_CORAL_FAN:
   kind: BLOCK
   difficulty: 2
   tags:
-  - UNDERWATER
-DEAD_BUBBLE_CORAL_WALL_FAN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
   - UNDERWATER
 DEAD_BUSH:
   kind: BLOCK
@@ -1631,12 +1310,6 @@ DEAD_FIRE_CORAL_FAN:
   difficulty: 2
   tags:
   - UNDERWATER
-DEAD_FIRE_CORAL_WALL_FAN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - UNDERWATER
 DEAD_HORN_CORAL:
   kind: BLOCK
   difficulty: 2
@@ -1651,12 +1324,6 @@ DEAD_HORN_CORAL_FAN:
   kind: BLOCK
   difficulty: 2
   tags:
-  - UNDERWATER
-DEAD_HORN_CORAL_WALL_FAN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
   - UNDERWATER
 DEAD_TUBE_CORAL:
   kind: BLOCK
@@ -1673,17 +1340,6 @@ DEAD_TUBE_CORAL_FAN:
   difficulty: 2
   tags:
   - UNDERWATER
-DEAD_TUBE_CORAL_WALL_FAN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - UNDERWATER
-DEBUG_STICK:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 DECORATED_POT:
   kind: BLOCK
   difficulty: 1
@@ -1812,17 +1468,6 @@ DISC_FRAGMENT_5:
 DISPENSER:
   kind: BLOCK
   difficulty: 1
-DOLPHIN_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - UNDERWATER
-DONKEY_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 DRAGON_BREATH:
   kind: ITEM
   difficulty: 4
@@ -1838,13 +1483,6 @@ DRAGON_HEAD:
   kind: BLOCK
   difficulty: 3
   tags:
-  - THE_END
-  - RARE_DROP
-DRAGON_WALL_HEAD:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
   - THE_END
   - RARE_DROP
 DRIED_GHAST:
@@ -1868,12 +1506,6 @@ DRIPSTONE_BLOCK:
 DROPPER:
   kind: BLOCK
   difficulty: 1
-DROWNED_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - UNDERWATER
 DUNE_ARMOR_TRIM_SMITHING_TEMPLATE:
   kind: ITEM
   difficulty: 3
@@ -1885,12 +1517,6 @@ ECHO_SHARD:
 EGG:
   kind: ITEM
   difficulty: 1
-ELDER_GUARDIAN_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - UNDERWATER
 ELYTRA:
   kind: ITEM
   difficulty: 4
@@ -1917,28 +1543,10 @@ ENCHANTED_GOLDEN_APPLE:
 ENCHANTING_TABLE:
   kind: BLOCK
   difficulty: 1
-ENDERMAN_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - THE_END
-ENDERMITE_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - THE_END
 ENDER_CHEST:
   kind: BLOCK
   difficulty: 3
   tags:
-  - THE_END
-ENDER_DRAGON_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
   - THE_END
 ENDER_EYE:
   kind: ITEM
@@ -1954,24 +1562,6 @@ END_CRYSTAL:
   kind: ITEM
   difficulty: 3
   tags:
-  - THE_END
-END_GATEWAY:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - THE_END
-END_PORTAL:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - THE_END
-END_PORTAL_FRAME:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
   - THE_END
 END_ROD:
   kind: BLOCK
@@ -2003,11 +1593,6 @@ END_STONE_BRICK_WALL:
   difficulty: 3
   tags:
   - THE_END
-EVOKER_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 EXPERIENCE_BOTTLE:
   kind: ITEM
   difficulty: 1
@@ -2082,11 +1667,6 @@ FIELD_MASONED_BANNER_PATTERN:
 FILLED_MAP:
   kind: ITEM
   difficulty: 2
-FIRE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 FIREFLY_BUSH:
   kind: BLOCK
   difficulty: 1
@@ -2113,12 +1693,6 @@ FIRE_CORAL_FAN:
   kind: BLOCK
   difficulty: 2
   tags:
-  - UNDERWATER
-FIRE_CORAL_WALL_FAN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
   - UNDERWATER
 FISHING_ROD:
   kind: ITEM
@@ -2155,43 +1729,17 @@ FLOW_BANNER_PATTERN:
 FLOW_POTTERY_SHERD:
   kind: ITEM
   difficulty: 2
-FOX_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 FRIEND_POTTERY_SHERD:
   kind: ITEM
   difficulty: 3
   tags:
   - THE_END
-FROGSPAWN:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-FROG_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-FROSTED_ICE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 FURNACE:
   kind: BLOCK
   difficulty: 1
 FURNACE_MINECART:
   kind: ITEM
   difficulty: 1
-GHAST_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - NETHER
 GHAST_TEAR:
   kind: ITEM
   difficulty: 3
@@ -2239,20 +1787,9 @@ GLOW_ITEM_FRAME:
 GLOW_LICHEN:
   kind: BLOCK
   difficulty: 1
-GLOW_SQUID_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - UNDERWATER
 GOAT_HORN:
   kind: ITEM
   difficulty: 2
-GOAT_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 GOLDEN_APPLE:
   kind: ITEM
   difficulty: 2
@@ -2342,11 +1879,6 @@ GRAY_BUNDLE:
 GRAY_CANDLE:
   kind: BLOCK
   difficulty: 0
-GRAY_CANDLE_CAKE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 GRAY_CARPET:
   kind: BLOCK
   difficulty: 0
@@ -2379,11 +1911,6 @@ GRAY_STAINED_GLASS_PANE:
 GRAY_TERRACOTTA:
   kind: BLOCK
   difficulty: 0
-GRAY_WALL_BANNER:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 GRAY_WOOL:
   kind: BLOCK
   difficulty: 0
@@ -2399,11 +1926,6 @@ GREEN_BUNDLE:
 GREEN_CANDLE:
   kind: BLOCK
   difficulty: 0
-GREEN_CANDLE_CAKE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 GREEN_CARPET:
   kind: BLOCK
   difficulty: 0
@@ -2436,23 +1958,12 @@ GREEN_STAINED_GLASS_PANE:
 GREEN_TERRACOTTA:
   kind: BLOCK
   difficulty: 0
-GREEN_WALL_BANNER:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 GREEN_WOOL:
   kind: BLOCK
   difficulty: 0
 GRINDSTONE:
   kind: BLOCK
   difficulty: 1
-GUARDIAN_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - UNDERWATER
 GUNPOWDER:
   kind: ITEM
   difficulty: 1
@@ -2465,12 +1976,6 @@ GUSTER_POTTERY_SHERD:
 HANGING_ROOTS:
   kind: BLOCK
   difficulty: 1
-HAPPY_GHAST_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - NETHER
 HAY_BLOCK:
   kind: BLOCK
   difficulty: 1
@@ -2494,12 +1999,6 @@ HEAVY_CORE:
 HEAVY_WEIGHTED_PRESSURE_PLATE:
   kind: BLOCK
   difficulty: 0
-HOGLIN_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - NETHER
 HONEYCOMB:
   kind: ITEM
   difficulty: 1
@@ -2533,17 +2032,6 @@ HORN_CORAL_FAN:
   difficulty: 2
   tags:
   - UNDERWATER
-HORN_CORAL_WALL_FAN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - UNDERWATER
-HORSE_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 HOST_ARMOR_TRIM_SMITHING_TEMPLATE:
   kind: ITEM
   difficulty: 3
@@ -2552,11 +2040,6 @@ HOST_ARMOR_TRIM_SMITHING_TEMPLATE:
 HOWL_POTTERY_SHERD:
   kind: ITEM
   difficulty: 2
-HUSK_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 ICE:
   kind: BLOCK
   difficulty: 1
@@ -2605,11 +2088,6 @@ IRON_CHESTPLATE:
 IRON_DOOR:
   kind: BLOCK
   difficulty: 0
-IRON_GOLEM_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 IRON_HELMET:
   kind: ITEM
   difficulty: 1
@@ -2657,11 +2135,6 @@ ITEM_FRAME:
 JACK_O_LANTERN:
   kind: BLOCK
   difficulty: 1
-JIGSAW:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 JUKEBOX:
   kind: BLOCK
   difficulty: 1
@@ -2716,16 +2189,6 @@ JUNGLE_STAIRS:
 JUNGLE_TRAPDOOR:
   kind: BLOCK
   difficulty: 0
-JUNGLE_WALL_HANGING_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-JUNGLE_WALL_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 JUNGLE_WOOD:
   kind: BLOCK
   difficulty: 0
@@ -2734,17 +2197,6 @@ KELP:
   difficulty: 1
   tags:
   - UNDERWATER
-KELP_PLANT:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - UNDERWATER
-KNOWLEDGE_BOOK:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 LADDER:
   kind: BLOCK
   difficulty: 1
@@ -2766,19 +2218,9 @@ LARGE_AMETHYST_BUD:
 LARGE_FERN:
   kind: BLOCK
   difficulty: 1
-LAVA:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 LAVA_BUCKET:
   kind: ITEM
   difficulty: 1
-LAVA_CAULDRON:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 LEAD:
   kind: ITEM
   difficulty: 2
@@ -2809,11 +2251,6 @@ LECTERN:
 LEVER:
   kind: BLOCK
   difficulty: 1
-LIGHT:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 LIGHTNING_ROD:
   kind: BLOCK
   difficulty: 1
@@ -2829,11 +2266,6 @@ LIGHT_BLUE_BUNDLE:
 LIGHT_BLUE_CANDLE:
   kind: BLOCK
   difficulty: 0
-LIGHT_BLUE_CANDLE_CAKE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 LIGHT_BLUE_CARPET:
   kind: BLOCK
   difficulty: 0
@@ -2866,11 +2298,6 @@ LIGHT_BLUE_STAINED_GLASS_PANE:
 LIGHT_BLUE_TERRACOTTA:
   kind: BLOCK
   difficulty: 0
-LIGHT_BLUE_WALL_BANNER:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 LIGHT_BLUE_WOOL:
   kind: BLOCK
   difficulty: 0
@@ -2886,11 +2313,6 @@ LIGHT_GRAY_BUNDLE:
 LIGHT_GRAY_CANDLE:
   kind: BLOCK
   difficulty: 0
-LIGHT_GRAY_CANDLE_CAKE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 LIGHT_GRAY_CARPET:
   kind: BLOCK
   difficulty: 0
@@ -2923,11 +2345,6 @@ LIGHT_GRAY_STAINED_GLASS_PANE:
 LIGHT_GRAY_TERRACOTTA:
   kind: BLOCK
   difficulty: 0
-LIGHT_GRAY_WALL_BANNER:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 LIGHT_GRAY_WOOL:
   kind: BLOCK
   difficulty: 0
@@ -2955,11 +2372,6 @@ LIME_BUNDLE:
 LIME_CANDLE:
   kind: BLOCK
   difficulty: 0
-LIME_CANDLE_CAKE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 LIME_CARPET:
   kind: BLOCK
   difficulty: 0
@@ -2992,22 +2404,12 @@ LIME_STAINED_GLASS_PANE:
 LIME_TERRACOTTA:
   kind: BLOCK
   difficulty: 0
-LIME_WALL_BANNER:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 LIME_WOOL:
   kind: BLOCK
   difficulty: 0
 LINGERING_POTION:
   kind: ITEM
   difficulty: 2
-LLAMA_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 LODESTONE:
   kind: BLOCK
   difficulty: 2
@@ -3033,11 +2435,6 @@ MAGENTA_BUNDLE:
 MAGENTA_CANDLE:
   kind: BLOCK
   difficulty: 0
-MAGENTA_CANDLE_CAKE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 MAGENTA_CARPET:
   kind: BLOCK
   difficulty: 0
@@ -3070,11 +2467,6 @@ MAGENTA_STAINED_GLASS_PANE:
 MAGENTA_TERRACOTTA:
   kind: BLOCK
   difficulty: 0
-MAGENTA_WALL_BANNER:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 MAGENTA_WOOL:
   kind: BLOCK
   difficulty: 0
@@ -3087,12 +2479,6 @@ MAGMA_CREAM:
   kind: ITEM
   difficulty: 2
   tags:
-  - NETHER
-MAGMA_CUBE_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
   - NETHER
 MANGROVE_BOAT:
   kind: ITEM
@@ -3148,16 +2534,6 @@ MANGROVE_STAIRS:
 MANGROVE_TRAPDOOR:
   kind: BLOCK
   difficulty: 0
-MANGROVE_WALL_HANGING_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-MANGROVE_WALL_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 MANGROVE_WOOD:
   kind: BLOCK
   difficulty: 0
@@ -3176,11 +2552,6 @@ MELON_SEEDS:
 MELON_SLICE:
   kind: ITEM
   difficulty: 0
-MELON_STEM:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 MILK_BUCKET:
   kind: ITEM
   difficulty: 1
@@ -3193,11 +2564,6 @@ MINER_POTTERY_SHERD:
 MOJANG_BANNER_PATTERN:
   kind: ITEM
   difficulty: 0
-MOOSHROOM_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 MOSSY_COBBLESTONE:
   kind: BLOCK
   difficulty: 1
@@ -3231,11 +2597,6 @@ MOSS_CARPET:
 MOURNER_POTTERY_SHERD:
   kind: ITEM
   difficulty: 2
-MOVING_PISTON:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 MUD:
   kind: BLOCK
   difficulty: 0
@@ -3254,11 +2615,6 @@ MUD_BRICK_STAIRS:
 MUD_BRICK_WALL:
   kind: BLOCK
   difficulty: 1
-MULE_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 MUSHROOM_STEM:
   kind: BLOCK
   difficulty: 0
@@ -3389,12 +2745,6 @@ NAUTILUS_SHELL:
   difficulty: 3
   tags:
   - UNDERWATER
-NAUTILUS_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - UNDERWATER
 NETHERITE_AXE:
   kind: ITEM
   difficulty: 2
@@ -3519,12 +2869,6 @@ NETHER_GOLD_ORE:
   difficulty: 2
   tags:
   - NETHER
-NETHER_PORTAL:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - NETHER
 NETHER_QUARTZ_ORE:
   kind: BLOCK
   difficulty: 2
@@ -3605,16 +2949,6 @@ OAK_STAIRS:
 OAK_TRAPDOOR:
   kind: BLOCK
   difficulty: 0
-OAK_WALL_HANGING_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-OAK_WALL_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 OAK_WOOD:
   kind: BLOCK
   difficulty: 0
@@ -3624,11 +2958,6 @@ OBSERVER:
 OBSIDIAN:
   kind: BLOCK
   difficulty: 2
-OCELOT_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 OCHRE_FROGLIGHT:
   kind: BLOCK
   difficulty: 1
@@ -3655,11 +2984,6 @@ ORANGE_BUNDLE:
 ORANGE_CANDLE:
   kind: BLOCK
   difficulty: 0
-ORANGE_CANDLE_CAKE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 ORANGE_CARPET:
   kind: BLOCK
   difficulty: 0
@@ -3695,11 +3019,6 @@ ORANGE_TERRACOTTA:
 ORANGE_TULIP:
   kind: BLOCK
   difficulty: 1
-ORANGE_WALL_BANNER:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 ORANGE_WOOL:
   kind: BLOCK
   difficulty: 0
@@ -3820,68 +3139,27 @@ PALE_OAK_STAIRS:
 PALE_OAK_TRAPDOOR:
   kind: BLOCK
   difficulty: 0
-PALE_OAK_WALL_HANGING_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-PALE_OAK_WALL_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 PALE_OAK_WOOD:
   kind: BLOCK
   difficulty: 0
-PANDA_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 PAPER:
   kind: ITEM
   difficulty: 1
-PARCHED_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-PARROT_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 PEARLESCENT_FROGLIGHT:
   kind: BLOCK
   difficulty: 1
 PEONY:
   kind: BLOCK
   difficulty: 1
-PETRIFIED_OAK_SLAB:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 PHANTOM_MEMBRANE:
   kind: ITEM
   difficulty: 2
   tags:
   - RARE_DROP
-PHANTOM_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 PIGLIN_BANNER_PATTERN:
   kind: ITEM
   difficulty: 2
   tags:
-  - NETHER
-PIGLIN_BRUTE_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
   - NETHER
 PIGLIN_HEAD:
   kind: BLOCK
@@ -3889,29 +3167,6 @@ PIGLIN_HEAD:
   tags:
   - NETHER
   - RARE_DROP
-PIGLIN_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - NETHER
-PIGLIN_WALL_HEAD:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - NETHER
-  - RARE_DROP
-PIG_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-PILLAGER_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 PINK_BANNER:
   kind: BLOCK
   difficulty: 0
@@ -3924,11 +3179,6 @@ PINK_BUNDLE:
 PINK_CANDLE:
   kind: BLOCK
   difficulty: 0
-PINK_CANDLE_CAKE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 PINK_CARPET:
   kind: BLOCK
   difficulty: 0
@@ -3967,46 +3217,18 @@ PINK_TERRACOTTA:
 PINK_TULIP:
   kind: BLOCK
   difficulty: 1
-PINK_WALL_BANNER:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 PINK_WOOL:
   kind: BLOCK
   difficulty: 0
 PISTON:
   kind: BLOCK
   difficulty: 1
-PISTON_HEAD:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - RARE_DROP
-PITCHER_CROP:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 PITCHER_PLANT:
   kind: BLOCK
   difficulty: 2
 PITCHER_POD:
   kind: ITEM
   difficulty: 2
-PLAYER_HEAD:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - RARE_DROP
-PLAYER_WALL_HEAD:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - RARE_DROP
 PLENTY_POTTERY_SHERD:
   kind: ITEM
   difficulty: 2
@@ -4019,11 +3241,6 @@ POINTED_DRIPSTONE:
 POISONOUS_POTATO:
   kind: ITEM
   difficulty: 2
-POLAR_BEAR_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 POLISHED_ANDESITE:
   kind: BLOCK
   difficulty: 1
@@ -4168,225 +3385,15 @@ PORKCHOP:
 POTATO:
   kind: ITEM
   difficulty: 0
-POTATOES:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 POTENT_SULFUR:
   kind: BLOCK
   difficulty: 1
 POTION:
   kind: ITEM
   difficulty: 2
-POTTED_ACACIA_SAPLING:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_ALLIUM:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_AZALEA_BUSH:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_AZURE_BLUET:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_BAMBOO:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_BIRCH_SAPLING:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_BLUE_ORCHID:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_BROWN_MUSHROOM:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_CACTUS:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_CHERRY_SAPLING:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_CLOSED_EYEBLOSSOM:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_CORNFLOWER:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_CRIMSON_FUNGUS:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - NETHER
-POTTED_CRIMSON_ROOTS:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - NETHER
-POTTED_DANDELION:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_DARK_OAK_SAPLING:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_DEAD_BUSH:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_FERN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_FLOWERING_AZALEA_BUSH:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_GOLDEN_DANDELION:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_JUNGLE_SAPLING:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_LILY_OF_THE_VALLEY:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_MANGROVE_PROPAGULE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_OAK_SAPLING:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_OPEN_EYEBLOSSOM:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_ORANGE_TULIP:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_OXEYE_DAISY:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_PALE_OAK_SAPLING:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_PINK_TULIP:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_POPPY:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_RED_MUSHROOM:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_RED_TULIP:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_SPRUCE_SAPLING:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_TORCHFLOWER:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_WARPED_FUNGUS:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - NETHER
-POTTED_WARPED_ROOTS:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - NETHER
-POTTED_WHITE_TULIP:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-POTTED_WITHER_ROSE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - NETHER
-POWDER_SNOW:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 POWDER_SNOW_BUCKET:
   kind: ITEM
   difficulty: 1
-POWDER_SNOW_CAULDRON:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 POWERED_RAIL:
   kind: BLOCK
   difficulty: 1
@@ -4448,12 +3455,6 @@ PUFFERFISH_BUCKET:
   difficulty: 2
   tags:
   - UNDERWATER
-PUFFERFISH_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - UNDERWATER
 PUMPKIN:
   kind: BLOCK
   difficulty: 0
@@ -4463,11 +3464,6 @@ PUMPKIN_PIE:
 PUMPKIN_SEEDS:
   kind: ITEM
   difficulty: 2
-PUMPKIN_STEM:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 PURPLE_BANNER:
   kind: BLOCK
   difficulty: 0
@@ -4480,11 +3476,6 @@ PURPLE_BUNDLE:
 PURPLE_CANDLE:
   kind: BLOCK
   difficulty: 0
-PURPLE_CANDLE_CAKE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 PURPLE_CARPET:
   kind: BLOCK
   difficulty: 0
@@ -4517,11 +3508,6 @@ PURPLE_STAINED_GLASS_PANE:
 PURPLE_TERRACOTTA:
   kind: BLOCK
   difficulty: 0
-PURPLE_WALL_BANNER:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 PURPLE_WOOL:
   kind: BLOCK
   difficulty: 0
@@ -4586,11 +3572,6 @@ RABBIT_FOOT:
 RABBIT_HIDE:
   kind: ITEM
   difficulty: 1
-RABBIT_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 RABBIT_STEW:
   kind: ITEM
   difficulty: 2
@@ -4602,11 +3583,6 @@ RAISER_ARMOR_TRIM_SMITHING_TEMPLATE:
   difficulty: 3
   tags:
   - RARE_DROP
-RAVAGER_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 RAW_COPPER:
   kind: ITEM
   difficulty: 1
@@ -4645,16 +3621,6 @@ REDSTONE_ORE:
 REDSTONE_TORCH:
   kind: BLOCK
   difficulty: 1
-REDSTONE_WALL_TORCH:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-REDSTONE_WIRE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 RED_BANNER:
   kind: BLOCK
   difficulty: 0
@@ -4667,11 +3633,6 @@ RED_BUNDLE:
 RED_CANDLE:
   kind: BLOCK
   difficulty: 0
-RED_CANDLE_CAKE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 RED_CARPET:
   kind: BLOCK
   difficulty: 0
@@ -4748,27 +3709,12 @@ RED_TERRACOTTA:
 RED_TULIP:
   kind: BLOCK
   difficulty: 1
-RED_WALL_BANNER:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 RED_WOOL:
   kind: BLOCK
   difficulty: 0
-REINFORCED_DEEPSLATE:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 REPEATER:
   kind: BLOCK
   difficulty: 1
-REPEATING_COMMAND_BLOCK:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 RESIN_BLOCK:
   kind: BLOCK
   difficulty: 1
@@ -4822,12 +3768,6 @@ SALMON_BUCKET:
   kind: ITEM
   difficulty: 2
   tags:
-  - UNDERWATER
-SALMON_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
   - UNDERWATER
 SAND:
   kind: BLOCK
@@ -4896,11 +3836,6 @@ SHEAF_POTTERY_SHERD:
 SHEARS:
   kind: ITEM
   difficulty: 2
-SHEEP_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 SHELTER_POTTERY_SHERD:
   kind: ITEM
   difficulty: 2
@@ -4928,42 +3863,15 @@ SHULKER_SHELL:
   difficulty: 4
   tags:
   - THE_END
-SHULKER_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - THE_END
 SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE:
   kind: ITEM
   difficulty: 4
   tags:
   - RARE_DROP
-SILVERFISH_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-SKELETON_HORSE_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 SKELETON_SKULL:
   kind: BLOCK
   difficulty: 4
   tags:
-  - RARE_DROP
-SKELETON_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-SKELETON_WALL_SKULL:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
   - RARE_DROP
 SKULL_BANNER_PATTERN:
   kind: ITEM
@@ -4977,11 +3885,6 @@ SLIME_BALL:
 SLIME_BLOCK:
   kind: BLOCK
   difficulty: 1
-SLIME_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 SMALL_AMETHYST_BUD:
   kind: BLOCK
   difficulty: 1
@@ -5043,11 +3946,6 @@ SNIFFER_EGG:
   difficulty: 4
   tags:
   - RARE_DROP
-SNIFFER_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 SNORT_POTTERY_SHERD:
   kind: ITEM
   difficulty: 2
@@ -5066,21 +3964,10 @@ SNOWBALL:
 SNOW_BLOCK:
   kind: BLOCK
   difficulty: 1
-SNOW_GOLEM_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 SOUL_CAMPFIRE:
   kind: BLOCK
   difficulty: 2
   tags:
-  - NETHER
-SOUL_FIRE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
   - NETHER
 SOUL_LANTERN:
   kind: BLOCK
@@ -5102,28 +3989,12 @@ SOUL_TORCH:
   difficulty: 2
   tags:
   - NETHER
-SOUL_WALL_TORCH:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - NETHER
-SPAWNER:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 SPECTRAL_ARROW:
   kind: ITEM
   difficulty: 2
 SPIDER_EYE:
   kind: ITEM
   difficulty: 1
-SPIDER_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE:
   kind: ITEM
   difficulty: 4
@@ -5192,28 +4063,12 @@ SPRUCE_STAIRS:
 SPRUCE_TRAPDOOR:
   kind: BLOCK
   difficulty: 0
-SPRUCE_WALL_HANGING_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-SPRUCE_WALL_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 SPRUCE_WOOD:
   kind: BLOCK
   difficulty: 0
 SPYGLASS:
   kind: ITEM
   difficulty: 2
-SQUID_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - UNDERWATER
 STICK:
   kind: ITEM
   difficulty: 0
@@ -5268,17 +4123,6 @@ STONE_STAIRS:
 STONE_SWORD:
   kind: ITEM
   difficulty: 2
-STRAY_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-STRIDER_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - NETHER
 STRING:
   kind: ITEM
   difficulty: 1
@@ -5359,16 +4203,6 @@ STRIPPED_WARPED_STEM:
   difficulty: 2
   tags:
   - NETHER
-STRUCTURE_BLOCK:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-STRUCTURE_VOID:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 SUGAR:
   kind: ITEM
   difficulty: 2
@@ -5393,11 +4227,6 @@ SULFUR_BRICK_WALL:
 SULFUR_CUBE_BUCKET:
   kind: ITEM
   difficulty: 1
-SULFUR_CUBE_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 SULFUR_SLAB:
   kind: BLOCK
   difficulty: 0
@@ -5413,37 +4242,16 @@ SULFUR_WALL:
 SUNFLOWER:
   kind: BLOCK
   difficulty: 1
-SUSPICIOUS_GRAVEL:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-SUSPICIOUS_SAND:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 SUSPICIOUS_STEW:
   kind: ITEM
   difficulty: 2
 SWEET_BERRIES:
   kind: ITEM
   difficulty: 0
-SWEET_BERRY_BUSH:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 TADPOLE_BUCKET:
   kind: ITEM
   difficulty: 2
   tags:
-  - UNDERWATER
-TADPOLE_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
   - UNDERWATER
 TALL_DRY_GRASS:
   kind: BLOCK
@@ -5451,28 +4259,12 @@ TALL_DRY_GRASS:
 TALL_GRASS:
   kind: BLOCK
   difficulty: 1
-TALL_SEAGRASS:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - UNDERWATER
 TARGET:
   kind: BLOCK
   difficulty: 1
 TERRACOTTA:
   kind: BLOCK
   difficulty: 1
-TEST_BLOCK:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-TEST_INSTANCE_BLOCK:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 TIDE_ARMOR_TRIM_SMITHING_TEMPLATE:
   kind: ITEM
   difficulty: 3
@@ -5496,11 +4288,6 @@ TORCH:
 TORCHFLOWER:
   kind: BLOCK
   difficulty: 2
-TORCHFLOWER_CROP:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 TORCHFLOWER_SEEDS:
   kind: ITEM
   difficulty: 2
@@ -5509,33 +4296,18 @@ TOTEM_OF_UNDYING:
   difficulty: 4
   tags:
   - RARE_DROP
-TRADER_LLAMA_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 TRAPPED_CHEST:
   kind: BLOCK
   difficulty: 1
 TRIAL_KEY:
   kind: ITEM
   difficulty: 3
-TRIAL_SPAWNER:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 TRIDENT:
   kind: ITEM
   difficulty: 4
   tags:
   - UNDERWATER
   - RARE_DROP
-TRIPWIRE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 TRIPWIRE_HOOK:
   kind: BLOCK
   difficulty: 1
@@ -5548,12 +4320,6 @@ TROPICAL_FISH_BUCKET:
   kind: ITEM
   difficulty: 2
   tags:
-  - UNDERWATER
-TROPICAL_FISH_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
   - UNDERWATER
 TUBE_CORAL:
   kind: BLOCK
@@ -5569,12 +4335,6 @@ TUBE_CORAL_FAN:
   kind: BLOCK
   difficulty: 2
   tags:
-  - UNDERWATER
-TUBE_CORAL_WALL_FAN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
   - UNDERWATER
 TUFF:
   kind: BLOCK
@@ -5615,28 +4375,11 @@ TURTLE_SCUTE:
   difficulty: 2
   tags:
   - UNDERWATER
-TURTLE_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - UNDERWATER
 TWISTING_VINES:
   kind: BLOCK
   difficulty: 2
   tags:
   - NETHER
-TWISTING_VINES_PLANT:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - NETHER
-VAULT:
-  kind: BLOCK
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 VERDANT_FROGLIGHT:
   kind: BLOCK
   difficulty: 1
@@ -5645,44 +4388,9 @@ VEX_ARMOR_TRIM_SMITHING_TEMPLATE:
   difficulty: 3
   tags:
   - RARE_DROP
-VEX_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-VILLAGER_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-VINDICATOR_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 VINE:
   kind: BLOCK
   difficulty: 0
-VOID_AIR:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-WALL_TORCH:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-WANDERING_TRADER_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-WARDEN_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 WARD_ARMOR_TRIM_SMITHING_TEMPLATE:
   kind: ITEM
   difficulty: 3
@@ -5778,36 +4486,14 @@ WARPED_TRAPDOOR:
   difficulty: 2
   tags:
   - NETHER
-WARPED_WALL_HANGING_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - NETHER
-WARPED_WALL_SIGN:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - NETHER
 WARPED_WART_BLOCK:
   kind: BLOCK
   difficulty: 2
   tags:
   - NETHER
-WATER:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 WATER_BUCKET:
   kind: ITEM
   difficulty: 1
-WATER_CAULDRON:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 WAXED_CHISELED_COPPER:
   kind: BLOCK
   difficulty: 1
@@ -6043,12 +4729,6 @@ WEEPING_VINES:
   difficulty: 2
   tags:
   - NETHER
-WEEPING_VINES_PLANT:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - NETHER
 WET_SPONGE:
   kind: BLOCK
   difficulty: 3
@@ -6072,11 +4752,6 @@ WHITE_BUNDLE:
 WHITE_CANDLE:
   kind: BLOCK
   difficulty: 0
-WHITE_CANDLE_CAKE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 WHITE_CARPET:
   kind: BLOCK
   difficulty: 0
@@ -6112,11 +4787,6 @@ WHITE_TERRACOTTA:
 WHITE_TULIP:
   kind: BLOCK
   difficulty: 1
-WHITE_WALL_BANNER:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 WHITE_WOOL:
   kind: BLOCK
   difficulty: 1
@@ -6131,11 +4801,6 @@ WILD_ARMOR_TRIM_SMITHING_TEMPLATE:
 WIND_CHARGE:
   kind: ITEM
   difficulty: 2
-WITCH_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 WITHER_ROSE:
   kind: BLOCK
   difficulty: 2
@@ -6147,33 +4812,9 @@ WITHER_SKELETON_SKULL:
   tags:
   - NETHER
   - RARE_DROP
-WITHER_SKELETON_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - NETHER
-WITHER_SKELETON_WALL_SKULL:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - NETHER
-  - RARE_DROP
-WITHER_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - NETHER
 WOLF_ARMOR:
   kind: ITEM
   difficulty: 2
-WOLF_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
 WOODEN_AXE:
   kind: ITEM
   difficulty: 2
@@ -6210,11 +4851,6 @@ YELLOW_BUNDLE:
 YELLOW_CANDLE:
   kind: BLOCK
   difficulty: 0
-YELLOW_CANDLE_CAKE:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 YELLOW_CARPET:
   kind: BLOCK
   difficulty: 0
@@ -6247,55 +4883,11 @@ YELLOW_STAINED_GLASS_PANE:
 YELLOW_TERRACOTTA:
   kind: BLOCK
   difficulty: 0
-YELLOW_WALL_BANNER:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
 YELLOW_WOOL:
   kind: BLOCK
   difficulty: 0
-ZOGLIN_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - NETHER
 ZOMBIE_HEAD:
   kind: BLOCK
   difficulty: 4
   tags:
   - RARE_DROP
-ZOMBIE_HORSE_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-ZOMBIE_NAUTILUS_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - UNDERWATER
-ZOMBIE_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-ZOMBIE_VILLAGER_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-ZOMBIE_WALL_HEAD:
-  kind: BLOCK_STATE
-  difficulty: 4
-  tags:
-  - UNOBTAINABLE
-  - RARE_DROP
-ZOMBIFIED_PIGLIN_SPAWN_EGG:
-  kind: ITEM
-  difficulty: 4
-  tags:
-  - CREATIVE_ONLY
-  - NETHER

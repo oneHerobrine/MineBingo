@@ -5,6 +5,8 @@ import dev.onelili.minebingo.game.ArenaManager;
 import dev.onelili.minebingo.game.BoardGenerator;
 import dev.onelili.minebingo.gui.TeamSelectorGui;
 import dev.onelili.minebingo.listener.GameListener;
+import dev.onelili.minebingo.util.Config;
+import dev.onelili.minebingo.util.FoliaScheduler;
 import dev.onelili.minebingo.util.Messages;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -16,11 +18,15 @@ public class MineBingo extends JavaPlugin {
 
     private TeamSelectorGui teamSelectorGui;
 
+    private FoliaScheduler foliaScheduler;
+
     @Override
     public void onEnable() {
         instance = this;
+        foliaScheduler = new FoliaScheduler(this);
 
         saveDefaultConfig();
+        Config.reload();
         Messages.reload();
         BoardGenerator.load();
 
@@ -46,11 +52,15 @@ public class MineBingo extends JavaPlugin {
         if (arenaManager != null) {
             arenaManager.shutdown();
         }
+        if (foliaScheduler != null) {
+            foliaScheduler.cancelAllTasks();
+        }
         getLogger().info("MineBingo 已关闭。");
     }
 
     public void reloadPlugin() {
         reloadConfig();
+        Config.reload();
         Messages.reload();
         BoardGenerator.load();
     }
@@ -65,5 +75,9 @@ public class MineBingo extends JavaPlugin {
 
     public TeamSelectorGui getTeamSelectorGui() {
         return teamSelectorGui;
+    }
+
+    public FoliaScheduler getFoliaScheduler() {
+        return foliaScheduler;
     }
 }
